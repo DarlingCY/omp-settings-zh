@@ -1,0 +1,467 @@
+{
+ "computer.maxWidth": {
+  "label": "Computer Screenshot Width",
+  "description": "Maximum screenshot width in pixels"
+ },
+ "computer.maxHeight": {
+  "label": "Computer Screenshot Height",
+  "description": "Maximum screenshot height in pixels"
+ },
+ "computer.takeover": {
+  "label": "Computer Takeover",
+  "description": "When window input takes over (the real pointer and keyboard; your Escape stops it) instead of running in the background",
+  "options": [
+   {
+    "value": "fallback",
+    "label": "Fallback",
+    "description": "Background first; a call whose background route is unavailable briefly brings the target forward, then returns focus to your app (on macOS even if you kept typing). The agent may also ask for takeover on a call"
+   },
+   {
+    "value": "foreground",
+    "label": "Foreground",
+    "description": "omp, never the agent, decides: take over input to a window already in front of you, and a call whose background route is unavailable; stay in the background otherwise"
+   },
+   {
+    "value": "always",
+    "label": "Always",
+    "description": "omp, never the agent, decides: take over every window and element input call, bringing the target forward for that call and then returning focus to your app"
+   },
+   {
+    "value": "refuse",
+    "label": "Refuse",
+    "description": "Never take over: a call whose background route is unavailable fails, and the agent's own takeover, raise, activating open, desktop input and macOS menus (context menus, popup and menu buttons; they take your keyboard while open) are refused too"
+   }
+  ]
+ },
+ "images.questionTimeoutMs": {
+  "label": "Image Question Timeout",
+  "description": "Per-request timeout for the vision-model call behind read's ?q= image questions, in milliseconds. A stalled provider fails fast with a timeout error instead of blocking until manual abort. Set to 0 to disable the timeout.",
+  "options": [
+   {
+    "value": "0",
+    "label": "Disabled"
+   },
+   {
+    "value": "60000",
+    "label": "1 minute"
+   },
+   {
+    "value": "120000",
+    "label": "2 minutes"
+   },
+   {
+    "value": "180000",
+    "label": "3 minutes"
+   },
+   {
+    "value": "300000",
+    "label": "5 minutes"
+   }
+  ]
+ },
+ "images.questionRouting": {
+  "label": "Image Question Routing",
+  "description": "Which model answers read's ?q= image questions. Auto tries the vision role, the default role and the active model, then any available vision model, possibly on another provider. Active only uses the active model and fails if it cannot read images.",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Vision role, default role, active model, then any vision model."
+   },
+   {
+    "value": "active",
+    "label": "Active Model Only",
+    "description": "Never send images to another model or provider."
+   }
+  ]
+ },
+ "checkpoint.enabled": {
+  "label": "Checkpoint/Rewind",
+  "description": "Enable the checkpoint and rewind tools for context checkpointing"
+ },
+ "fetch.enabled": {
+  "label": "Read URLs",
+  "description": "Allow the read tool to fetch and process URLs"
+ },
+ "vault.enabled": {
+  "label": "Obsidian Vault",
+  "description": "Enable the vault:// internal URL for reading and editing Obsidian vault content via the Obsidian CLI. When disabled, vault:// resolution is refused and the vault:// entry is omitted from the system prompt."
+ },
+ "github.enabled": {
+  "label": "GitHub CLI",
+  "description": "Enable the github tool (op-based dispatch for repository, issue, pull request, diff, search, checkout, push, and Actions watch workflows)"
+ },
+ "gitlab.enabled": {
+  "label": "GitLab CLI",
+  "description": "Enable the gitlab tool (op-based dispatch for project, file, issue, merge request, discussion, search, checkout, push, and CI pipeline workflows)"
+ },
+ "github.cache.enabled": {
+  "label": "GitHub View Cache",
+  "description": "Cache forge overviews and diffs in ~/.omp/cache/github-cache.db"
+ },
+ "github.cache.softTtlSec": {
+  "label": "GitHub Cache Soft TTL",
+  "description": "Revalidate cached forge overviews after this many seconds; diffs check revisions on every live read"
+ },
+ "github.cache.hardTtlSec": {
+  "label": "GitHub Cache Hard TTL",
+  "description": "Maximum age of cached forge rows and retained diff snapshots (seconds; default 7 days)"
+ },
+ "web_search.enabled": {
+  "label": "Web Search",
+  "description": "Enable the web_search tool for live web results"
+ },
+ "security.enabled": {
+  "label": "Security",
+  "description": "Enable OMP-native security scan planning, execution, and the read-only security:// resource namespace"
+ },
+ "ask.enabled": {
+  "label": "Ask",
+  "description": "Enable the ask tool for interactive user questions"
+ },
+ "out.enabled": {
+  "label": "Out",
+  "description": "Let the agent reply mid-task by writing to out://, shown like a response without ending its turn. Unset: on in the interactive TUI, off in print, RPC, and ACP"
+ },
+ "tools.intentTracing": {
+  "label": "Intent Tracing",
+  "description": "Ask the agent to describe the intent of each tool call before executing it. Unset: on in the interactive TUI, off in print, RPC, ACP, and SDK sessions"
+ },
+ "tools.abortOnFabricatedResult": {
+  "label": "Abort On Fabricated Tool Result",
+  "description": "With in-band tool calls, stop the model immediately when it starts hallucinating a tool result mid-turn. Disable to let the model finish generating and discard the fabricated continuation instead."
+ },
+ "tools.maxTimeout": {
+  "label": "Max Tool Timeout",
+  "description": "Maximum timeout in seconds the agent can set for any tool (0 = no limit)",
+  "options": [
+   {
+    "value": "0",
+    "label": "No limit"
+   },
+   {
+    "value": "30",
+    "label": "30 seconds"
+   },
+   {
+    "value": "60",
+    "label": "60 seconds"
+   },
+   {
+    "value": "120",
+    "label": "120 seconds"
+   },
+   {
+    "value": "300",
+    "label": "5 minutes"
+   },
+   {
+    "value": "600",
+    "label": "10 minutes"
+   }
+  ]
+ },
+ "async.enabled": {
+  "label": "Async Execution",
+  "description": "Enable async bash commands and background task execution"
+ },
+ "async.printWake": {
+  "label": "Wake Print Mode on Job Results",
+  "description": "In print mode (-p, --mode json), keep running after the last prompt while this run's background jobs are active, and start another turn in the same session with each job's result; exits once no job or result is pending. Off: print mode exits after its prompts and cancels running jobs, and slow bash/eval calls are not auto-backgrounded"
+ },
+ "async.widgets": {
+  "label": "Live Job Widgets",
+  "description": "Draw a live widget for each running background job (charts, bars, status grids derived from its output) in the wait card, the jobs pill and the jobs sheet, and caption long shell commands with one line on what they do. The `widget` model role (default: `smol`) writes one spec and at most one caption per job; updates need no further model calls"
+ },
+ "wait.idleTimeout": {
+  "label": "Wait Idle Timeout",
+  "description": "How long `wait` blocks on the agent's own background jobs and services with nothing new before it returns a still-running snapshot. Ladder: 5s, then 4m for back-to-back waits. A duration: that one window every time. None: only a finished job or service, a message, steering, or an interrupt ends it. Waits for a reply keep the ladder",
+  "options": [
+   {
+    "value": "ladder",
+    "label": "Ladder",
+    "description": "Default; 5s, then 4m back-to-back"
+   },
+   {
+    "value": "1m",
+    "label": "1 minute"
+   },
+   {
+    "value": "5m",
+    "label": "5 minutes"
+   },
+   {
+    "value": "15m",
+    "label": "15 minutes"
+   },
+   {
+    "value": "30m",
+    "label": "30 minutes"
+   },
+   {
+    "value": "1h",
+    "label": "1 hour"
+   },
+   {
+    "value": "none",
+    "label": "None",
+    "description": "Block until a job or service finishes, or a message arrives"
+   }
+  ]
+ },
+ "tools.commands": {
+  "label": "Tool Commands",
+  "description": "Mount rarely-used (discoverable) tools as bash commands with schema-derived `--help` instead of shipping their schemas on every request. Needs the bash tool: sessions without it keep every enabled tool top-level. Disable to expose every enabled tool top-level."
+ },
+ "tools.commandDocs": {
+  "label": "Tool Command Prompt Docs",
+  "description": "Choose which mounted commands get their `--help` text inlined in the system prompt. Built-ins keeps core tools inline while MCP and extension tools stay on demand.",
+  "options": [
+   {
+    "value": "inline",
+    "label": "All Commands",
+    "description": "Inline help for every mounted command."
+   },
+   {
+    "value": "builtins",
+    "label": "Built-ins Only",
+    "description": "Inline built-in help; MCP and extension help on demand."
+   },
+   {
+    "value": "catalog",
+    "label": "Catalog Only",
+    "description": "List every command; run `--help` on demand."
+   }
+  ]
+ },
+ "tools.commandInline": {
+  "label": "Tool Command Inline Help",
+  "description": "When Tool Command Prompt Docs is Built-ins Only, also inline dynamic commands whose names match these glob patterns (for example mcp__context_mode_*). Catalog Only ignores this setting."
+ },
+ "tools.commandNotices": {
+  "label": "Tool Command Mount Notices",
+  "description": "Show a notice when MCP or extension tools are mounted or unmounted as commands; the model still learns of the change with its next prompt."
+ },
+ "dev.autoqa": {
+  "label": "Auto QA",
+  "description": "Automated tool issue reporting (`report_issue`). On by default; the first report asks for consent, and denying it disables reporting until re-enabled explicitly"
+ },
+ "dev.autoqaPush.endpoint": {
+  "label": "Auto QA Push Endpoint",
+  "description": "Full URL receiving Auto QA JSON reports (default https://qa.omp.sh/v1/grievances)"
+ },
+ "autoResume": {
+  "label": "Auto Resume",
+  "description": "Automatically resume the most recent session in the current directory. If its model cannot be restored and model fallback is disabled, interactive startup warns and starts a new session without the saved history"
+ },
+ "git.enabled": {
+  "label": "Enable Git Integration",
+  "description": "Show git branch, status, and PR information in the TUI and watch repository metadata."
+ },
+ "git.childRepoDiscovery": {
+  "label": "Discover Child Repository",
+  "description": "Outside a repository, scan direct child directories and adopt a single child checkout for the status line, git/PR lookup, and prompt context."
+ },
+ "theme.dark": {
+  "label": "Dark Theme",
+  "description": "Theme used when the terminal has a dark background"
+ },
+ "theme.light": {
+  "label": "Light Theme",
+  "description": "Theme used when the terminal has a light background"
+ },
+ "symbolPreset": {
+  "label": "Symbol Preset",
+  "description": "Glyph set for icons and symbols (Unicode, Nerd Font, or ASCII)",
+  "options": [
+   {
+    "value": "unicode",
+    "label": "Unicode",
+    "description": "Standard symbols (default)"
+   },
+   {
+    "value": "nerd",
+    "label": "Nerd Font",
+    "description": "Requires a Nerd Font, or a Glyph Protocol terminal (icons ship in-band)"
+   },
+   {
+    "value": "ascii",
+    "label": "ASCII",
+    "description": "Maximum compatibility"
+   }
+  ]
+ },
+ "colorBlindMode": {
+  "label": "Color-Blind Mode",
+  "description": "Use blue instead of green for diff additions"
+ },
+ "composer.shape": {
+  "label": "Composer Shape",
+  "description": "Visual layout of the input editor and status line"
+ },
+ "composer.tokenRate": {
+  "label": "Generation Rate",
+  "description": "Show a live generation tok/s readout: on the working row next to the session title, or in the native composer bar right after the thinking level, where the last reading stays between turns. Estimated from streamed deltas and corrected by the provider's billed output count as each message completes."
+ },
+ "composer.providerIcon": {
+  "label": "Provider Icon",
+  "description": "In the native composer bar, lead the model name with the provider's icon: the one set in the /model hub (`providerIcons` in models.yml), else Tern's logo for it."
+ },
+ "statusLine.preset": {
+  "label": "Status Line Preset",
+  "description": "Pre-built status line configurations",
+  "options": [
+   {
+    "value": "default",
+    "label": "Default",
+    "description": "Model, path, git, context, tokens, cost"
+   },
+   {
+    "value": "minimal",
+    "label": "Minimal",
+    "description": "Path and git only"
+   },
+   {
+    "value": "compact",
+    "label": "Compact",
+    "description": "Model, git, cost, context"
+   },
+   {
+    "value": "full",
+    "label": "Full",
+    "description": "All segments including time"
+   },
+   {
+    "value": "nerd",
+    "label": "Nerd",
+    "description": "Maximum info with Nerd Font icons"
+   },
+   {
+    "value": "ascii",
+    "label": "ASCII",
+    "description": "No special characters"
+   },
+   {
+    "value": "custom",
+    "label": "Custom",
+    "description": "User-defined segments"
+   }
+  ]
+ },
+ "statusLine.separator": {
+  "label": "Status Line Separator",
+  "description": "Style of separators between segments (built-in box and band layouts, or top-border/top-band attachments)",
+  "options": [
+   {
+    "value": "powerline",
+    "label": "Powerline",
+    "description": "Solid arrows (Nerd Font)"
+   },
+   {
+    "value": "powerline-thin",
+    "label": "Thin chevron",
+    "description": "Thin arrows (Nerd Font)"
+   },
+   {
+    "value": "slash",
+    "label": "Slash",
+    "description": "Forward slashes"
+   },
+   {
+    "value": "pipe",
+    "label": "Pipe",
+    "description": "Vertical pipes"
+   },
+   {
+    "value": "block",
+    "label": "Block",
+    "description": "Solid blocks"
+   },
+   {
+    "value": "none",
+    "label": "None",
+    "description": "Space only"
+   },
+   {
+    "value": "ascii",
+    "label": "ASCII",
+    "description": "Greater-than signs"
+   }
+  ]
+ },
+ "statusLine.contextLine": {
+  "label": "Context-Reactive Line",
+  "description": "How the line between the left and right segments reflects context usage (box composer only)",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Solid accent line, no context feedback"
+   },
+   {
+    "value": "percentage",
+    "label": "Percentage",
+    "description": "Used portion in accent color, remainder dimmed"
+   },
+   {
+    "value": "annotated",
+    "label": "Annotated",
+    "description": "Percentage plus ticks at the speculative and auto-compaction boundaries"
+   },
+   {
+    "value": "embedded",
+    "label": "Embedded",
+    "description": "Annotated line with the context percentage and window embedded in the gauge"
+   }
+  ]
+ },
+ "statusLine.sessionAccent": {
+  "label": "Session Accent",
+  "description": "Use the session name color for the editor border and status line gap"
+ },
+ "statusLine.transparent": {
+  "label": "Transparent Status Line",
+  "description": "Use the terminal's default background for the status line instead of the theme's `statusLineBg`. Powerline end caps are dropped because they need a contrasting fill to bridge into the surrounding terminal."
+ },
+ "statusLine.compactThinkingLevel": {
+  "label": "Compact Thinking Level",
+  "description": "Show the thinking level as a single icon on the model name instead of a separate ` · <level>` suffix; in Tern's composer, as the model chip's icon instead of a separate chip (click the icon to cycle it)."
+ },
+ "statusLine.showHookStatus": {
+  "label": "Show Hook Status",
+  "description": "Display hook status messages below the status line"
+ },
+ "terminal.showImages": {
+  "label": "Show Inline Images",
+  "description": "Render images inline in the terminal"
+ },
+ "images.autoResize": {
+  "label": "Auto-Resize Images",
+  "description": "Resize large images to 2000x2000 max for better model compatibility"
+ },
+ "images.blockImages": {
+  "label": "Block Images",
+  "description": "Prevent images from being sent to LLM providers"
+ },
+ "tui.resizeScrollback": {
+  "label": "Resize Scrollback",
+  "description": "How a settled terminal resize refreshes transcript rows retained in terminal scrollback",
+  "options": [
+   {
+    "value": "append",
+    "label": "Append",
+    "description": "Replay the transcript at the new width below retained history"
+   },
+   {
+    "value": "rebuild",
+    "label": "Rebuild",
+    "description": "Erase all terminal scrollback, then replay one current-width transcript"
+   },
+   {
+    "value": "preserve",
+    "label": "Preserve",
+    "description": "Repaint only the viewport and keep history wrapped at its old width"
+   }
+  ]
+ }
+}

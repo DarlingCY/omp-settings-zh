@@ -1,0 +1,958 @@
+{
+ "defaultThinkingLevel": {
+  "label": "思考级别",
+  "description": "支持思考的模型的推理深度",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "按每条提示词自动判断"
+   },
+   {
+    "value": "minimal",
+    "label": "最小",
+    "description": "极简推理（约 1k token）"
+   },
+   {
+    "value": "low",
+    "label": "低",
+    "description": "轻度推理（约 2k token）"
+   },
+   {
+    "value": "medium",
+    "label": "中",
+    "description": "中等推理（约 8k token）"
+   },
+   {
+    "value": "high",
+    "label": "高",
+    "description": "深度推理（约 16k token）"
+   },
+   {
+    "value": "xhigh",
+    "label": "极高",
+    "description": "扩展推理（约 32k token）"
+   },
+   {
+    "value": "max",
+    "label": "最大",
+    "description": "模型支持的最大推理量"
+   }
+  ]
+ },
+ "hideThinkingBlock": {
+  "label": "隐藏思考块",
+  "description": "在助手回复中隐藏思考块"
+ },
+ "expandThinkingBlocks": {
+  "label": "展开思考块",
+  "description": "回合结束后保持已完成的思考块展开，而不是折叠"
+ },
+ "proseOnlyThinking": {
+  "label": "仅正文思考",
+  "description": "在思考摘要中省略代码块，并用省略号替代"
+ },
+ "omitThinking": {
+  "label": "省略思考摘要",
+  "description": "指示上游提供商在响应中完全省略思考摘要（在支持的情况下）"
+ },
+ "externalThinking": {
+  "label": "外部思考",
+  "description": "私有便签本，不向用户显示。会禁用受支持的 GPT、Claude 与 Gemini 推理",
+  "warning": "风险自负：已有提供商将此请求形态标记为滥用，最高可能触发账号级处罚"
+ },
+ "model.loopGuard.enabled": {
+  "label": "循环防护",
+  "description": "为模型推理和正文启用自动流循环检测"
+ },
+ "model.loopGuard.checkAssistantContent": {
+  "label": "循环防护扫描正文",
+  "description": "除思考日志外，也对助手正文消息应用循环防护"
+ },
+ "model.loopGuard.toolCallReminder": {
+  "label": "循环防护工具调用提醒",
+  "description": "当 Gemini 推理流连续输出许多规划标题却未调用工具时，中断它并注入提醒以发起工具调用（需启用循环防护）"
+ },
+ "model.toolCallLoopGuard.enabled": {
+  "label": "工具调用循环防护",
+  "description": "跨回合检测重复的工具调用模式并注入纠偏引导"
+ },
+ "model.toolCallLoopGuard.threshold": {
+  "label": "工具调用循环阈值",
+  "description": "注入纠偏引导前所需的连续重复工具调用模式次数"
+ },
+ "model.toolCallLoopGuard.exemptTools": {
+  "label": "工具调用循环豁免工具",
+  "description": "工具名称（包括通过 bash 作为命令运行的工具，例如 mcp__peers_wait），可连续重复而不触发跨回合循环防护"
+ },
+ "inlineToolDescriptors": {
+  "label": "内联工具描述符",
+  "description": "在系统提示词中渲染完整工具描述符，并从提供商工具 schema 中剥离顶层/嵌套描述，使描述文本只发送一次。自动 = 对 Gemini 模型启用，其他情况禁用",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "对 Gemini 模型内联描述符；其他情况保留在工具 schema 中"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "始终在系统提示词中内联描述符"
+   },
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "仅在提供商工具 schema 中保留描述符"
+   }
+  ]
+ },
+ "includeModelInPrompt": {
+  "label": "在提示词中包含模型",
+  "description": "在系统提示词中显示当前模型标识，让代理知道自己用的是哪个模型"
+ },
+ "includeWorkspaceTree": {
+  "label": "包含工作区目录树",
+  "description": "在系统提示词中渲染工作区目录树。警告：当文件被修改时，这可能使跨会话的提示词缓存失效。"
+ },
+ "encourageEdits": {
+  "label": "鼓励编辑",
+  "description": "要求文件编辑必须使用 edit 工具，禁止 sed/perl/python 编辑"
+ },
+ "skillful": {
+  "label": "在提示词中列出技能",
+  "description": "在系统提示词中列出可用技能；禁用可节省上下文，并可用 /skillful 按会话切换"
+ },
+ "personality": {
+  "label": "个性",
+  "description": "渲染到系统提示词个性块中的沟通风格",
+  "options": [
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "简洁、以证据为先的工程师；密集、面向行动的回复"
+   },
+   {
+    "value": "friendly",
+    "label": "友好",
+    "description": "温暖、鼓励性的协作者，注重推进与士气"
+   },
+   {
+    "value": "pragmatic",
+    "label": "务实",
+    "description": "直接、高效的工程师，注重清晰与严谨"
+   },
+   {
+    "value": "none",
+    "label": "无",
+    "description": "完全省略个性块"
+   }
+  ]
+ },
+ "temperature": {
+  "label": "温度",
+  "description": "采样温度（0 = 确定性，1 = 创造性，-1 = 提供商默认值）",
+  "options": [
+   {
+    "value": "-1",
+    "label": "默认",
+    "description": "使用提供商默认值"
+   },
+   {
+    "value": "0",
+    "label": "0",
+    "description": "确定性"
+   },
+   {
+    "value": "0.2",
+    "label": "0.2",
+    "description": "专注"
+   },
+   {
+    "value": "0.5",
+    "label": "0.5",
+    "description": "均衡"
+   },
+   {
+    "value": "0.7",
+    "label": "0.7",
+    "description": "有创造性"
+   },
+   {
+    "value": "1",
+    "label": "1",
+    "description": "最大多样性"
+   }
+  ]
+ },
+ "topP": {
+  "label": "Top P",
+  "description": "核采样截断值（0-1，-1 = 提供商默认值）",
+  "options": [
+   {
+    "value": "-1",
+    "label": "默认",
+    "description": "使用提供商默认值"
+   },
+   {
+    "value": "0.1",
+    "label": "0.1",
+    "description": "高度专注"
+   },
+   {
+    "value": "0.3",
+    "label": "0.3",
+    "description": "专注"
+   },
+   {
+    "value": "0.5",
+    "label": "0.5",
+    "description": "均衡"
+   },
+   {
+    "value": "0.9",
+    "label": "0.9",
+    "description": "宽泛"
+   },
+   {
+    "value": "1",
+    "label": "1",
+    "description": "不做核采样过滤"
+   }
+  ]
+ },
+ "topK": {
+  "label": "Top K",
+  "description": "从概率最高的 K 个 token 中采样（-1 = 提供商默认值）",
+  "options": [
+   {
+    "value": "-1",
+    "label": "默认",
+    "description": "使用提供商默认值"
+   },
+   {
+    "value": "1",
+    "label": "1",
+    "description": "贪心取概率最高的 token"
+   },
+   {
+    "value": "20",
+    "label": "20",
+    "description": "专注"
+   },
+   {
+    "value": "40",
+    "label": "40",
+    "description": "均衡"
+   },
+   {
+    "value": "100",
+    "label": "100",
+    "description": "宽泛"
+   }
+  ]
+ },
+ "minP": {
+  "label": "Min P",
+  "description": "最小概率阈值（0-1，-1 = 提供商默认值）",
+  "options": [
+   {
+    "value": "-1",
+    "label": "默认",
+    "description": "使用提供商默认值"
+   },
+   {
+    "value": "0.01",
+    "label": "0.01",
+    "description": "非常宽松"
+   },
+   {
+    "value": "0.05",
+    "label": "0.05",
+    "description": "均衡"
+   },
+   {
+    "value": "0.1",
+    "label": "0.1",
+    "description": "严格"
+   }
+  ]
+ },
+ "presencePenalty": {
+  "label": "存在惩罚",
+  "description": "对引入已出现过的 token 施加惩罚（-1 = 提供商默认值）",
+  "options": [
+   {
+    "value": "-1",
+    "label": "默认",
+    "description": "使用提供商默认值"
+   },
+   {
+    "value": "0",
+    "label": "0",
+    "description": "无惩罚"
+   },
+   {
+    "value": "0.5",
+    "label": "0.5",
+    "description": "轻微鼓励新颖"
+   },
+   {
+    "value": "1",
+    "label": "1",
+    "description": "鼓励新颖"
+   },
+   {
+    "value": "2",
+    "label": "2",
+    "description": "强烈鼓励新颖"
+   }
+  ]
+ },
+ "repetitionPenalty": {
+  "label": "重复惩罚",
+  "description": "对重复 token 施加惩罚（-1 = 提供商默认值）",
+  "options": [
+   {
+    "value": "-1",
+    "label": "默认",
+    "description": "使用提供商默认值"
+   },
+   {
+    "value": "0.8",
+    "label": "0.8",
+    "description": "允许重复"
+   },
+   {
+    "value": "1",
+    "label": "1",
+    "description": "无惩罚"
+   },
+   {
+    "value": "1.1",
+    "label": "1.1",
+    "description": "轻微惩罚"
+   },
+   {
+    "value": "1.2",
+    "label": "1.2",
+    "description": "均衡"
+   },
+   {
+    "value": "1.5",
+    "label": "1.5",
+    "description": "强惩罚"
+   }
+  ]
+ },
+ "textVerbosity": {
+  "label": "文本详细度",
+  "description": "OpenAI Responses 与 Codex 的响应详细度（low、medium 或 high）",
+  "options": [
+   {
+    "value": "low",
+    "label": "低",
+    "description": "偏好简洁回复（默认）"
+   },
+   {
+    "value": "medium",
+    "label": "中",
+    "description": "平衡简洁与细节"
+   },
+   {
+    "value": "high",
+    "label": "高",
+    "description": "偏好详细回复"
+   }
+  ]
+ },
+ "tier.openai": {
+  "label": "服务层级 — OpenAI",
+  "description": "OpenAI / OpenAI-Codex 请求以及经 OpenRouter 路由的 OpenAI 系列模型的处理层级（none = 省略）。以 `service_tier` 发送。",
+  "options": [
+   {
+    "value": "none",
+    "label": "无",
+    "description": "省略 service_tier（标准处理）"
+   },
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "由提供商选择默认层级"
+   },
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "标准优先级处理"
+   },
+   {
+    "value": "flex",
+    "label": "Flex",
+    "description": "可用时成本更低、延迟更高"
+   },
+   {
+    "value": "scale",
+    "label": "Scale",
+    "description": "可用时使用 Scale Tier 额度"
+   },
+   {
+    "value": "priority",
+    "label": "优先",
+    "description": "更快、成本更高（高级请求）"
+   },
+   {
+    "value": "ultrafast",
+    "label": "极速",
+    "description": "最低延迟服务；需 OpenAI API 预览访问，或支持该能力的 Codex 与中继模型"
+   }
+  ]
+ },
+ "tier.anthropic": {
+  "label": "服务层级 — Anthropic",
+  "description": "Claude 请求的处理层级。`priority` 会在受支持的直连 Anthropic 模型上启用快速模式（`speed: \"fast\"`）；在 Bedrock/Vertex Claude 以及经 OpenRouter 时会被忽略。",
+  "options": [
+   {
+    "value": "none",
+    "label": "无",
+    "description": "标准处理"
+   },
+   {
+    "value": "priority",
+    "label": "优先",
+    "description": "在受支持的直连 Claude 模型上启用快速模式（`speed: \"fast\"`）；在 Bedrock/Vertex 上被忽略"
+   }
+  ]
+ },
+ "tier.google": {
+  "label": "服务层级 — Google",
+  "description": "Gemini（Google AI Studio + Vertex）请求以及经 OpenRouter 路由的 Google 系列模型的处理层级（none = 省略）。以顶层 `serviceTier` 字段发送。",
+  "options": [
+   {
+    "value": "none",
+    "label": "无",
+    "description": "标准处理"
+   },
+   {
+    "value": "flex",
+    "label": "Flex",
+    "description": "成本更低、延迟更高（Gemini API + Vertex）"
+   },
+   {
+    "value": "priority",
+    "label": "优先",
+    "description": "更快、可靠性更高（Gemini API + Vertex）"
+   }
+  ]
+ },
+ "tier.devin": {
+  "label": "服务层级 — Devin",
+  "description": "Devin 请求的处理层级。`priority` 会在模型具备快速通道（`-fast`、`-priority`、`-lightning` 线路 id）时使用它；与在 Devin 模型上执行 `/fast` 是同一个开关。",
+  "options": [
+   {
+    "value": "none",
+    "label": "无",
+    "description": "标准通道"
+   },
+   {
+    "value": "priority",
+    "label": "优先",
+    "description": "在模型具备快速通道（`-fast`/`-priority`/`-lightning`）时使用它们"
+   }
+  ]
+ },
+ "tier.subagent": {
+  "label": "服务层级 — 子代理",
+  "description": "为派生的 task/eval 子代理设置服务层级。继承 = 与主代理按系列实时层级保持一致（跟随 /fast）；选择某个值则将其应用于子代理模型所属的系列。",
+  "options": [
+   {
+    "value": "inherit",
+    "label": "继承",
+    "description": "与主代理按系列实时层级保持一致"
+   },
+   {
+    "value": "none",
+    "label": "无",
+    "description": "标准处理"
+   },
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "提供商默认层级选择（OpenAI 系列）"
+   },
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "标准优先级处理（OpenAI 系列）"
+   },
+   {
+    "value": "flex",
+    "label": "Flex",
+    "description": "弹性容量层级（OpenAI/Google 系列）"
+   },
+   {
+    "value": "scale",
+    "label": "Scale",
+    "description": "Scale Tier 额度（OpenAI 系列）"
+   },
+   {
+    "value": "priority",
+    "label": "优先",
+    "description": "在派生模型所有受支持的系列上使用优先"
+   },
+   {
+    "value": "ultrafast",
+    "label": "极速",
+    "description": "极速服务（OpenAI 系列，如可用）"
+   }
+  ]
+ },
+ "tier.advisor": {
+  "label": "服务层级 — 顾问",
+  "description": "为顾问模型设置服务层级。无 = 标准处理；继承 = 与主代理按系列实时层级保持一致；选择某个值则将其应用于顾问模型所属的系列。",
+  "options": [
+   {
+    "value": "inherit",
+    "label": "继承",
+    "description": "与主代理按系列实时层级保持一致"
+   },
+   {
+    "value": "none",
+    "label": "无",
+    "description": "标准处理"
+   },
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "提供商默认层级选择（OpenAI 系列）"
+   },
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "标准优先级处理（OpenAI 系列）"
+   },
+   {
+    "value": "flex",
+    "label": "Flex",
+    "description": "弹性容量层级（OpenAI/Google 系列）"
+   },
+   {
+    "value": "scale",
+    "label": "Scale",
+    "description": "Scale Tier 额度（OpenAI 系列）"
+   },
+   {
+    "value": "priority",
+    "label": "优先",
+    "description": "在该模型所有受支持的系列上使用优先"
+   },
+   {
+    "value": "ultrafast",
+    "label": "极速",
+    "description": "极速服务（OpenAI 系列，如可用）"
+   }
+  ]
+ },
+ "retry.maxRetries": {
+  "label": "重试次数",
+  "description": "API 出错时的最大重试次数",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 次重试"
+   },
+   {
+    "value": "2",
+    "label": "2 次重试"
+   },
+   {
+    "value": "3",
+    "label": "3 次重试"
+   },
+   {
+    "value": "5",
+    "label": "5 次重试"
+   },
+   {
+    "value": "10",
+    "label": "10 次重试"
+   }
+  ]
+ },
+ "retry.maxDelayMs": {
+  "label": "最大重试延迟",
+  "description": "两次重试之间的最长等待时间（毫秒）。当重试需要等待更久，且没有凭据或模型回退成功时，请求会快速失败而不是休眠（例如 Anthropic 3 小时的限流窗口）。0 表示取消该上限。"
+ },
+ "retry.waitForUsageReset": {
+  "label": "等待用量重置",
+  "description": "retry.maxDelayMs 范围内的用量限制等待本就允许。启用此项后，当提供商报告重置时间（例如 5 小时或每周配额窗口）时，也会等待超过该上限。等待可中止（󱊷），但也会占用子代理，因此无人值守运行时建议关闭。"
+ },
+ "retry.modelFallback": {
+  "label": "重试模型回退",
+  "description": "允许重试恢复在提供商出错后切换到 retry.fallbackChains 中的模型。与自动提升上下文无关"
+ },
+ "retry.fallbackOn": {
+  "label": "回退触发条件",
+  "description": "哪些失败的请求可以切换到已配置的回退模型",
+  "options": [
+   {
+    "value": "any",
+    "label": "任何错误",
+    "description": "任何提供商错误都可以切换模型"
+   },
+   {
+    "value": "usage-limit",
+    "label": "仅用量限制",
+    "description": "仅在用量限制时切换；其他错误在同一模型上重试，然后再报出"
+   },
+   {
+    "value": "except-usage-limit",
+    "label": "除用量限制外全部",
+    "description": "用量限制时等待其结束或报出；其他错误时切换"
+   }
+  ]
+ },
+ "retry.rateLimitWalksChain": {
+  "label": "限流时遍历回退链",
+  "description": "遇到限流时，如果某回合的思考由失败的模型签名，则不要为该回合保留 retry.fallbackChains 的遍历。关闭（默认）时，此类回合会持续重试被限流的模型，直到用完 retry.maxRetries 才进入回退链。"
+ },
+ "retry.usageAwareFallback": {
+  "label": "用量感知回退",
+  "description": "使用可靠的编码套餐配额报告，在触发硬性用量限制之前优先选择同提供商账号，其次选择已配置的回退模型。普通的已配置 API 密钥不在此列。"
+ },
+ "retry.usageReservePct": {
+  "label": "预留余量",
+  "description": "当剩余百分比低于该值时，将编码套餐模型视为接近上限。未知或未映射的用量会保留主模型。",
+  "options": [
+   {
+    "value": "5",
+    "label": "5%",
+    "description": "仅在几乎耗尽时才采取行动"
+   },
+   {
+    "value": "10",
+    "label": "10%",
+    "description": "均衡的安全余量"
+   },
+   {
+    "value": "15",
+    "label": "15%",
+    "description": "保守"
+   },
+   {
+    "value": "20",
+    "label": "20%",
+    "description": "提前保护"
+   },
+   {
+    "value": "25",
+    "label": "25%",
+    "description": "非常保守"
+   }
+  ]
+ },
+ "retry.usageReservePolicy": {
+  "label": "预留策略",
+  "description": "当所有同提供商编码套餐账号都处于预留余量之内时该怎么做。",
+  "options": [
+   {
+    "value": "confirm",
+    "label": "交互式确认",
+    "description": "交互式会话在确认之前保持使用主模型；后台代理自动回退"
+   },
+   {
+    "value": "auto",
+    "label": "自动回退",
+    "description": "始终选择下一个符合条件的已配置回退"
+   },
+   {
+    "value": "fail-closed",
+    "label": "失败关闭",
+    "description": "不消耗预留配额，也不选择回退"
+   }
+  ]
+ },
+ "retry.fallbackChains": {
+  "label": "重试回退链",
+  "description": "JSON 对象，将模型角色、模型选择器（\"provider/model-id\"）或提供商通配符（\"provider/*\"）映射到有序的回退选择器，例如 {\"default\":[\"openai/gpt-4o-mini\"],\"google/*\":[\"google-vertex/*\"]}。模型导向的键在该模型/提供商处于活动状态时生效，与角色无关；\"provider/*\" 条目保留失败模型的 id 并替换提供商。带 id 前缀的通配符（\"openrouter/google/*\"）会为失败模型的裸 id 重新加前缀（google/gemini-x -> openrouter/google/gemini-x），作为键时只匹配该前缀下该提供商的 id。回退条目可以携带显式的思考后缀（\"provider/model:low\"、\":high\"、\":max\"、\":off\"）；裸条目继承失败回合的思考力度，而 \"provider/*\" 条目始终继承。"
+ },
+ "retry.fallbackRevertPolicy": {
+  "label": "回退恢复策略",
+  "description": "回退之后何时返回主模型",
+  "options": [
+   {
+    "value": "cooldown-expiry",
+    "label": "冷却结束",
+    "description": "抑制窗口结束后返回主模型"
+   },
+   {
+    "value": "never",
+    "label": "从不",
+    "description": "保持在回退模型上，直到手动更改"
+   }
+  ]
+ },
+ "providers.anthropic.serverSideFallback": {
+  "label": "Anthropic 服务端回退（Fable 5）",
+  "description": "当 Claude Fable 5 / Mythos 5 请求被 Anthropic 的安全分类器拦截时，在服务端改用 Claude Opus 5 重试（Anthropic `server-side-fallback-2026-06-01` beta）。需主动启用——保持关闭会为所有请求保留回退前的行为。"
+ },
+ "providers.ollama-cloud.maxConcurrency": {
+  "label": "Ollama Cloud 最大并发",
+  "description": "每个进程最多同时运行的 Ollama Cloud 子代理数量；0 表示不设该提供商专属限制"
+ },
+ "providers.webSearchTimeoutSeconds": {
+  "label": "网页搜索超时",
+  "description": "每个提供商搜索传输的硬性超时（秒），超过后 web_search 会前进到下一个回退（最大 300）",
+  "options": [
+   {
+    "value": "30",
+    "label": "30 秒"
+   },
+   {
+    "value": "60",
+    "label": "1 分钟"
+   },
+   {
+    "value": "120",
+    "label": "2 分钟"
+   },
+   {
+    "value": "180",
+    "label": "3 分钟"
+   },
+   {
+    "value": "300",
+    "label": "5 分钟"
+   }
+  ]
+ },
+ "providers.fireworksTier": {
+  "label": "Fireworks 层级",
+  "description": "Fireworks 请求的服务路径。优先会发送 `service_tier: \"priority\"`，在高峰流量时以更高价格换取更高可靠性；标准则省略它。Fast（`-fast`）模型忽略此项——Fast 有自己的服务路径。",
+  "options": [
+   {
+    "value": "standard",
+    "label": "标准",
+    "description": "默认服务路径（不发送 service_tier）"
+   },
+   {
+    "value": "priority",
+    "label": "优先",
+    "description": "优先服务路径：可靠性更高，按 token 计费更贵"
+   }
+  ]
+ },
+ "providers.tinyModelDevice": {
+  "label": "微型模型设备",
+  "description": "本地微型模型（标题 + 记忆）的推理后端：ONNX 执行提供程序，或用 `mlx` 在 Apple 芯片上下载 MLX 权重并通过 mlx-lm 运行。默认使用仅 CPU 的 ONNX。环境变量 PI_TINY_DEVICE 会覆盖此项。",
+  "options": [
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "仅 CPU 推理"
+   },
+   {
+    "value": "gpu",
+    "label": "GPU",
+    "description": "加速提供程序（WebGPU/Metal、CUDA 或 DirectML）"
+   },
+   {
+    "value": "cpu",
+    "label": "CPU",
+    "description": "仅 CPU 推理"
+   },
+   {
+    "value": "mlx",
+    "label": "MLX",
+    "description": "通过 mlx-lm 使用 Apple 芯片 GPU（Python 子进程；macOS arm64）"
+   },
+   {
+    "value": "metal",
+    "label": "Metal",
+    "description": "MLX 的别名"
+   },
+   {
+    "value": "webgpu",
+    "label": "WebGPU",
+    "description": "WebGPU/Metal 后端"
+   },
+   {
+    "value": "cuda",
+    "label": "CUDA",
+    "description": "NVIDIA CUDA（Linux x64）"
+   },
+   {
+    "value": "dml",
+    "label": "DirectML",
+    "description": "DirectML 后端（Windows）"
+   },
+   {
+    "value": "coreml",
+    "label": "CoreML",
+    "description": "Apple CoreML（需主动启用；可能加载失败）"
+   },
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "让 ONNX Runtime 选择提供程序"
+   },
+   {
+    "value": "wasm",
+    "label": "WASM",
+    "description": "WebAssembly 后端"
+   },
+   {
+    "value": "webnn",
+    "label": "WebNN",
+    "description": "WebNN 后端"
+   },
+   {
+    "value": "webnn-gpu",
+    "label": "WebNN GPU",
+    "description": "WebNN GPU 设备"
+   },
+   {
+    "value": "webnn-cpu",
+    "label": "WebNN CPU",
+    "description": "WebNN CPU 设备"
+   },
+   {
+    "value": "webnn-npu",
+    "label": "WebNN NPU",
+    "description": "WebNN NPU 设备"
+   }
+  ]
+ },
+ "providers.tinyModelDtype": {
+  "label": "微型模型精度",
+  "description": "本地微型模型的 ONNX 量化/精度。默认使用各模型随附的 dtype（q4）；较低精度更快，较高精度更忠实。MLX 后端会忽略此项（其仓库已预量化为 4 位）。环境变量 PI_TINY_DTYPE 会覆盖此项。",
+  "options": [
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "各模型随附的 dtype（当前为 q4）"
+   },
+   {
+    "value": "q4",
+    "label": "q4",
+    "description": "4 位权重；最小最快"
+   },
+   {
+    "value": "q4f16",
+    "label": "q4f16",
+    "description": "4 位权重 + fp16 激活"
+   },
+   {
+    "value": "q8",
+    "label": "q8",
+    "description": "8 位量化"
+   },
+   {
+    "value": "fp16",
+    "label": "fp16",
+    "description": "16 位浮点；更忠实、体积更大"
+   },
+   {
+    "value": "fp32",
+    "label": "fp32",
+    "description": "全精度；最大最慢"
+   },
+   {
+    "value": "int8",
+    "label": "int8",
+    "description": "有符号 8 位整数"
+   },
+   {
+    "value": "uint8",
+    "label": "uint8",
+    "description": "无符号 8 位整数"
+   },
+   {
+    "value": "bnb4",
+    "label": "bnb4",
+    "description": "bitsandbytes 4 位"
+   },
+   {
+    "value": "q2",
+    "label": "q2",
+    "description": "2 位权重"
+   },
+   {
+    "value": "q2f16",
+    "label": "q2f16",
+    "description": "2 位权重 + fp16 激活"
+   },
+   {
+    "value": "q1",
+    "label": "q1",
+    "description": "1 位权重"
+   },
+   {
+    "value": "q1f16",
+    "label": "q1f16",
+    "description": "1 位权重 + fp16 激活"
+   },
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "让 transformers.js 按设备选择"
+   }
+  ]
+ },
+ "providers.autoThinkingMaxEffort": {
+  "label": "自动思考上限",
+  "description": "`auto` 分类器可以解析到的最高思考力度。`xhigh` 让分类器最高只到顶层的下一级，因此只有显式 `ultrathink` 才能达到 `max`；`max` 允许分类器判定为特殊的回合在支持该层级的模型上按最高层级计费。",
+  "options": [
+   {
+    "value": "xhigh",
+    "label": "xhigh",
+    "description": "分类器止于 xhigh（默认）"
+   },
+   {
+    "value": "max",
+    "label": "max",
+    "description": "分类器可在模型支持时解析到 max"
+   }
+  ]
+ },
+ "features.unexpectedStopDetection": {
+  "label": "意外停止",
+  "description": "当助手在没有可见消息的情况下停止时自动恢复。智能 还会用小模型对纯文本停止进行分类。",
+  "options": [
+   {
+    "value": "none",
+    "label": "无",
+    "description": "禁用"
+   },
+   {
+    "value": "mechanical",
+    "label": "机械式",
+    "description": "在没有任何可见助手消息时重试停止；工具调用被排除（默认）"
+   },
+   {
+    "value": "smart",
+    "label": "智能",
+    "description": "机械式 + 用小模型对纯文本停止进行分类"
+   }
+  ]
+ },
+ "providers.kimiApiFormat": {
+  "label": "Kimi API 格式",
+  "description": "Kimi Code 提供商的 API 格式（自动 会跟随实时模型元数据）",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "使用模型服务端声明的协议"
+   },
+   {
+    "value": "openai",
+    "label": "OpenAI",
+    "description": "api.kimi.com"
+   },
+   {
+    "value": "anthropic",
+    "label": "Anthropic",
+    "description": "api.moonshot.ai"
+   }
+  ]
+ }
+}

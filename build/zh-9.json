@@ -1,0 +1,564 @@
+{
+ "disassembler.backend": {
+  "label": "反汇编器",
+  "description": "read 与 eval 的 dsm 命名空间中分析选择器的后端；裸可执行文件读取仅显示元数据。Auto 在已安装时使用 IDA Pro，否则使用 Ghidra（首次分析时下载）；Binary Ninja 仅在选中时使用",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "找到带 idalib 的安装时使用 IDA Pro，否则使用 Ghidra；绝不使用 Binary Ninja"
+   },
+   {
+    "value": "ghidra",
+    "label": "Ghidra",
+    "description": "通过 PyGhidra 使用 Ghidra；未安装时在首次分析时准备 Ghidra 12.2、JDK 25 和 PyGhidra"
+   },
+   {
+    "value": "ida",
+    "label": "IDA Pro",
+    "description": "通过 idalib 使用 IDA Pro；找不到安装时禁用分析"
+   },
+   {
+    "value": "binja",
+    "label": "Binary Ninja",
+    "description": "通过其无头 Python API 使用 Binary Ninja（需要支持无头模式的许可证）；Auto 绝不会选择它；找不到安装时禁用分析"
+   },
+   {
+    "value": "none",
+    "label": "无",
+    "description": "仅显示可执行文件元数据；禁用分析"
+   }
+  ]
+ },
+ "disassembler.maxOpen": {
+  "label": "最大打开数据库数",
+  "description": "每个项目同时打开的数据库上限（每个数据库在 omp ps 中是一个反汇编单元，标注其所属后端与二进制文件）；再打开一个会淘汰无人引用的空闲数据库。用完后请关闭保留的 dsm 句柄",
+  "options": [
+   {
+    "value": "2",
+    "label": "2"
+   },
+   {
+    "value": "4",
+    "label": "4"
+   },
+   {
+    "value": "8",
+    "label": "8"
+   },
+   {
+    "value": "16",
+    "label": "16"
+   }
+  ]
+ },
+ "disassembler.idleCloseSec": {
+  "label": "空闲关闭超时",
+  "description": "保存并关闭空闲超过指定秒数的无人引用数据库（0 = 从不）；保留的 dsm 句柄保持打开。重新打开时 exec 命名空间会重置",
+  "options": [
+   {
+    "value": "0",
+    "label": "从不"
+   },
+   {
+    "value": "300",
+    "label": "5 分钟"
+   },
+   {
+    "value": "900",
+    "label": "15 分钟"
+   },
+   {
+    "value": "1800",
+    "label": "30 分钟"
+   },
+   {
+    "value": "3600",
+    "label": "1 小时"
+   }
+  ]
+ },
+ "ida.python": {
+  "label": "IDA Python 解释器",
+  "description": "能够导入 ida_domain 和 idapro 的 Python 解释器；留空则自动检测"
+ },
+ "ida.installDir": {
+  "label": "IDA 安装目录",
+  "description": "包含 libidalib 的目录，导出为 IDADIR；留空则自动检测（$IDADIR、ida-config.json、标准安装路径）"
+ },
+ "ghidra.installDir": {
+  "label": "Ghidra 安装目录",
+  "description": "Ghidra 12+ 安装目录（包含 Ghidra/application.properties）；留空则使用 $GHIDRA_INSTALL_DIR、Homebrew，否则使用 ~/.omp/ghidra 下的托管下载"
+ },
+ "ghidra.python": {
+  "label": "Ghidra Python 解释器",
+  "description": "能够导入 pyghidra 的 Python 解释器；留空则使用由安装包自带 wheel 构建的托管 venv"
+ },
+ "binja.installDir": {
+  "label": "Binary Ninja 安装目录",
+  "description": "包含 Binary Ninja 核心库的目录，或 macOS 的 .app 包；留空则使用 $BN_INSTALL_DIR、Binary Ninja 用户文件夹中的 lastrun 文件，然后是默认安装位置"
+ },
+ "binja.python": {
+  "label": "Binary Ninja Python 解释器",
+  "description": "能从安装目录的 python 目录加载 Binary Ninja API 的 Python 3 解释器；留空则自动检测"
+ },
+ "mcp.enableProjectConfig": {
+  "label": "MCP 项目配置",
+  "description": "从项目根目录加载 .mcp.json/mcp.json"
+ },
+ "mcp.startupTimeoutMs": {
+  "label": "MCP 启动窗口",
+  "description": "等待初始 MCP 工具发现的毫秒数；0 表示一直等到连接稳定"
+ },
+ "mcp.shared": {
+  "label": "共享 MCP 服务器",
+  "description": "通过守护进程运行 MCP 服务器，让每个 omp 实例对每个服务器共用同一个进程和缓存的工具目录。持有会话的服务器仍为每个实例保留一个进程（不可用时回退为私有服务器）"
+ },
+ "mcp.idleStopMinutes": {
+  "label": "MCP 空闲停止",
+  "description": "共享 MCP 服务器闲置指定分钟数后停止；下次请求时自动重启"
+ },
+ "mcp.evalNamespaces": {
+  "label": "MCP eval 命名空间",
+  "description": "将每个 MCP 服务器暴露为 eval 全局对象（github.create_issue(...)），而不是顶层工具或工具命令"
+ },
+ "mcp.builtinTransforms": {
+  "label": "MCP 内置转换",
+  "description": "跳过 omp 自带工具已替代的已知 MCP 服务器（如 eval 运行 JavaScript 时的 Codex node_repl）"
+ },
+ "mcp.renderMarkdownResults": {
+  "label": "MCP Markdown 结果",
+  "description": "将会话记录中的非 JSON MCP 文本结果渲染为 Markdown"
+ },
+ "mcp.notifications": {
+  "label": "MCP 更新注入",
+  "description": "将 MCP 资源更新注入代理对话"
+ },
+ "mcp.notificationDebounceMs": {
+  "label": "MCP 通知防抖",
+  "description": "MCP 资源更新注入对话前的防抖窗口（毫秒）"
+ },
+ "secrets.enabled": {
+  "label": "隐藏机密",
+  "description": "在发送给 AI 提供商前混淆已配置的机密，并遮蔽凭据格式的令牌"
+ },
+ "tts.localVoice": {
+  "label": "本地 TTS 音色",
+  "description": "本地 TTS 后端使用的 Phonon 音色（美式/英式，女声/男声）",
+  "options": [
+   {
+    "value": "harper",
+    "label": "Harper（美式女声）"
+   },
+   {
+    "value": "hadley",
+    "label": "Hadley（美式女声）"
+   },
+   {
+    "value": "delia",
+    "label": "Delia（美式女声）"
+   },
+   {
+    "value": "everly",
+    "label": "Everly（美式女声）"
+   },
+   {
+    "value": "easton",
+    "label": "Easton（美式男声）"
+   },
+   {
+    "value": "preston",
+    "label": "Preston（美式男声）"
+   },
+   {
+    "value": "miles",
+    "label": "Miles（美式男声）"
+   },
+   {
+    "value": "trevor",
+    "label": "Trevor（美式男声）"
+   },
+   {
+    "value": "maeve",
+    "label": "Maeve（英式女声）"
+   },
+   {
+    "value": "bryony",
+    "label": "Bryony（英式女声）"
+   },
+   {
+    "value": "edwin",
+    "label": "Edwin（英式男声）"
+   },
+   {
+    "value": "hugh",
+    "label": "Hugh（英式男声）"
+   }
+  ]
+ },
+ "tts.localSpeed": {
+  "label": "本地 TTS 语速",
+  "description": "本地 TTS 后端的语速（tts 工具、omp say）。1 = 正常；限制在 0.8–1.3",
+  "options": [
+   {
+    "value": "0.8",
+    "label": "0.8×"
+   },
+   {
+    "value": "0.9",
+    "label": "0.9×"
+   },
+   {
+    "value": "1",
+    "label": "1×（正常）"
+   },
+   {
+    "value": "1.1",
+    "label": "1.1×"
+   },
+   {
+    "value": "1.2",
+    "label": "1.2×"
+   },
+   {
+    "value": "1.3",
+    "label": "1.3×"
+   }
+  ]
+ },
+ "speech.enabled": {
+  "label": "语音朗读",
+  "description": "在助手输出流式生成时通过扬声器朗读"
+ },
+ "speech.cloud": {
+  "label": "云端语音朗读",
+  "description": "通过 modelRoles.speech 及其回退中配置的云端语音模型（openai-speech/xai-tts）朗读，并把每个朗读片段发送到该端点。关闭时朗读仍使用本地 Phonon"
+ },
+ "speech.mode": {
+  "label": "语音朗读模式",
+  "description": "朗读内容：all = 助手消息 + 思考；assistant = 仅消息；yield = 仅在回合结束时朗读最后一条消息",
+  "options": [
+   {
+    "value": "all",
+    "label": "全部（消息 + 思考）"
+   },
+   {
+    "value": "assistant",
+    "label": "助手消息"
+   },
+   {
+    "value": "yield",
+    "label": "仅最后一条消息"
+   }
+  ]
+ },
+ "speech.enhanced": {
+  "label": "增强语音改写",
+  "description": "合成前用 tiny/smol 模型将助手输出改写为自然口语（描述代码、去掉链接和 markdown）。失败时回退到机械清理"
+ },
+ "speech.voice": {
+  "label": "语音朗读音色",
+  "description": "朗读助手输出时使用的 Phonon 音色",
+  "options": [
+   {
+    "value": "harper",
+    "label": "Harper（美式女声）"
+   },
+   {
+    "value": "hadley",
+    "label": "Hadley（美式女声）"
+   },
+   {
+    "value": "delia",
+    "label": "Delia（美式女声）"
+   },
+   {
+    "value": "everly",
+    "label": "Everly（美式女声）"
+   },
+   {
+    "value": "easton",
+    "label": "Easton（美式男声）"
+   },
+   {
+    "value": "preston",
+    "label": "Preston（美式男声）"
+   },
+   {
+    "value": "miles",
+    "label": "Miles（美式男声）"
+   },
+   {
+    "value": "trevor",
+    "label": "Trevor（美式男声）"
+   },
+   {
+    "value": "maeve",
+    "label": "Maeve（英式女声）"
+   },
+   {
+    "value": "bryony",
+    "label": "Bryony（英式女声）"
+   },
+   {
+    "value": "edwin",
+    "label": "Edwin（英式男声）"
+   },
+   {
+    "value": "hugh",
+    "label": "Hugh（英式男声）"
+   }
+  ]
+ },
+ "speech.speed": {
+  "label": "语音朗读语速",
+  "description": "朗读助手输出时的语速。1 = 正常；限制在 0.8–1.3",
+  "options": [
+   {
+    "value": "0.8",
+    "label": "0.8×"
+   },
+   {
+    "value": "0.9",
+    "label": "0.9×"
+   },
+   {
+    "value": "1",
+    "label": "1×（正常）"
+   },
+   {
+    "value": "1.1",
+    "label": "1.1×"
+   },
+   {
+    "value": "1.2",
+    "label": "1.2×"
+   },
+   {
+    "value": "1.3",
+    "label": "1.3×"
+   }
+  ]
+ },
+ "stt.enabled": {
+  "label": "语音转文字",
+  "description": "启用通过麦克风进行语音转文字输入"
+ },
+ "stt.submitTrigger": {
+  "label": "语音转文字提交触发",
+  "description": "选择语音听写何时自动提交：从不、松开（2 个词以上）、松开且句子完整，或当我说“提交”。",
+  "options": [
+   {
+    "value": "never",
+    "label": "从不",
+    "description": "从不自动提交；插入听写内容并留在编辑器中。"
+   },
+   {
+    "value": "release",
+    "label": "松开",
+    "description": "松开时若话语有 2 个及以上单词则提交，以避免误发送。"
+   },
+   {
+    "value": "release-complete",
+    "label": "松开且句子完整",
+    "description": "松开时若话语以句末标点（. ? ! 等）结尾则提交。"
+   },
+   {
+    "value": "say-submit",
+    "label": "当我说“提交”时",
+    "description": "若话语以包含 'submit' 的单词结尾则提交（提交前会去掉该词）。"
+   }
+  ]
+ },
+ "live.voice": {
+  "label": "实时语音音色",
+  "description": "实时语音会话的音色；自定义实时端点可能支持其他名称（在配置中设置）",
+  "options": [
+   {
+    "value": "arbor",
+    "label": "Arbor"
+   },
+   {
+    "value": "aube",
+    "label": "Aube"
+   },
+   {
+    "value": "breeze",
+    "label": "Breeze"
+   },
+   {
+    "value": "bubbie",
+    "label": "Bubbie"
+   },
+   {
+    "value": "cove",
+    "label": "Cove"
+   },
+   {
+    "value": "ember",
+    "label": "Ember"
+   },
+   {
+    "value": "haetsal",
+    "label": "Haetsal"
+   },
+   {
+    "value": "hanul",
+    "label": "Hanul"
+   },
+   {
+    "value": "himari",
+    "label": "Himari"
+   },
+   {
+    "value": "juniper",
+    "label": "Juniper"
+   },
+   {
+    "value": "leher",
+    "label": "Leher"
+   },
+   {
+    "value": "maple",
+    "label": "Maple"
+   },
+   {
+    "value": "marin",
+    "label": "Marin"
+   },
+   {
+    "value": "miko",
+    "label": "Miko"
+   },
+   {
+    "value": "neer",
+    "label": "Neer"
+   },
+   {
+    "value": "porto",
+    "label": "Porto"
+   },
+   {
+    "value": "rindo",
+    "label": "Rindo"
+   },
+   {
+    "value": "rio",
+    "label": "Rio"
+   },
+   {
+    "value": "rivage",
+    "label": "Rivage"
+   },
+   {
+    "value": "selva",
+    "label": "Selva"
+   },
+   {
+    "value": "sol",
+    "label": "Sol"
+   },
+   {
+    "value": "sonna",
+    "label": "Sonna"
+   },
+   {
+    "value": "spruce",
+    "label": "Spruce"
+   },
+   {
+    "value": "tinta",
+    "label": "Tinta"
+   },
+   {
+    "value": "vale",
+    "label": "Vale"
+   },
+   {
+    "value": "viola",
+    "label": "Viola"
+   }
+  ]
+ },
+ "live.endpoint": {
+  "label": "实时端点",
+  "description": "用于实时语音的 OpenAI Realtime WebRTC 兼容服务器基础 URL（例如 http://127.0.0.1:8080/v1），替代 Codex；留空则使用 Codex"
+ },
+ "live.apiKey": {
+  "label": "实时端点 API 密钥",
+  "description": "仅发送给实时端点的 Bearer 密钥：字面值、环境变量名或 !command"
+ },
+ "collab.relayUrl": {
+  "label": "中继 URL",
+  "description": "/collab 使用的中继（wss://host[:port]）"
+ },
+ "collab.webUrl": {
+  "label": "Web UI URL",
+  "description": "/collab 链接使用的浏览器 UI；留空则由 collab.relayUrl 推导；显式 http:// 仅限 localhost"
+ },
+ "collab.displayName": {
+  "label": "显示名称",
+  "description": "向其他协作参与者显示的名称（默认：操作系统用户名）"
+ },
+ "collab.autoStart": {
+  "label": "自动启动",
+  "description": "每个交互式会话启动时通过 collab.relayUrl 托管，并发布到本地注册表（omp collab list）；切换会话时轮换房间",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "仅在运行 /collab 时共享"
+   },
+   {
+    "value": "view",
+    "label": "仅查看",
+    "description": "自动托管；注册表分发仅查看链接（omp collab link --view）"
+   },
+   {
+    "value": "control",
+    "label": "控制",
+    "description": "自动托管；注册表分发可向会话发送提示词的控制链接"
+   }
+  ]
+ },
+ "share.serverUrl": {
+  "label": "共享服务器",
+  "description": "/share 使用的查看器/上传基础地址（加密 blob 上传 + 查看器；链接为 <base>/<id>#<key>）"
+ },
+ "share.store": {
+  "label": "共享存储",
+  "description": "/share 上传加密会话 blob 的位置",
+  "options": [
+   {
+    "value": "blob",
+    "label": "加密 Blob",
+    "description": "上传到共享服务器（无需 GitHub 账户；避免 gist API 速率限制）"
+   },
+   {
+    "value": "gist",
+    "label": "GitHub Gist",
+    "description": "推送到私密 gist（需要已认证的 gh），失败时回退到共享服务器"
+   }
+  ]
+ },
+ "share.redactSecrets": {
+  "label": "共享机密遮蔽",
+  "description": "上传前对 /share 快照运行机密混淆器（使用 secrets.* 配置）"
+ },
+ "stream.serverUrl": {
+  "label": "流服务器",
+  "description": "`omp stream` 使用的实时流服务器（https://host[:port]）；观众在 <base>/<你的 Stencil 用户名> 观看"
+ },
+ "stream.redactPatterns": {
+  "label": "额外遮蔽模式",
+  "description": "除 env/secrets.yml 的值和内置凭据格式外，从每条流式记录中额外遮蔽的正则表达式"
+ },
+ "telemetry.otlpExportEnabled": {
+  "label": "OTLP 遥测导出",
+  "description": "允许 OMP 使用 OTEL_* 端点导出追踪、日志和指标。更改在下次启动时生效。"
+ },
+ "spotlight.experiment.enabled": {
+  "label": "Spotlight 实验",
+  "description": "使用 Stencil Spotlight 对工具输出进行整形并对查找结果排序，同时把每个整形后的结果记录到会话"
+ }
+}

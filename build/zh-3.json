@@ -1,0 +1,467 @@
+{
+ "computer.maxWidth": {
+  "label": "Computer 截图宽度",
+  "description": "截图的最大宽度（像素）"
+ },
+ "computer.maxHeight": {
+  "label": "Computer 截图高度",
+  "description": "截图的最大高度（像素）"
+ },
+ "computer.takeover": {
+  "label": "Computer 接管",
+  "description": "窗口输入何时接管真实的指针和键盘（按 Escape 可中止），而不是在后台运行",
+  "options": [
+   {
+    "value": "fallback",
+    "label": "回退",
+    "description": "优先后台执行；当某次调用的后台通道不可用时，短暂将目标窗口置前，再交还焦点给你的应用（在 macOS 上即使你仍在输入）。代理也可以在单次调用中请求接管"
+   },
+   {
+    "value": "foreground",
+    "label": "前台",
+    "description": "由 omp 而非代理决定：对已位于你面前的窗口、以及后台通道不可用的调用接管输入；其余情况保持后台"
+   },
+   {
+    "value": "always",
+    "label": "总是",
+    "description": "由 omp 而非代理决定：对每次窗口和元素输入调用都接管，将该次调用的目标置前，然后交还焦点给你的应用"
+   },
+   {
+    "value": "refuse",
+    "label": "拒绝",
+    "description": "从不接管：后台通道不可用的调用会失败，代理自身的接管、置前、激活式打开、桌面输入以及 macOS 菜单（右键菜单、弹出按钮和菜单按钮，打开期间会占用键盘）也同样被拒绝"
+   }
+  ]
+ },
+ "images.questionTimeoutMs": {
+  "label": "图片问答超时",
+  "description": "read 的 ?q= 图片问答背后视觉模型调用的单次请求超时，单位毫秒。提供方卡住时会以超时错误快速失败，而不是一直阻塞到手动中止。设为 0 表示禁用超时。",
+  "options": [
+   {
+    "value": "0",
+    "label": "禁用"
+   },
+   {
+    "value": "60000",
+    "label": "1 分钟"
+   },
+   {
+    "value": "120000",
+    "label": "2 分钟"
+   },
+   {
+    "value": "180000",
+    "label": "3 分钟"
+   },
+   {
+    "value": "300000",
+    "label": "5 分钟"
+   }
+  ]
+ },
+ "images.questionRouting": {
+  "label": "图片问答路由",
+  "description": "由哪个模型回答 read 的 ?q= 图片问答。Auto 依次尝试视觉角色、默认角色和当前活动模型，然后是任意可用的视觉模型（可能位于其他提供商）。Active 仅使用当前活动模型，若其无法读取图片则失败。",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "依次为视觉角色、默认角色、活动模型，然后是任意视觉模型。"
+   },
+   {
+    "value": "active",
+    "label": "仅活动模型",
+    "description": "从不将图片发送给其他模型或提供商。"
+   }
+  ]
+ },
+ "checkpoint.enabled": {
+  "label": "检查点/回溯",
+  "description": "启用检查点与回溯工具，用于上下文检查点"
+ },
+ "fetch.enabled": {
+  "label": "读取 URL",
+  "description": "允许 read 工具抓取并处理 URL"
+ },
+ "vault.enabled": {
+  "label": "Obsidian Vault",
+  "description": "启用 vault:// 内部 URL，通过 Obsidian CLI 读取和编辑 Obsidian vault 内容。禁用时，vault:// 解析会被拒绝，系统提示词中也会省略 vault:// 条目。"
+ },
+ "github.enabled": {
+  "label": "GitHub CLI",
+  "description": "启用 github 工具（按操作分派的仓库、issue、PR、diff、搜索、检出、推送和 Actions 监视工作流）"
+ },
+ "gitlab.enabled": {
+  "label": "GitLab CLI",
+  "description": "启用 gitlab 工具（按操作分派的项目、文件、issue、合并请求、讨论、搜索、检出、推送和 CI 流水线工作流）"
+ },
+ "github.cache.enabled": {
+  "label": "GitHub 视图缓存",
+  "description": "将 forge 概览和 diff 缓存到 ~/.omp/cache/github-cache.db"
+ },
+ "github.cache.softTtlSec": {
+  "label": "GitHub 缓存软 TTL",
+  "description": "缓存 forge 概览在此秒数后重新校验；diff 每次实时读取都会检查修订版本"
+ },
+ "github.cache.hardTtlSec": {
+  "label": "GitHub 缓存硬 TTL",
+  "description": "缓存 forge 行和保留的 diff 快照的最长存续时间（秒；默认 7 天）"
+ },
+ "web_search.enabled": {
+  "label": "网页搜索",
+  "description": "启用 web_search 工具以获取实时网页结果"
+ },
+ "security.enabled": {
+  "label": "安全",
+  "description": "启用 OMP 原生的安全扫描规划、执行，以及只读的 security:// 资源命名空间"
+ },
+ "ask.enabled": {
+  "label": "提问",
+  "description": "启用 ask 工具，向用户发起交互式提问"
+ },
+ "out.enabled": {
+  "label": "Out",
+  "description": "允许代理在任务中途通过写入 out:// 回复，像普通回复一样显示且不结束当前回合。未设置时：交互式 TUI 开启，print、RPC 和 ACP 关闭"
+ },
+ "tools.intentTracing": {
+  "label": "意图追踪",
+  "description": "要求代理在执行每次工具调用前说明其意图。未设置时：交互式 TUI 开启，print、RPC、ACP 和 SDK 会话关闭"
+ },
+ "tools.abortOnFabricatedResult": {
+  "label": "伪造工具结果时中止",
+  "description": "启用带内工具调用时，一旦模型在回合中途开始编造工具结果就立即停止。禁用则让模型生成完毕，再丢弃伪造的续写内容"
+ },
+ "tools.maxTimeout": {
+  "label": "工具最大超时",
+  "description": "代理可为任意工具设置的最大超时（秒，0 = 不限制）",
+  "options": [
+   {
+    "value": "0",
+    "label": "不限制"
+   },
+   {
+    "value": "30",
+    "label": "30 秒"
+   },
+   {
+    "value": "60",
+    "label": "60 秒"
+   },
+   {
+    "value": "120",
+    "label": "120 秒"
+   },
+   {
+    "value": "300",
+    "label": "5 分钟"
+   },
+   {
+    "value": "600",
+    "label": "10 分钟"
+   }
+  ]
+ },
+ "async.enabled": {
+  "label": "异步执行",
+  "description": "启用异步 bash 命令和后台任务执行"
+ },
+ "async.printWake": {
+  "label": "任务结果唤醒 Print 模式",
+  "description": "在 print 模式（-p、--mode json）下，只要本次运行的后台任务仍在进行，最后一个提示词之后仍继续运行，并在每个任务有结果时于同一会话中开启新一轮；没有待处理的任务或结果时退出。关闭时：print 模式在提示词处理完后退出并取消正在运行的任务，缓慢的 bash/eval 调用也不会自动转入后台"
+ },
+ "async.widgets": {
+  "label": "实时任务小组件",
+  "description": "为每个运行中的后台任务绘制实时小组件（由其输出生成图表、条形、状态网格），显示在 wait 卡片、任务胶囊和任务面板中，并为较长的 shell 命令生成一行说明。`widget` 模型角色（默认 `smol`）为每个任务编写一个规格和至多一条说明；后续更新无需再调用模型"
+ },
+ "wait.idleTimeout": {
+  "label": "Wait 空闲超时",
+  "description": "没有新进展时，`wait` 等待代理自身的后台任务和服务多久后返回一份仍在运行的快照。阶梯：5 秒，连续等待时为 4 分钟。指定时长：每次都使用该窗口。无：只有任务或服务结束、收到消息、引导或中断才会结束等待。等待回复时仍使用阶梯",
+  "options": [
+   {
+    "value": "ladder",
+    "label": "阶梯",
+    "description": "默认；5 秒，连续等待时为 4 分钟"
+   },
+   {
+    "value": "1m",
+    "label": "1 分钟"
+   },
+   {
+    "value": "5m",
+    "label": "5 分钟"
+   },
+   {
+    "value": "15m",
+    "label": "15 分钟"
+   },
+   {
+    "value": "30m",
+    "label": "30 分钟"
+   },
+   {
+    "value": "1h",
+    "label": "1 小时"
+   },
+   {
+    "value": "none",
+    "label": "无",
+    "description": "阻塞直到任务或服务结束，或收到消息"
+   }
+  ]
+ },
+ "tools.commands": {
+  "label": "工具命令",
+  "description": "将少用（可按需发现）的工具挂载为 bash 命令，并提供由 schema 生成的 `--help`，而不是在每次请求时都发送它们的 schema。需要 bash 工具：没有 bash 的会话会保留所有已启用工具的顶层形式。禁用则将所有已启用工具暴露在顶层。"
+ },
+ "tools.commandDocs": {
+  "label": "工具命令提示词文档",
+  "description": "选择哪些挂载的命令在系统提示词中内联其 `--help` 文本。内置模式让核心工具内联，MCP 和扩展工具则按需提供。",
+  "options": [
+   {
+    "value": "inline",
+    "label": "所有命令",
+    "description": "为每个挂载的命令内联帮助。"
+   },
+   {
+    "value": "builtins",
+    "label": "仅内置",
+    "description": "内联内置帮助；MCP 和扩展帮助按需提供。"
+   },
+   {
+    "value": "catalog",
+    "label": "仅目录",
+    "description": "列出所有命令；按需运行 `--help`。"
+   }
+  ]
+ },
+ "tools.commandInline": {
+  "label": "工具命令内联帮助",
+  "description": "当工具命令提示词文档为“仅内置”时，也内联名称匹配这些 glob 模式的动态命令（例如 mcp__context_mode_*）。选择“仅目录”时忽略此设置。"
+ },
+ "tools.commandNotices": {
+  "label": "工具命令挂载通知",
+  "description": "当 MCP 或扩展工具被挂载或卸载为命令时显示通知；模型仍会在下次提示词时得知该变更。"
+ },
+ "dev.autoqa": {
+  "label": "自动 QA",
+  "description": "自动上报工具问题（`report_issue`）。默认开启；首次上报会征求同意，拒绝后直到显式重新启用才会再次上报"
+ },
+ "dev.autoqaPush.endpoint": {
+  "label": "自动 QA 推送端点",
+  "description": "接收自动 QA JSON 报告的完整 URL（默认 https://qa.omp.sh/v1/grievances）"
+ },
+ "autoResume": {
+  "label": "自动恢复",
+  "description": "自动恢复当前目录中最近的会话。如果其模型无法恢复且模型回退被禁用，交互式启动会给出警告，并开启一个不带已保存历史的新会话"
+ },
+ "git.enabled": {
+  "label": "启用 Git 集成",
+  "description": "在 TUI 中显示 git 分支、状态和 PR 信息，并监视仓库元数据。"
+ },
+ "git.childRepoDiscovery": {
+  "label": "发现子仓库",
+  "description": "在仓库之外时，扫描直接子目录并采纳单个子检出，用于状态栏、git/PR 查询和提示词上下文。"
+ },
+ "theme.dark": {
+  "label": "深色主题",
+  "description": "终端背景为深色时使用的主题"
+ },
+ "theme.light": {
+  "label": "浅色主题",
+  "description": "终端背景为浅色时使用的主题"
+ },
+ "symbolPreset": {
+  "label": "符号预设",
+  "description": "图标和符号使用的字形集（Unicode、Nerd Font 或 ASCII）",
+  "options": [
+   {
+    "value": "unicode",
+    "label": "Unicode",
+    "description": "标准符号（默认）"
+   },
+   {
+    "value": "nerd",
+    "label": "Nerd Font",
+    "description": "需要 Nerd Font，或支持 Glyph Protocol 的终端（图标随带内数据下发）"
+   },
+   {
+    "value": "ascii",
+    "label": "ASCII",
+    "description": "最大兼容性"
+   }
+  ]
+ },
+ "colorBlindMode": {
+  "label": "色盲模式",
+  "description": "diff 新增内容使用蓝色而非绿色"
+ },
+ "composer.shape": {
+  "label": "输入框形状",
+  "description": "输入编辑器和状态栏的视觉布局"
+ },
+ "composer.tokenRate": {
+  "label": "生成速率",
+  "description": "显示实时生成 tok/s 读数：显示在工作行上紧邻会话标题处，或原生输入框栏中思考级别之后，最后一次读数在回合之间保留。由流式增量估算，并在每条消息完成时按提供商计费的输出数校正。"
+ },
+ "composer.providerIcon": {
+  "label": "提供商图标",
+  "description": "在原生输入框栏中，模型名前显示提供商图标：优先使用 /model hub 中设置的图标（models.yml 中的 `providerIcons`），否则使用 Tern 为其提供的标志。"
+ },
+ "statusLine.preset": {
+  "label": "状态栏预设",
+  "description": "预置的状态栏配置",
+  "options": [
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "模型、路径、git、上下文、token、费用"
+   },
+   {
+    "value": "minimal",
+    "label": "极简",
+    "description": "仅路径和 git"
+   },
+   {
+    "value": "compact",
+    "label": "紧凑",
+    "description": "模型、git、费用、上下文"
+   },
+   {
+    "value": "full",
+    "label": "完整",
+    "description": "所有区段，包括时间"
+   },
+   {
+    "value": "nerd",
+    "label": "Nerd",
+    "description": "使用 Nerd Font 图标展示最多信息"
+   },
+   {
+    "value": "ascii",
+    "label": "ASCII",
+    "description": "不使用特殊字符"
+   },
+   {
+    "value": "custom",
+    "label": "自定义",
+    "description": "用户定义的区段"
+   }
+  ]
+ },
+ "statusLine.separator": {
+  "label": "状态栏分隔符",
+  "description": "区段之间的分隔符样式（内置 box 和 band 布局，或顶边框/顶带附着）",
+  "options": [
+   {
+    "value": "powerline",
+    "label": "Powerline",
+    "description": "实心箭头（Nerd Font）"
+   },
+   {
+    "value": "powerline-thin",
+    "label": "细尖角",
+    "description": "细箭头（Nerd Font）"
+   },
+   {
+    "value": "slash",
+    "label": "斜杠",
+    "description": "正斜杠"
+   },
+   {
+    "value": "pipe",
+    "label": "竖线",
+    "description": "使用竖线字符分隔"
+   },
+   {
+    "value": "block",
+    "label": "方块",
+    "description": "实心方块"
+   },
+   {
+    "value": "none",
+    "label": "无",
+    "description": "仅空格"
+   },
+   {
+    "value": "ascii",
+    "label": "ASCII",
+    "description": "大于号"
+   }
+  ]
+ },
+ "statusLine.contextLine": {
+  "label": "上下文响应线",
+  "description": "左右区段之间的线如何反映上下文用量（仅 box 输入框）",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "纯色强调线，无上下文反馈"
+   },
+   {
+    "value": "percentage",
+    "label": "百分比",
+    "description": "已用部分为强调色，其余变暗"
+   },
+   {
+    "value": "annotated",
+    "label": "标注",
+    "description": "百分比加上推测与自动压缩边界的刻度"
+   },
+   {
+    "value": "embedded",
+    "label": "嵌入",
+    "description": "带标注的线，并在量表中嵌入上下文百分比和窗口"
+   }
+  ]
+ },
+ "statusLine.sessionAccent": {
+  "label": "会话强调色",
+  "description": "使用会话名称的颜色作为编辑器边框和状态栏间隙的颜色"
+ },
+ "statusLine.transparent": {
+  "label": "透明状态栏",
+  "description": "状态栏使用终端默认背景色，而不是主题的 `statusLineBg`。Powerline 端帽会被丢弃，因为它们需要对比填充才能衔接周围的终端。"
+ },
+ "statusLine.compactThinkingLevel": {
+  "label": "紧凑思考级别",
+  "description": "将思考级别显示为模型名上的单个图标，而不是单独的 ` · <级别>` 后缀；在 Tern 的输入框中，显示为模型芯片的图标而非独立芯片（点击图标可循环切换）。"
+ },
+ "statusLine.showHookStatus": {
+  "label": "显示 Hook 状态",
+  "description": "在状态栏下方显示 hook 状态消息"
+ },
+ "terminal.showImages": {
+  "label": "显示内联图片",
+  "description": "在终端中内联渲染图片"
+ },
+ "images.autoResize": {
+  "label": "自动调整图片尺寸",
+  "description": "将大图片缩放到最大 2000x2000，以获得更好的模型兼容性"
+ },
+ "images.blockImages": {
+  "label": "阻止图片",
+  "description": "阻止将图片发送给 LLM 提供商"
+ },
+ "tui.resizeScrollback": {
+  "label": "调整回滚缓冲区",
+  "description": "终端尺寸稳定调整后，如何刷新保留在终端回滚缓冲区中的会话记录行",
+  "options": [
+   {
+    "value": "append",
+    "label": "追加",
+    "description": "在保留的历史之下以新宽度重放会话记录"
+   },
+   {
+    "value": "rebuild",
+    "label": "重建",
+    "description": "清除所有终端回滚缓冲区，然后重放一份当前宽度的会话记录"
+   },
+   {
+    "value": "preserve",
+    "label": "保留",
+    "description": "仅重绘视口，历史保持原宽度换行"
+   }
+  ]
+ }
+}

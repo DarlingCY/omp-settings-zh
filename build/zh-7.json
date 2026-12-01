@@ -1,0 +1,704 @@
+{
+ "providers.openaiWebsockets": {
+  "label": "OpenAI Codex WebSockets",
+  "description": "仅适用于 OpenAI Codex 模型的 WebSocket 策略",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "使用 Codex 模型默认值"
+   },
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "为 OpenAI Codex 模型禁用 WebSocket"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "强制 OpenAI Codex 模型使用 WebSocket"
+   }
+  ]
+ },
+ "providers.openaiResponsesWebsockets": {
+  "label": "OpenAI Responses WebSockets",
+  "description": "为目录支持的标准化 Responses 模型启用；模型或请求中设为 false 即禁用"
+ },
+ "providers.openaiLiveSteering": {
+  "label": "OpenAI 实时引导",
+  "description": "在 GPT-6 响应流式输出期间输入的消息会经 Codex WebSocket 直接送入该响应，而无需等到下一个工具边界"
+ },
+ "providers.muse-code.storeResponses": {
+  "label": "Muse Code 存储响应",
+  "description": "将 Muse Code 结果存储在 Meta 的服务器上，使连接中断的轮次可被恢复而非重跑。存储的运行会在 Meta 一侧保留提示词和输出。"
+ },
+ "providers.openai-codex.daybreak": {
+  "label": "Codex Daybreak Blue",
+  "description": "为符合条件的 ChatGPT 账号自动申请 Daybreak Blue 网络访问计划。OpenAI 可能使用 Daybreak Blue 会话中的内容改进其模型。不涵盖专用的 Daybreak Blue 模型（gpt-daybreak-blue-*），这些模型仍可能以 Daybreak 会话运行。"
+ },
+ "providers.cacheRetention": {
+  "label": "提示词缓存保留",
+  "description": "转发给支持该功能的提供商的提示词缓存保留策略（Anthropic、Bedrock、OpenRouter、OpenAI）",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "提供商默认值 — Anthropic OAuth 订阅会话默认 1 小时，API 密钥使用 5 分钟；PI_CACHE_RETENTION 仍然生效"
+   },
+   {
+    "value": "short",
+    "label": "短（5 分钟）",
+    "description": "最省钱的缓存写入；配合缓存预热可在空闲时让短缓存条目保持存活"
+   },
+   {
+    "value": "long",
+    "label": "长（1 小时以上）",
+    "description": "在支持的地方使用更长的 TTL（Anthropic/Bedrock 1 小时，OpenAI GPT-5.6+ Responses 12 小时）；写入更贵，仅在活跃运行期间预热"
+   },
+   {
+    "value": "none",
+    "label": "关闭",
+    "description": "禁用提示词缓存和缓存亲和路由"
+   }
+  ]
+ },
+ "providers.cacheWarming": {
+  "label": "缓存预热",
+  "description": "在最近一次请求的提示词缓存条目过期前不久刷新它（Anthropic 使用 max_tokens 0 预热，否则重放一个 token）",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "禁用缓存预热"
+   },
+   {
+    "value": "streaming",
+    "label": "流式",
+    "description": "在长时间工具执行期间保护昂贵的提示词前缀；代理稳定后停止"
+   },
+   {
+    "value": "idle",
+    "label": "空闲",
+    "description": "运行之间也刷新 5 分钟缓存条目，只要预期节省仍高于成本下限"
+   }
+  ]
+ },
+ "providers.cacheWarmingStrategy": {
+  "label": "缓存预热策略",
+  "description": "当刷新不再划算时如何衔接长时间工具调用：在缓存过期前压缩历史，或任其过期",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "在刷新花费仍低于更便宜的买断成本时持续刷新，之后压缩大型提示词或让缓存条目过期"
+   },
+   {
+    "value": "keepalive",
+    "label": "保活",
+    "description": "从不压缩；持续刷新直到不再划算"
+   },
+   {
+    "value": "compact",
+    "label": "压缩",
+    "description": "提示词一旦达到桥接压缩阈值，就在首次决策时压缩"
+   }
+  ]
+ },
+ "providers.cacheWarmingCompactPercent": {
+  "label": "缓存桥接压缩百分比",
+  "description": "提示词需达到上下文窗口的该比例，长时间工具调用才可用压缩来衔接；本项与 token 上限取较低者",
+  "options": [
+   {
+    "value": "40",
+    "label": "40%"
+   },
+   {
+    "value": "50",
+    "label": "50%"
+   },
+   {
+    "value": "60",
+    "label": "60%"
+   },
+   {
+    "value": "70",
+    "label": "70%"
+   },
+   {
+    "value": "80",
+    "label": "80%"
+   }
+  ]
+ },
+ "providers.cacheWarmingCompactTokens": {
+  "label": "缓存桥接压缩 Token 数",
+  "description": "提示词 token 数达到该值后，长时间工具调用才可用压缩来衔接；本项与窗口百分比取较低者",
+  "options": [
+   {
+    "value": "50000",
+    "label": "50K Token"
+   },
+   {
+    "value": "100000",
+    "label": "100K Token"
+   },
+   {
+    "value": "150000",
+    "label": "150K Token"
+   },
+   {
+    "value": "200000",
+    "label": "200K Token"
+   },
+   {
+    "value": "300000",
+    "label": "300K Token"
+   }
+  ]
+ },
+ "providers.streamFirstEventTimeoutSeconds": {
+  "label": "流式首事件超时",
+  "description": "等待模型流式输出首个事件的秒数；-1 使用提供商/环境默认值，0 禁用看门狗",
+  "options": [
+   {
+    "value": "-1",
+    "label": "自动",
+    "description": "使用提供商默认值和 PI_* 超时环境变量"
+   },
+   {
+    "value": "0",
+    "label": "关闭",
+    "description": "禁用首事件超时"
+   },
+   {
+    "value": "300",
+    "label": "5 分钟"
+   },
+   {
+    "value": "600",
+    "label": "10 分钟"
+   },
+   {
+    "value": "1800",
+    "label": "30 分钟"
+   }
+  ]
+ },
+ "providers.streamIdleTimeoutSeconds": {
+  "label": "流式空闲超时",
+  "description": "模型流在事件之间允许静默的秒数；-1 使用提供商/环境默认值，0 禁用看门狗",
+  "options": [
+   {
+    "value": "-1",
+    "label": "自动",
+    "description": "使用提供商默认值和 PI_* 超时环境变量"
+   },
+   {
+    "value": "0",
+    "label": "关闭",
+    "description": "禁用空闲超时"
+   },
+   {
+    "value": "300",
+    "label": "5 分钟"
+   },
+   {
+    "value": "600",
+    "label": "10 分钟"
+   },
+   {
+    "value": "1800",
+    "label": "30 分钟"
+   }
+  ]
+ },
+ "providers.openrouterVariant": {
+  "label": "OpenRouter 路由",
+  "description": "追加到 OpenRouter 模型 ID 后的默认路由变体后缀（若选择器中已指定变体则被覆盖）",
+  "options": [
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "无后缀；使用 OpenRouter 的默认路由"
+   },
+   {
+    "value": "nitro",
+    "label": ":nitro",
+    "description": "优先考虑吞吐量/最低延迟"
+   },
+   {
+    "value": "floor",
+    "label": ":floor",
+    "description": "优先使用最便宜的可用提供商"
+   },
+   {
+    "value": "online",
+    "label": ":online",
+    "description": "启用 OpenRouter 的网页搜索插件"
+   },
+   {
+    "value": "exacto",
+    "label": ":exacto",
+    "description": "精选的高质量提供商（仅部分模型有定义）"
+   }
+  ]
+ },
+ "providers.fetch": {
+  "label": "抓取提供商",
+  "description": "fetch/read URL 工具的读取器后端优先级",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "优先级：local > parallel > firecrawl > jina"
+   },
+   {
+    "value": "local",
+    "label": "本地",
+    "description": "进程内读取引擎（始终可用）"
+   },
+   {
+    "value": "parallel",
+    "label": "Parallel",
+    "description": "需要 PARALLEL_API_KEY"
+   },
+   {
+    "value": "firecrawl",
+    "label": "Firecrawl",
+    "description": "需要 FIRECRAWL_API_KEY"
+   },
+   {
+    "value": "jina",
+    "label": "Jina",
+    "description": "使用 r.jina.ai 读取器（JINA_API_KEY 可选）"
+   }
+  ]
+ },
+ "providers.webKeyless": {
+  "label": "免密钥网络服务",
+  "description": "允许网页搜索和 URL 读取使用无需你凭据的第三方服务：免密钥的 Parallel、Exa、Firecrawl、Keenable 和 Perplexity、Jina 读取器，以及抓取式引擎（Startpage、DuckDuckGo、Ecosia、Google、Mojeek、Hacker News）。关闭时仅运行你配置的服务。"
+ },
+ "codexResets.autoRedeem5h": {
+  "label": "Codex 自动兑换已保存的重置（5 小时）",
+  "description": "在仅有 5 小时的阻塞上、以及最完整聊天窗口为 5 小时的到期额度上消耗已保存的 Codex 重置。unset 会在消耗前询问且绝不无提示消耗；yes 不询问直接消耗；no 从不消耗。",
+  "options": [
+   {
+    "value": "unset",
+    "label": "未设置",
+    "description": "消耗前询问；绝不无提示消耗。"
+   },
+   {
+    "value": "yes",
+    "label": "是",
+    "description": "不询问直接消耗符合条件的已保存重置。"
+   },
+   {
+    "value": "no",
+    "label": "否",
+    "description": "绝不为该窗口消耗已保存的重置。"
+   }
+  ]
+ },
+ "codexResets.autoRedeemWeekly": {
+  "label": "Codex 自动兑换已保存的重置（每周）",
+  "description": "在每周阻塞上、以及最完整聊天窗口为每周的到期额度上消耗已保存的 Codex 重置。若某阻塞仅从短暂的 429 等待得知，则需两个 Codex 窗口都满足。unset 会在消耗前询问且绝不无提示消耗；yes 不询问直接消耗；no 从不消耗。",
+  "options": [
+   {
+    "value": "unset",
+    "label": "未设置",
+    "description": "消耗前询问；绝不无提示消耗。"
+   },
+   {
+    "value": "yes",
+    "label": "是",
+    "description": "不询问直接消耗符合条件的已保存重置。"
+   },
+   {
+    "value": "no",
+    "label": "否",
+    "description": "绝不为该窗口消耗已保存的重置。"
+   }
+  ]
+ },
+ "codexResets.minBlockedMinutes": {
+  "label": "Codex 自动兑换最小阻塞时长",
+  "description": "仅当自然解阻——已耗尽的 5 小时/每周窗口中最晚的重置——距今至少这么多分钟时才自动兑换（不要为节省短暂等待而消耗稀缺额度）。调高它（例如 360）可忽略仅有 5 小时的阻塞。"
+ },
+ "codexResets.keepCredits": {
+  "label": "Codex 自动兑换保留数",
+  "description": "绝不自动消耗到低于这么多已保存重置（0 = 最后一个额度也可被自动消耗）。即将到期的额度不受此限制——保留一个会到期的额度什么也留不住。"
+ },
+ "codexResets.salvageHorizonHours": {
+  "label": "Codex 重置抢救窗口",
+  "description": "启用自动兑换后，当任一聊天窗口有可观用量时，在到期前这么多小时内消耗已保存的 Codex 重置。0 禁用提前抢救；5 分钟内到期的额度仍会被尝试，不论用量如何。"
+ },
+ "codexResets.expirySalvage": {
+  "label": "Codex 重置到期抢救",
+  "description": "消耗即将到期的已保存 Codex 重置，即使没有聊天窗口被耗尽（一次完整重置会放弃剩余的每周余量并重新开始该窗口）。关闭：自动兑换只会恢复已耗尽且被阻塞的账号，到期额度任其失效，包括 5 分钟的最后机会。"
+ },
+ "claudeResets.autoRedeem5h": {
+  "label": "Claude 自动兑换已保存的重置（5 小时）",
+  "description": "在仅有 5 小时的阻塞上、以及最完整受覆盖限额为 5 小时的到期授予上消耗 Claude Cedar 或 Juniper 重置。unset 会在消耗前询问且绝不无提示消耗；yes 不询问直接消耗；no 从不消耗。",
+  "options": [
+   {
+    "value": "unset",
+    "label": "未设置",
+    "description": "消耗前询问；绝不无提示消耗。"
+   },
+   {
+    "value": "yes",
+    "label": "是",
+    "description": "不询问直接消耗符合条件的已保存重置。"
+   },
+   {
+    "value": "no",
+    "label": "否",
+    "description": "绝不为该窗口消耗已保存的重置。"
+   }
+  ]
+ },
+ "claudeResets.autoRedeemWeekly": {
+  "label": "Claude 自动兑换已保存的重置（每周）",
+  "description": "在每周或模型范围的阻塞上、以及最完整受覆盖限额为每周的到期授予上消耗 Claude Cedar 重置。unset 会在消耗前询问且绝不无提示消耗；yes 不询问直接消耗；no 从不消耗。",
+  "options": [
+   {
+    "value": "unset",
+    "label": "未设置",
+    "description": "消耗前询问；绝不无提示消耗。"
+   },
+   {
+    "value": "yes",
+    "label": "是",
+    "description": "不询问直接消耗符合条件的已保存重置。"
+   },
+   {
+    "value": "no",
+    "label": "否",
+    "description": "绝不为该窗口消耗已保存的重置。"
+   }
+  ]
+ },
+ "claudeResets.autoRedeemFable": {
+  "label": "Claude 自动兑换 Fable 重置",
+  "description": "消耗 Claude Fable 发布重置，它会恢复 Fable 每周用量以及 5 小时窗口。仅由本项设置管辖。unset 会在消耗前询问且绝不无提示消耗；yes 不询问直接消耗；no 从不消耗。",
+  "options": [
+   {
+    "value": "unset",
+    "label": "未设置",
+    "description": "消耗前询问；绝不无提示消耗。"
+   },
+   {
+    "value": "yes",
+    "label": "是",
+    "description": "不询问直接消耗符合条件的已保存重置。"
+   },
+   {
+    "value": "no",
+    "label": "否",
+    "description": "绝不为该窗口消耗已保存的重置。"
+   }
+  ]
+ },
+ "claudeResets.minBlockedMinutes": {
+  "label": "Claude 自动兑换最小阻塞时长",
+  "description": "仅当自然解阻——已耗尽的受覆盖窗口中最晚的重置——距今至少这么多分钟时才自动兑换。仅有 5 小时的重置绝不用于每周或模型范围的阻塞。"
+ },
+ "claudeResets.keepCredits": {
+  "label": "Claude 自动兑换保留数",
+  "description": "至少保留这么多 Claude 重置作为储备（0 允许最后一个符合条件的重置被自动消耗）。该储备适用于提前抢救，但不适用于 5 分钟内到期的符合条件重置。"
+ },
+ "claudeResets.salvageHorizonHours": {
+  "label": "Claude 重置抢救窗口",
+  "description": "启用自动兑换后，在到期前这么多小时内使用服务器选定的 Cedar 重置，只要其覆盖窗口有可观用量。0 禁用提前抢救；5 分钟内到期的符合条件 Cedar 或 Juniper 重置仍会被尝试，不论用量或储备如何。提供商限额要求仍然适用。"
+ },
+ "provider.appendOnlyContext": {
+  "label": "仅追加上下文",
+  "description": "缓存系统提示词 + 工具规格并保留仅追加的消息日志，使提供商前缀缓存（DeepSeek、小米/SGLang、Anthropic）以最高命中率生效。对已知的前缀缓存提供商会自动启用。",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "对已知的前缀缓存提供商启用（推荐）"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "始终启用仅追加上下文"
+   },
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "禁用仅追加上下文"
+   }
+  ]
+ },
+ "advisor.enabled": {
+  "label": "启用顾问",
+  "description": "配对一个第二模型（分配给 'advisor' 角色），它会被动审查每一轮并注入笔记。"
+ },
+ "advisor.syncBacklog": {
+  "label": "顾问同步积压",
+  "description": "暂停主代理，直到顾问积压降到阈值以下。数值将等待上限设为 30 秒；strict 会等待所有已排程审查且无挂钟上限。关闭禁用追赶延迟。中止、失败和销毁会释放等待。"
+ },
+ "advisor.immuneTurns": {
+  "label": "顾问免疫轮数",
+  "description": "在顾问的疑点或阻塞造成中断后，将后续疑点作为不中断的旁白路由，持续这么多主轮次。阻塞不受冷却期限制。",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 步",
+    "description": "无冷却。"
+   },
+   {
+    "value": "1",
+    "label": "1 步"
+   },
+   {
+    "value": "2",
+    "label": "2 步"
+   },
+   {
+    "value": "3",
+    "label": "3 步",
+    "description": "默认。"
+   },
+   {
+    "value": "4",
+    "label": "4 步"
+   },
+   {
+    "value": "5",
+    "label": "5 步"
+   }
+  ]
+ },
+ "advisor.continueSeverity": {
+  "label": "顾问继续严重级别",
+  "description": "代理以最终回答结束后，能唤醒它的顾问笔记的最低严重级别。更低级别的笔记会留在会话记录末尾的卡片中，并在你下次发消息时传给代理。",
+  "options": [
+   {
+    "value": "nit",
+    "label": "小问题",
+    "description": "每条笔记都会继续运行。"
+   },
+   {
+    "value": "concern",
+    "label": "疑点",
+    "description": "疑点和阻塞会继续运行。默认。"
+   },
+   {
+    "value": "blocker",
+    "label": "阻塞",
+    "description": "仅阻塞会继续运行。"
+   }
+  ]
+ },
+ "advisor.reviewMode": {
+  "label": "顾问审查模式",
+  "description": "没有 WATCHDOG.yml 名单时的默认顾问节奏。turn 审查每个主轮次；agent-end 仅在最终产出时审查。",
+  "options": [
+   {
+    "value": "turn",
+    "label": "每轮",
+    "description": "审查每次主更新（工具调用轮）。"
+   },
+   {
+    "value": "agent-end",
+    "label": "代理结束",
+    "description": "仅在最终产出时审查（每次运行一次）。"
+   }
+  ]
+ },
+ "advisor.reviewInterval": {
+  "label": "顾问审查间隔",
+  "description": "没有 WATCHDOG.yml 名单时的默认顾问节奏：每第 N 次符合条件的主更新审查一次。1 = 每次更新。被跳过的更新会随下一次排程审查一起发送。",
+  "options": [
+   {
+    "value": "1",
+    "label": "每次符合条件的更新",
+    "description": "默认。"
+   },
+   {
+    "value": "2",
+    "label": "每 2 次"
+   },
+   {
+    "value": "3",
+    "label": "每 3 次"
+   },
+   {
+    "value": "5",
+    "label": "每 5 次"
+   },
+   {
+    "value": "10",
+    "label": "每 10 次"
+   }
+  ]
+ },
+ "advisor.maxNotesPerUpdate": {
+  "label": "顾问每次更新最大笔记数",
+  "description": "每次顾问提示词更新最多接受的非常规建议笔记数（1–32；UI 提供 1–5 个快捷选项）。阻塞不受限制。",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 条笔记",
+    "description": "防刷屏（严格）。"
+   },
+   {
+    "value": "2",
+    "label": "2 条笔记"
+   },
+   {
+    "value": "3",
+    "label": "3 条笔记"
+   },
+   {
+    "value": "4",
+    "label": "4 条笔记",
+    "description": "前沿推理模型。默认。"
+   },
+   {
+    "value": "5",
+    "label": "5 条笔记"
+   }
+  ]
+ },
+ "advisor.evictStaleResults": {
+  "label": "顾问清除过期结果",
+  "description": "每次审查前，将顾问在更早审查中的 read/grep/glob 输出替换为简短占位符。最新一次审查会保留。"
+ },
+ "memory.backend": {
+  "label": "记忆后端",
+  "description": "关闭、本地摘要管线、Mnemopi SQLite、Hindsight 远程记忆或 Sharpshooter",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "不运行任何记忆子系统"
+   },
+   {
+    "value": "local",
+    "label": "本地",
+    "description": "本地滚动摘要管线（memory_summary.md）"
+   },
+   {
+    "value": "hindsight",
+    "label": "Hindsight",
+    "description": "Vectorize Hindsight 远程记忆服务"
+   },
+   {
+    "value": "mnemopi",
+    "label": "Mnemopi",
+    "description": "本地 SQLite 召回/留存后端，支持可选嵌入"
+   },
+   {
+    "value": "sharpshooter",
+    "label": "Sharpshooter",
+    "description": "由摩擦触发的项目决策文件（架构/产品/风格），在后台整合"
+   }
+  ]
+ },
+ "sharpshooter.model": {
+  "label": "Sharpshooter 模型",
+  "description": "用于提取/整合的模型选择器，留空 = smol 角色"
+ },
+ "mnemopi.dbPath": {
+  "label": "Mnemopi 数据库路径",
+  "description": "可选的 SQLite 数据库路径；开头的 ~ 表示主目录。默认为代理记忆目录。"
+ },
+ "mnemopi.bank": {
+  "label": "Mnemopi 记忆库",
+  "description": "可选的共享记忆库基础名称。按项目模式会据此派生项目本地的记忆库。"
+ },
+ "mnemopi.scoping": {
+  "label": "Mnemopi 作用域",
+  "description": "global = 一个共享记忆库；per-project = 每个 cwd 一个隔离记忆库；per-project-tagged = 项目本地写入加上全局召回可见性",
+  "options": [
+   {
+    "value": "global",
+    "label": "全局",
+    "description": "所有项目共用一个 Mnemopi 记忆库"
+   },
+   {
+    "value": "per-project",
+    "label": "按项目",
+    "description": "按 cwd 基名创建项目本地 Mnemopi 记忆库"
+   },
+   {
+    "value": "per-project-tagged",
+    "label": "按项目（带标签）",
+    "description": "写入项目本地记忆库，但合并项目与共享召回结果"
+   }
+  ]
+ },
+ "mnemopi.embeddingVariant": {
+  "label": "嵌入变体",
+  "description": "本地嵌入模型系列。en = 更强的英文模型；multilingual = 跨语言模型。更改此项会在下次启动时重建现有记忆嵌入。",
+  "options": [
+   {
+    "value": "en",
+    "label": "英文（bge-base-en-v1.5）",
+    "description": "BAAI/bge-base-en-v1.5（768 维），仅英文"
+   },
+   {
+    "value": "multilingual",
+    "label": "多语言（multilingual-e5-large）",
+    "description": "intfloat/multilingual-e5-large（1024 维），跨语言召回"
+   }
+  ]
+ },
+ "mnemopi.autoRecall": {
+  "label": "Mnemopi 自动召回",
+  "description": "在每个会话的首轮召回本地记忆"
+ },
+ "mnemopi.recallRelevance": {
+  "label": "Mnemopi 召回相关性",
+  "description": "在注入前询问 judge 模型角色，每条自动召回的记忆是否与任务相关",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "仅在存在原生 judge 后端时过滤；否则注入每一条召回的记忆"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "用 judge 角色解析出的模型过滤；设备端 judge 可能只来得及回答部分记忆"
+   },
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "从不过滤；注入每一条召回的记忆"
+   }
+  ]
+ },
+ "mnemopi.autoRetain": {
+  "label": "Mnemopi 自动留存",
+  "description": "将已完成的对话轮次留存到本地 Mnemopi 记忆"
+ },
+ "mnemopi.polyphonicRecall": {
+  "label": "Mnemopi 多声部召回",
+  "description": "将图、事实、向量和时间四种声音融合召回，使有关联的记忆无需关键词匹配也能浮现"
+ },
+ "mnemopi.enhancedRecall": {
+  "label": "Mnemopi 增强召回",
+  "description": "为重复和相似的查询（选项相同）缓存召回结果；任何记忆写入都会清除它"
+ },
+ "mnemopi.proactiveLinking": {
+  "label": "Mnemopi 主动关联",
+  "description": "新记忆存储时即纳入情节图，将其与相关实体和记忆关联"
+ },
+ "mnemopi.noEmbeddings": {
+  "label": "Mnemopi 禁用嵌入",
+  "description": "强制使用确定性的仅 FTS 召回，而非向量嵌入"
+ },
+ "mnemopi.embeddingModel": {
+  "label": "Mnemopi 嵌入模型",
+  "description": "高级：显式嵌入模型 ID，会覆盖变体设置。留空则使用 mnemopi.embeddingVariant。"
+ },
+ "mnemopi.embeddingApiUrl": {
+  "label": "Mnemopi 嵌入 API URL",
+  "description": "传给 Mnemopi 的可选 OpenAI 兼容嵌入端点"
+ }
+}

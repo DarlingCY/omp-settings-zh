@@ -1,0 +1,714 @@
+{
+ "lsp.formatOnWrite": {
+  "label": "写入时格式化",
+  "description": "写入代码文件后自动使用 LSP 格式化"
+ },
+ "lsp.diagnosticsOnWrite": {
+  "label": "写入时诊断",
+  "description": "写入代码文件后返回 LSP 诊断"
+ },
+ "lsp.diagnosticsOnEdit": {
+  "label": "编辑时诊断",
+  "description": "编辑代码文件后返回 LSP 诊断"
+ },
+ "lsp.diagnosticsDeduplicate": {
+  "label": "诊断去重",
+  "description": "抑制该文件已显示过的编辑后 LSP 诊断，只呈现新增或变更的诊断"
+ },
+ "lsp.requestTimeout": {
+  "label": "请求超时",
+  "description": "智能体未设置超时时，等待语言服务器返回诊断、悬停及其他应答的秒数；编辑后延迟到达的诊断至少等待这么久。冷启动较慢的服务器可调高此值。lsp 工具的 timeout 参数仍可在单次调用中提高或降低该值",
+  "options": [
+   {
+    "value": "10",
+    "label": "10 秒",
+    "description": "默认"
+   },
+   {
+    "value": "20",
+    "label": "20 秒"
+   },
+   {
+    "value": "30",
+    "label": "30 秒"
+   },
+   {
+    "value": "60",
+    "label": "1 分钟"
+   },
+   {
+    "value": "120",
+    "label": "2 分钟"
+   },
+   {
+    "value": "300",
+    "label": "5 分钟"
+   }
+  ]
+ },
+ "tools.artifactSpillThreshold": {
+  "label": "产物溢出阈值 (KB)",
+  "description": "超过此大小的工具输出会另存为产物，末尾内容仍保留在行内",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 KB",
+    "description": "约 250 个 token"
+   },
+   {
+    "value": "2.5",
+    "label": "2.5 KB",
+    "description": "约 625 个 token"
+   },
+   {
+    "value": "5",
+    "label": "5 KB",
+    "description": "约 1.25K 个 token"
+   },
+   {
+    "value": "10",
+    "label": "10 KB",
+    "description": "约 2.5K 个 token"
+   },
+   {
+    "value": "20",
+    "label": "20 KB",
+    "description": "约 5K 个 token"
+   },
+   {
+    "value": "30",
+    "label": "30 KB",
+    "description": "约 7.5K 个 token"
+   },
+   {
+    "value": "50",
+    "label": "50 KB",
+    "description": "默认；约 12.5K 个 token"
+   },
+   {
+    "value": "75",
+    "label": "75 KB",
+    "description": "约 19K 个 token"
+   },
+   {
+    "value": "100",
+    "label": "100 KB",
+    "description": "约 25K 个 token"
+   },
+   {
+    "value": "200",
+    "label": "200 KB",
+    "description": "约 50K 个 token"
+   },
+   {
+    "value": "500",
+    "label": "500 KB",
+    "description": "约 125K 个 token"
+   },
+   {
+    "value": "1000",
+    "label": "1 MB",
+    "description": "约 250K 个 token"
+   }
+  ]
+ },
+ "tools.artifactTailBytes": {
+  "label": "产物末尾大小 (KB)",
+  "description": "输出溢出到产物时保留在行内的末尾内容大小",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 KB",
+    "description": "约 250 个 token"
+   },
+   {
+    "value": "2.5",
+    "label": "2.5 KB",
+    "description": "约 625 个 token"
+   },
+   {
+    "value": "5",
+    "label": "5 KB",
+    "description": "约 1.25K 个 token"
+   },
+   {
+    "value": "10",
+    "label": "10 KB",
+    "description": "约 2.5K 个 token"
+   },
+   {
+    "value": "20",
+    "label": "20 KB",
+    "description": "默认；约 5K 个 token"
+   },
+   {
+    "value": "50",
+    "label": "50 KB",
+    "description": "约 12.5K 个 token"
+   },
+   {
+    "value": "100",
+    "label": "100 KB",
+    "description": "约 25K 个 token"
+   },
+   {
+    "value": "200",
+    "label": "200 KB",
+    "description": "约 50K 个 token"
+   }
+  ]
+ },
+ "tools.artifactHeadBytes": {
+  "label": "产物开头大小 (KB)",
+  "description": "输出溢出到产物时，与末尾内容一起保留在行内的开头内容大小（省略中间部分）。设为 0 即禁用，仅保留末尾。",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 KB",
+    "description": "已禁用；仅截断末尾"
+   },
+   {
+    "value": "1",
+    "label": "1 KB",
+    "description": "约 250 个 token"
+   },
+   {
+    "value": "2.5",
+    "label": "2.5 KB",
+    "description": "约 625 个 token"
+   },
+   {
+    "value": "5",
+    "label": "5 KB",
+    "description": "约 1.25K 个 token"
+   },
+   {
+    "value": "10",
+    "label": "10 KB",
+    "description": "约 2.5K 个 token"
+   },
+   {
+    "value": "20",
+    "label": "20 KB",
+    "description": "默认；约 5K 个 token"
+   },
+   {
+    "value": "50",
+    "label": "50 KB",
+    "description": "约 12.5K 个 token"
+   },
+   {
+    "value": "100",
+    "label": "100 KB",
+    "description": "约 25K 个 token"
+   },
+   {
+    "value": "200",
+    "label": "200 KB",
+    "description": "约 50K 个 token"
+   }
+  ]
+ },
+ "tools.outputMaxColumns": {
+  "label": "输出列上限",
+  "description": "流式工具输出（bash、python、js eval）与 `read` 的每行字节上限。超过该宽度的行会以省略号截断，并丢弃其余字节直到下一个换行符。设为 0 即禁用。",
+  "options": [
+   {
+    "value": "0",
+    "label": "关闭",
+    "description": "不限制每行长度"
+   },
+   {
+    "value": "256",
+    "label": "256",
+    "description": "严格"
+   },
+   {
+    "value": "512",
+    "label": "512"
+   },
+   {
+    "value": "768",
+    "label": "768",
+    "description": "默认"
+   },
+   {
+    "value": "1024",
+    "label": "1024"
+   },
+   {
+    "value": "2048",
+    "label": "2048"
+   },
+   {
+    "value": "4096",
+    "label": "4096",
+    "description": "宽松"
+   }
+  ]
+ },
+ "tools.artifactTailLines": {
+  "label": "产物末尾行数",
+  "description": "输出溢出到产物时保留在行内的末尾内容最大行数",
+  "options": [
+   {
+    "value": "50",
+    "label": "50 行",
+    "description": "约 250 个 token"
+   },
+   {
+    "value": "100",
+    "label": "100 行",
+    "description": "约 500 个 token"
+   },
+   {
+    "value": "250",
+    "label": "250 行",
+    "description": "约 1.25K 个 token"
+   },
+   {
+    "value": "500",
+    "label": "500 行",
+    "description": "默认；约 2.5K 个 token"
+   },
+   {
+    "value": "1000",
+    "label": "1000 行",
+    "description": "约 5K 个 token"
+   },
+   {
+    "value": "2000",
+    "label": "2000 行",
+    "description": "约 10K 个 token"
+   },
+   {
+    "value": "5000",
+    "label": "5000 行",
+    "description": "约 25K 个 token"
+   }
+  ]
+ },
+ "tools.artifactMaxBytes": {
+  "label": "产物文件上限 (MB)",
+  "description": "为流式工具输出（bash、python、js eval）保存的产物文件大小上限。更大的输出会保留开头（最多 3 MB）与最新的剩余部分，并在两者之间插入截断提示。0 = 不限制。",
+  "options": [
+   {
+    "value": "0",
+    "label": "不限制",
+    "description": "保存完整输出"
+   },
+   {
+    "value": "4",
+    "label": "4 MB"
+   },
+   {
+    "value": "16",
+    "label": "16 MB",
+    "description": "默认"
+   },
+   {
+    "value": "64",
+    "label": "64 MB"
+   },
+   {
+    "value": "256",
+    "label": "256 MB"
+   },
+   {
+    "value": "1024",
+    "label": "1 GB"
+   }
+  ]
+ },
+ "readLineNumbers": {
+  "label": "行号",
+  "description": "默认在 read 工具输出前添加行号"
+ },
+ "read.defaultLimit": {
+  "label": "默认读取行数",
+  "description": "智能体调用 read 且未指定限制时默认返回的行数",
+  "options": [
+   {
+    "value": "200",
+    "label": "200 行"
+   },
+   {
+    "value": "300",
+    "label": "300 行"
+   },
+   {
+    "value": "500",
+    "label": "500 行"
+   },
+   {
+    "value": "1000",
+    "label": "1000 行"
+   },
+   {
+    "value": "5000",
+    "label": "5000 行"
+   }
+  ]
+ },
+ "read.renderMarkdown": {
+  "label": "Markdown 预览",
+  "description": "将 Markdown 的读取结果渲染为格式化的终端 Markdown 预览，而非原始源文本"
+ },
+ "read.summarize.enabled": {
+  "label": "读取摘要",
+  "description": "调用 read 未指定显式选择器时返回结构化代码摘要"
+ },
+ "read.summarize.prose": {
+  "label": "正文摘要",
+  "description": "对 Markdown 与纯文本的读取返回结构化摘要"
+ },
+ "read.summarize.minBodyLines": {
+  "label": "读取摘要正文行数",
+  "description": "多行正文或字面量达到该长度时，读取摘要才会将其折叠"
+ },
+ "read.summarize.minCommentLines": {
+  "label": "读取摘要注释行数",
+  "description": "多行块注释达到该长度时，读取摘要才会将其折叠"
+ },
+ "read.summarize.minTotalLines": {
+  "label": "读取摘要最小文件行数",
+  "description": "总行数少于该值的文件会原样读取，而不做结构化摘要"
+ },
+ "read.summarize.unfoldUntil": {
+  "label": "读取摘要展开目标",
+  "description": "按 BFS 展开可省略区间，直到摘要至少显示这么多行。0 表示仅保留最外层省略"
+ },
+ "read.summarize.unfoldLimit": {
+  "label": "读取摘要展开上限",
+  "description": "BFS 展开过程中摘要大小的硬上限。若某次展开的可见行会超出该上限，则跳过该展开（该区间保持折叠），并继续展开剩余区间"
+ },
+ "read.toolResultPreview": {
+  "label": "行内读取预览",
+  "description": "在会话记录中行内渲染 read 工具结果，而非显示为摘要行"
+ },
+ "tools.approval": {
+  "label": "工具审批策略",
+  "description": "按工具设置的审批策略。设为 'allow' 自动批准，'prompt' 需要确认，'deny' 则阻止。所有审批模式下都会遵循这些覆盖设置。"
+ },
+ "tools.approvalMode": {
+  "label": "工具审批",
+  "description": "工具调用的默认审批行为。'Always ask' 仅自动批准只读工具。'Ask and remember' 还会在读取文件前询问，并可记住某个文件或文件夹。'Write' 自动批准只读与工作区写入类工具。'Yolo' 自动批准所有层级；用户策略仍可能要求确认或阻止。",
+  "options": [
+   {
+    "value": "always-ask",
+    "label": "总是询问",
+    "description": "自动批准只读工具；写入与执行类工具需要确认。"
+   },
+   {
+    "value": "always-ask-cached",
+    "label": "询问并记住",
+    "description": "读取或写入文件前询问，答案可为本会话或所有会话记住该文件或其文件夹；执行类工具需要确认。"
+   },
+   {
+    "value": "write",
+    "label": "写入",
+    "description": "自动批准只读与写入类工具；执行类工具（如 bash、eval、browser、task）需要确认。"
+   },
+   {
+    "value": "yolo",
+    "label": "Yolo",
+    "description": "自动批准读取、写入与执行类工具。用户策略仍可要求确认或阻止调用。"
+   }
+  ]
+ },
+ "tools.restrictedFolders": {
+  "label": "受限文件夹",
+  "description": "无论审批模式或已记住的授权如何，每次读取、写入、编辑、搜索或命令都需要显式批准的文件夹。该文件夹及其下所有内容均受限；命令按其运行所在目录进行匹配。路径的 JSON 列表，例如 [\"~/secrets\"]。"
+ },
+ "todo.enabled": {
+  "label": "待办",
+  "description": "启用 todo 工具以跟踪任务"
+ },
+ "todo.reminders": {
+  "label": "待办提醒",
+  "description": "提醒智能体在停止前完成待办"
+ },
+ "todo.remindersMax": {
+  "label": "待办提醒上限",
+  "description": "放弃前的最大待办提醒次数",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 次提醒"
+   },
+   {
+    "value": "2",
+    "label": "2 次提醒"
+   },
+   {
+    "value": "3",
+    "label": "3 次提醒"
+   },
+   {
+    "value": "5",
+    "label": "5 次提醒"
+   }
+  ]
+ },
+ "todo.midRunNudges": {
+  "label": "运行中待办提醒",
+  "description": "长回合持续改动时，每隔多久提醒其更新待办列表",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "运行中从不提醒"
+   },
+   {
+    "value": "capped",
+    "label": "有上限",
+    "description": "在 12 次编辑或命令后提醒，最多两次，直到待办列表发生变化或你发送消息"
+   },
+   {
+    "value": "backoff",
+    "label": "退避",
+    "description": "以倍增间隔持续提醒：12、24、48、96 次编辑或命令后，此后每 192 次"
+   }
+  ]
+ },
+ "todo.eager": {
+  "label": "自动创建待办",
+  "description": "首条消息之后推动自动创建待办列表的力度",
+  "options": [
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "由模型决定；不自动创建待办列表"
+   },
+   {
+    "value": "preferred",
+    "label": "优先",
+    "description": "在首条消息时建议创建待办列表（提示而非强制）"
+   },
+   {
+    "value": "always",
+    "label": "总是",
+    "description": "在首条消息时强制创建完整的待办列表"
+   }
+  ]
+ },
+ "todo.backend": {
+  "label": "待办后端",
+  "description": "待办列表镜像到的扩展；Native 表示仅保留在会话中"
+ },
+ "tasks.todoClearDelay": {
+  "label": "待办自动清除延迟",
+  "description": "已完成或已放弃的待办从待办组件中移除前的延迟",
+  "options": [
+   {
+    "value": "0",
+    "label": "立即"
+   },
+   {
+    "value": "60",
+    "label": "1 分钟",
+    "description": "默认"
+   },
+   {
+    "value": "300",
+    "label": "5 分钟"
+   },
+   {
+    "value": "900",
+    "label": "15 分钟"
+   },
+   {
+    "value": "1800",
+    "label": "30 分钟"
+   },
+   {
+    "value": "3600",
+    "label": "1 小时"
+   },
+   {
+    "value": "-1",
+    "label": "从不"
+   }
+  ]
+ },
+ "glob.enabled": {
+  "label": "Glob",
+  "description": "启用 glob 工具，按通配符查找文件"
+ },
+ "grep.enabled": {
+  "label": "Grep",
+  "description": "启用 grep 工具以按正则搜索内容"
+ },
+ "grep.contextBefore": {
+  "label": "Grep 前置上下文",
+  "description": "每个 grep 匹配前的上下文行数",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 行"
+   },
+   {
+    "value": "1",
+    "label": "1 行"
+   },
+   {
+    "value": "2",
+    "label": "2 行"
+   },
+   {
+    "value": "3",
+    "label": "3 行"
+   },
+   {
+    "value": "5",
+    "label": "5 行"
+   }
+  ]
+ },
+ "grep.contextAfter": {
+  "label": "Grep 后置上下文",
+  "description": "每个 grep 匹配后的上下文行数",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 行"
+   },
+   {
+    "value": "1",
+    "label": "1 行"
+   },
+   {
+    "value": "2",
+    "label": "2 行"
+   },
+   {
+    "value": "3",
+    "label": "3 行"
+   },
+   {
+    "value": "5",
+    "label": "5 行"
+   },
+   {
+    "value": "10",
+    "label": "10 行"
+   }
+  ]
+ },
+ "astGrep.enabled": {
+  "label": "AST Grep",
+  "description": "启用 ast_grep 工具以进行结构化 AST 搜索"
+ },
+ "astEdit.enabled": {
+  "label": "AST Edit",
+  "description": "启用 ast_edit 工具以进行结构化 AST 重写"
+ },
+ "find.verifyModel": {
+  "label": "Find 验证模型",
+  "description": "用于 find 段落验证的模型选择器（例如 openrouter/liquid/d1-ultra），先于 judge 角色尝试；文件名与草图排序仍由 judge 角色负责。未设置时：也由 judge 角色验证"
+ },
+ "find.enabled": {
+  "label": "Find（语义 grep）",
+  "description": "启用 find 工具：以自然语言搜索文件与行范围，由 judge 模型角色判定。首个可用 judge 为原生时自动启用",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "当首个可用 judge 为原生时启用"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "始终启用，无论 judge 角色解析到哪个模型"
+   },
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "禁用 find 工具"
+   }
+  ]
+ },
+ "act.enabled": {
+  "label": "Act（由 judge 选择的点击）",
+  "description": "启用浏览器使用中的 tab.act/tab.expect 与电脑操作中的 win.act/win.expect：由 judge 模型角色挑出意图所指的元素，或检查屏幕。首个可用 judge 为原生时自动启用",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "当首个可用 judge 为原生时启用"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "始终启用，无论 judge 角色解析到哪个模型"
+   },
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "禁用 act 辅助功能"
+   }
+  ]
+ },
+ "find.timeoutMs": {
+  "label": "Find 超时",
+  "description": "单次 find 工具调用的实际耗时上限，单位为毫秒（1000 到 600000）。judge 较慢或串行时可调高；超时后 find 会返回迄今已验证的命中结果",
+  "options": [
+   {
+    "value": "20000",
+    "label": "20 秒"
+   },
+   {
+    "value": "60000",
+    "label": "1 分钟"
+   },
+   {
+    "value": "120000",
+    "label": "2 分钟"
+   },
+   {
+    "value": "300000",
+    "label": "5 分钟"
+   },
+   {
+    "value": "600000",
+    "label": "10 分钟"
+   }
+  ]
+ },
+ "debug.enabled": {
+  "label": "调试",
+  "description": "启用 debug 工具以进行基于 DAP 的调试"
+ },
+ "launch.enabled": {
+  "label": "服务",
+  "description": "启用具名 bash 服务与 proc:// 监管，用于共享的长时间运行项目进程"
+ },
+ "speechgen.enabled": {
+  "label": "语音生成",
+  "description": "启用 tts 工具，用于设备端（Phonon）或 xAI Grok Voice 的语音文件合成"
+ },
+ "generate_image.enabled": {
+  "label": "生成图像",
+  "description": "启用 generate_image 工具（文生图生成与编辑）。当 tools.commands 开启时以工具命令形式挂载。"
+ },
+ "computer.enabled": {
+  "label": "电脑操作",
+  "description": "启用可脚本化的宿主机桌面 eval 预置（截图、输入、辅助功能）"
+ },
+ "ratchet.enabled": {
+  "label": "Ratchet",
+  "description": "启用 ratchet 的 eval/hillclimb 预置；/ratchet 会为当前会话开启"
+ },
+ "archive.enabled": {
+  "label": "归档",
+  "description": "启用只读的 archive eval 预置：提示词历史、最近项目、过往会话与回顾"
+ },
+ "commit.enabled": {
+  "label": "选择性提交",
+  "description": "启用 commit eval 预置与 /commit：仅提交该智能体及其子代理写入的行"
+ },
+ "computer.display": {
+  "label": "电脑显示器",
+  "description": "活动窗口所在显示器（active）、所有显示器（all），或原生显示器 id"
+ }
+}

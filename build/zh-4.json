@@ -1,0 +1,465 @@
+{
+ "tui.screen": {
+  "label": "屏幕",
+  "description": "普通终端中会话的绘制位置（Tern 自行绘制）：inline 将会话记录保留在终端回滚缓冲中；fullscreen 使用备用屏幕，输入框固定在底部，会话记录在 omp 内滚动（PgUp/PgDn、Ctrl+Home/Ctrl+End、鼠标滚轮），退出时写入终端，除非关闭「全屏退出会话记录」。拖动可选择文本；双击选择一个词，三击选择一行。󰘶+拖动（iTerm2 中为 Option+拖动）绕过 omp 的选择",
+  "options": [
+   {
+    "value": "inline",
+    "label": "行内",
+    "description": "在 shell 提示符下方绘制；已定型的输出进入终端回滚缓冲"
+   },
+   {
+    "value": "fullscreen",
+    "label": "全屏",
+    "description": "备用屏幕，输入框固定在底部，会话记录在 omp 内滚动"
+   }
+  ]
+ },
+ "tui.copyOnSelect": {
+  "label": "全屏选中即复制",
+  "description": "松开鼠标时复制全屏模式下的文本选择（默认开启）。"
+ },
+ "tui.wheelLines": {
+  "label": "全屏滚轮行数",
+  "description": "全屏模式下每次滚轮事件滚动的行数；为零时跟随手势速度。"
+ },
+ "tui.fullscreenMouse": {
+  "label": "全屏鼠标",
+  "description": "使用鼠标进行会话记录选择、滚动条与滚轮操作。关闭后选择交给终端处理，请改用键盘滚动。"
+ },
+ "tui.exitTranscript": {
+  "label": "全屏退出会话记录",
+  "description": "退出时将会话记录写入普通屏幕。关闭后恢复原屏幕且不追加内容。"
+ },
+ "tui.scrollbar": {
+  "label": "全屏滚动条",
+  "description": "内容溢出时显示全屏滚动条（默认开启）。"
+ },
+ "terminal.showProgress": {
+  "label": "终端原生进度",
+  "description": "代理或上下文维护运行时发送 OSC 9;4 不确定进度（Tern 中始终开启）"
+ },
+ "terminal.programStatus": {
+  "label": "程序状态（OSC 7501）",
+  "description": "通过 OSC 7501 上报代理正在工作、等待你输入、已完成或已失败，供终端标签页指示器和代理收件箱使用"
+ },
+ "tui.textSizing": {
+  "label": "大标题（Kitty）",
+  "description": "使用 Kitty 的 OSC 66 文本缩放协议以 2 倍大小渲染 Markdown 一级标题。仅在 Kitty 终端生效，其他终端忽略。默认关闭。"
+ },
+ "tui.colorfulMarkdown": {
+  "label": "多彩 Markdown",
+  "description": "使用主题 ANSI 调色板为分级标题、粗体与斜体文本、行内代码和表头上色。关闭后标题统一使用一种颜色，粗体/斜体保持朴素样式。"
+ },
+ "tui.renderMermaid": {
+  "label": "渲染 Mermaid 图表",
+  "description": "将 Mermaid 围栏代码块渲染为 ASCII 图表"
+ },
+ "tui.codeFrame": {
+  "label": "代码块边框",
+  "description": "在一条携带语言名的虚线与一条纯线之间绘制代码块，替代字面的 ``` 行（缩进代码块同样适用）。选中代码行会复制同样的文本；选中整个代码块会复制这两条线，而不是 ``` 围栏。仅适用于普通终端，原生视图会忽略此项。"
+ },
+ "tui.renderSvg": {
+  "label": "渲染 SVG 图形",
+  "description": "允许代理用 SVG 绘制图表，在支持图形显示的终端中以内联图像渲染"
+ },
+ "tui.renderEmbeds": {
+  "label": "渲染内嵌图片与页面",
+  "description": "允许代理用 <img> 展示图片、用 <iframe> 展示网页（包括远程地址）并加载它们，在支持图形显示的终端中内联绘制"
+ },
+ "tui.autoGraph": {
+  "label": "表格自动绘图",
+  "description": "在支持图形显示的终端中，于代理回答里的数值表格下方绘制图表，使用你的主题配色",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "当 judge 角色解析为原生 TypeSafe jev 模型时用智能，否则用始终"
+   },
+   {
+    "value": "smart",
+    "label": "智能",
+    "description": "由 judge 模型细化每张图表：类型、列、行名与分组、刻度、哪个方向更优以及标题"
+   },
+   {
+    "value": "always",
+    "label": "始终",
+    "description": "使用内置最佳猜测为所有看起来是数值的表格绘图"
+   },
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "保持表格原样"
+   }
+  ]
+ },
+ "tui.reactions": {
+  "label": "代理表情回应",
+  "description": "允许代理在其气泡上用表情徽标回应你的消息"
+ },
+ "tui.codexResetFireworks": {
+  "label": "Codex 重置烟花",
+  "description": "用位于顶部三分之一的烟花浮层庆祝计划外的 Codex 每周用量重置和新入账的已保存重置，浮层会保留直到 󱊷"
+ },
+ "tui.titleState": {
+  "label": "终端标题运行状态",
+  "description": "在终端标题的分隔符中显示代理运行状态——工作时为动画 spinner（WSL 下为静态 ':'），轮到你时为 '>'，代理等待你时为 '!'"
+ },
+ "tui.titleSpinner": {
+  "label": "终端标题 spinner",
+  "description": "终端标题中工作状态 spinner 的字形集——居中的盲文扫掠、经典盲文扫掠、盈亏月相、单点循环或 ASCII 安全线条",
+  "options": [
+   {
+    "value": "centered",
+    "label": "居中",
+    "description": "三点 ⠙⠸⢰⣠ 绕满整格，居中于标题（默认）"
+   },
+   {
+    "value": "braille",
+    "label": "盲文",
+    "description": "经典 ⠋⠙⠹ 扫掠，位于标题旁偏上位置"
+   },
+   {
+    "value": "pulse",
+    "label": "月相",
+    "description": "月相由 ○◑● 渐满后渐亏"
+   },
+   {
+    "value": "dots",
+    "label": "点",
+    "description": "单个盲文点循环"
+   },
+   {
+    "value": "line",
+    "label": "线条",
+    "description": "ASCII - \\ | /，适用于不含盲文字形的字体"
+   }
+  ]
+ },
+ "tui.spinnerInterval": {
+  "label": "spinner 间隔（毫秒）",
+  "description": "每个 spinner（包括终端标题）相邻帧之间的毫秒数；为 0 显示静态字形。未设置时跟随「动效」",
+  "options": [
+   {
+    "value": "0",
+    "label": "静态",
+    "description": "无动画"
+   },
+   {
+    "value": "80",
+    "label": "80 毫秒",
+    "description": "12.5 帧/秒"
+   },
+   {
+    "value": "250",
+    "label": "250 毫秒",
+    "description": "4 帧/秒"
+   },
+   {
+    "value": "1000",
+    "label": "1 秒",
+    "description": "1 帧/秒"
+   }
+  ]
+ },
+ "tui.maxFps": {
+  "label": "最大帧率",
+  "description": "TUI 重绘频率的上限，包含流式文本。按键回显保持 30 fps，因此你输入的窗格仍保持响应",
+  "options": [
+   {
+    "value": "30",
+    "label": "30 fps",
+    "description": "默认"
+   },
+   {
+    "value": "15",
+    "label": "15 fps"
+   },
+   {
+    "value": "4",
+    "label": "4 fps",
+    "description": "安静模式，适合多窗格"
+   },
+   {
+    "value": "1",
+    "label": "1 fps",
+    "description": "最低"
+   }
+  ]
+ },
+ "tui.showLinkUrl": {
+  "label": "链接 URL",
+  "description": "在具名 Markdown 链接后用括号显示目标 URL；关闭后仅在终端超链接使标签可点击时隐藏它"
+ },
+ "tui.hyperlinks": {
+  "label": "终端超链接",
+  "description": "将路径和 URL 包装为 OSC 8 超链接，以便在终端中原生点击打开（auto：自动检测支持；off：从不；always：无条件）"
+ },
+ "tui.mouse": {
+  "label": "鼠标点击聚焦",
+  "description": "在主会话中捕获鼠标点击，使实时子代理卡片和 HUD 行可点击聚焦，并在悬停时高亮目标，扩展拥有的链接上的点击会传给对应扩展（链接提示键可无需鼠标选取它们）。开启时原生文本选择变为 󰘶+拖动，且在行内模式下鼠标捕获会阻止原生滚轮滚动——终端改为把滚轮刻度上报给 omp——因此请使用终端的键盘回滚按键滚动，或关闭此项"
+ },
+ "tui.tight": {
+  "label": "紧凑布局",
+  "description": "移除终端输出标准的一格水平内缩；消息气泡和工具框仍保留其内边距"
+ },
+ "display.shimmer": {
+  "label": "流光",
+  "description": "工作/加载消息的动画样式；在动效减弱或无动效时关闭",
+  "options": [
+   {
+    "value": "classic",
+    "label": "经典",
+    "description": "柔和的余弦波扫过文本"
+   },
+   {
+    "value": "kitt",
+    "label": "KITT 扫描灯",
+    "description": "《霹雳游侠》1982 风格的红灯左右反弹"
+   },
+   {
+    "value": "disabled",
+    "label": "禁用",
+    "description": "无动画；静态弱化文本"
+   }
+  ]
+ },
+ "tui.motion": {
+  "label": "动效",
+  "description": "统一控制 spinner、流光和装饰性闪烁/淡入淡出的开关。流式文本不受影响（见「最大帧率」）。你手动设置的 spinner 间隔仍然优先",
+  "options": [
+   {
+    "value": "full",
+    "label": "完整",
+    "description": "每个动画按各自的设置运行（默认）"
+   },
+   {
+    "value": "reduced",
+    "label": "减弱",
+    "description": "spinner 为 250 毫秒，无流光，无闪烁/淡入淡出"
+   },
+   {
+    "value": "none",
+    "label": "无",
+    "description": "spinner 与标题为静态，无流光，无闪烁/淡入淡出"
+   }
+  ]
+ },
+ "display.pinnedAgents": {
+  "label": "固定代理",
+  "description": "编辑器上方的固定实时代理跳转列表（off 隐藏；collapsed 显示几行并带展开器；full 全部列出）",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "隐藏固定跳转列表"
+   },
+   {
+    "value": "collapsed",
+    "label": "折叠",
+    "description": "显示几行并带展开器"
+   },
+   {
+    "value": "full",
+    "label": "完整",
+    "description": "始终列出所有实时代理"
+   }
+  ]
+ },
+ "display.subagentLivePreview": {
+  "label": "子代理实时预览",
+  "description": "在每个固定子代理的行下方显示其当前（或最近一次）工具调用"
+ },
+ "display.smoothStreaming": {
+  "label": "平滑流式输出",
+  "description": "在数据块到达时平滑地展示助手文本和流式工具输入（Tern 会自行逐字输出助手文本）"
+ },
+ "display.toolActivity": {
+  "label": "工具活动",
+  "description": "模型发起的工具调用在会话记录中的显示方式（concise 每次调用只绘制一行状态；工具输出开关可展开完整卡片）",
+  "options": [
+   {
+    "value": "detailed",
+    "label": "详细",
+    "description": "完整工具卡片，包含参数和输出预览"
+   },
+   {
+    "value": "concise",
+    "label": "简洁",
+    "description": "每次调用一行：时间、状态、工具和意图；不显示参数与输出"
+   },
+   {
+    "value": "hidden",
+    "label": "隐藏",
+    "description": "在会话记录中隐藏工具调用和结果"
+   }
+  ]
+ },
+ "display.showTokenUsage": {
+  "label": "显示 Token 用量",
+  "description": "在助手消息上显示每轮 token 用量"
+ },
+ "display.showTurnTime": {
+  "label": "显示轮次耗时",
+  "description": "在助手消息的用量行显示从提交提示词到让出的总耗时（含工具调用）"
+ },
+ "display.cacheMissMarker": {
+  "label": "缓存未命中标记",
+  "description": "在请求丢失（未命中）提示词缓存的助手轮次后显示分隔线"
+ },
+ "display.shellVisualization": {
+  "label": "Shell 可视化",
+  "description": "将 bash 命令以交互式执行可视化呈现，而不是纯文本 shell 命令"
+ },
+ "display.advisorCollapsedLines": {
+  "label": "顾问卡片折叠行数",
+  "description": "折叠的顾问卡片在标题下方最多显示的注释行数（0 保留完整预览；可用工具输出开关展开）",
+  "options": [
+   {
+    "value": "0",
+    "label": "不限制",
+    "description": "默认。"
+   },
+   {
+    "value": "1",
+    "label": "1 行"
+   },
+   {
+    "value": "2",
+    "label": "2 行"
+   },
+   {
+    "value": "3",
+    "label": "3 行"
+   },
+   {
+    "value": "5",
+    "label": "5 行"
+   }
+  ]
+ },
+ "display.collapseCompacted": {
+  "label": "折叠已压缩历史",
+  "description": "在实时会话记录中将压缩前的历史折叠到摘要分隔线之后；禁用后在每个压缩点保留分隔线并内联显示完整会话记录"
+ },
+ "showHardwareCursor": {
+  "label": "显示硬件光标",
+  "description": "显示终端光标以支持输入法"
+ },
+ "tui.imeSafeCursor": {
+  "label": "输入法安全提示词布局",
+  "description": "将提示词的下边框移至单独一行，避免 macOS 输入法预编辑将其挤走。需要开启「显示硬件光标」。"
+ },
+ "steeringMode": {
+  "label": "引导模式",
+  "description": "代理工作时如何处理排队消息"
+ },
+ "followUpMode": {
+  "label": "后续消息模式",
+  "description": "一轮结束后如何处理后续消息队列"
+ },
+ "interruptMode": {
+  "label": "中断模式",
+  "description": "引导消息何时中断工具执行"
+ },
+ "btw.inject": {
+  "label": "/btw 引导注入",
+  "description": "当你向 /btw 索取引导提示词时，它会在 <inject> 标签中起草一条并在回答中高亮；Alt+I（app.btw.inject）会将其发送到主会话"
+ },
+ "tui.vimMode": {
+  "label": "Vim 编辑模式",
+  "description": "模态提示词编辑。󱊷 退出插入模式；普通模式支持 hjkl、0、$、^、w、b、e、gg、G、计数、x/D/C、dd/yy、p 和 u；操作符可配合动作或文本对象（diw、ca(、dap）；v/V 进入可视选择，y 复制、d 删除"
+ },
+ "tui.vimModeDisplay": {
+  "label": "Vim 模式指示器",
+  "description": "当前 Vim 模式在状态栏中的显示方式",
+  "options": [
+   {
+    "value": "text",
+    "label": "文本",
+    "description": "完整模式名——NORMAL、INSERT、VISUAL、V-LINE、REPLACE"
+   },
+   {
+    "value": "icon",
+    "label": "图标",
+    "description": "每种模式一个紧凑字形"
+   },
+   {
+    "value": "none",
+    "label": "隐藏",
+    "description": "不显示模式；正在输入的命令仍会由「Vim 显示命令」显示"
+   }
+  ]
+ },
+ "tui.vimShowCommand": {
+  "label": "Vim 显示命令",
+  "description": "在状态栏显示正在输入的命令，类似 Vim 的 showcmd：在最后的 d 之前显示 15d。即使模式指示器被隐藏也会显示"
+ },
+ "tui.vimYankToClipboard": {
+  "label": "Vim 复制同步到剪贴板",
+  "description": "每次 Vim 复制同时写入系统剪贴板，等同于 Vim 的 clipboard=unnamed。关闭后仅 \"+y 和 \"*y 会写入"
+ },
+ "tui.vimStartMode": {
+  "label": "Vim 起始模式",
+  "description": "每个新提示词的初始模式：启动时、每次发送消息后以及对话框文本框中",
+  "options": [
+   {
+    "value": "insert",
+    "label": "插入",
+    "description": "可直接输入；按 Escape 进入普通模式"
+   },
+   {
+    "value": "normal",
+    "label": "普通",
+    "description": "从 Vim 命令开始；用 i、a、o 等进入输入"
+   }
+  ]
+ },
+ "loop.mode": {
+  "label": "循环模式",
+  "description": "重新提交提示词之前，/loop 各次迭代之间执行的操作",
+  "options": [
+   {
+    "value": "prompt",
+    "label": "提示词",
+    "description": "将提示词作为后续消息重新提交（当前行为）"
+   },
+   {
+    "value": "compact",
+    "label": "压缩",
+    "description": "压缩会话上下文，然后重新提交提示词"
+   },
+   {
+    "value": "reset",
+    "label": "重置",
+    "description": "开启新会话，然后重新提交提示词"
+   }
+  ]
+ },
+ "loop.conditionTimeoutMs": {
+  "label": "循环条件超时（毫秒）",
+  "description": "`/loop --while` / `--until` 条件命令的最长等待时间，超时即视为异常并停止循环。设为 0 则无限等待",
+  "options": [
+   {
+    "value": "0",
+    "label": "不限制"
+   },
+   {
+    "value": "10000",
+    "label": "10 秒"
+   },
+   {
+    "value": "30000",
+    "label": "30 秒"
+   },
+   {
+    "value": "120000",
+    "label": "2 分钟"
+   }
+  ]
+ },
+ "composer.recallClearedDrafts": {
+  "label": "召回已清除草稿",
+  "description": "将用 Ctrl+C 清除的草稿保留在本地 ↑/↓ 历史中直到退出；禁用后仅影响之后的清除操作"
+ }
+}

@@ -1,0 +1,560 @@
+{
+ "task.isolation.enabled": {
+  "label": "允许隔离子代理",
+  "description": "允许通过 `isolated: true` 为单个任务启用隔离；未设置的任务在共享检出中运行"
+ },
+ "isolation.backend": {
+  "label": "隔离后端",
+  "description": "用于子代理隔离和工作区克隆的后端",
+  "options": [
+   {
+    "value": "auto",
+    "label": "自动",
+    "description": "找到 ovnfs 时，隔离子代理和 `/wt` 使用 ovnfs 检出；否则（以及其他工作区）由 PAL 选择最合适的可用后端"
+   },
+   {
+    "value": "apfs",
+    "label": "APFS",
+    "description": "macOS clonefile reflink（APFS）"
+   },
+   {
+    "value": "btrfs",
+    "label": "btrfs",
+    "description": "btrfs 子卷快照"
+   },
+   {
+    "value": "zfs",
+    "label": "ZFS",
+    "description": "ZFS 快照 + 克隆"
+   },
+   {
+    "value": "reflink",
+    "label": "Reflink",
+    "description": "Linux FICLONE 逐文件 reflink"
+   },
+   {
+    "value": "overlayfs",
+    "label": "Overlayfs",
+    "description": "Linux 内核 overlay（或回退到 fuse-overlayfs）"
+   },
+   {
+    "value": "projfs",
+    "label": "ProjFS",
+    "description": "Windows Projected File System"
+   },
+   {
+    "value": "block-clone",
+    "label": "块克隆",
+    "description": "Windows FSCTL_DUPLICATE_EXTENTS_TO_FILE（NTFS/ReFS）"
+   },
+   {
+    "value": "rcopy",
+    "label": "递归复制",
+    "description": "可用时使用 git worktree，否则递归复制"
+   }
+  ]
+ },
+ "worktree.clone": {
+  "label": "将检出克隆到工作区",
+  "description": "来自 `github pr_checkout` 和 bash 中 `git worktree add` 的新工作区以当前检出的写时复制克隆启动，以便被忽略的文件一并带入：构建产物（node_modules、target）以及 .env 文件和签名密钥等被忽略的机密；文件系统无法克隆时回退为普通检出"
+ },
+ "worktree.cleanSource": {
+  "label": "在 /wt 时清理源检出",
+  "description": "使用 `/wt` 创建工作区时，在迁移完成后重置原检出中的已跟踪改动并删除未跟踪文件"
+ },
+ "worktree.onStart": {
+  "label": "启动时创建工作区",
+  "description": "新交互会话是否在新的链接工作区中启动",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "在当前检出中启动"
+   },
+   {
+    "value": "ask",
+    "label": "询问",
+    "description": "会话启动时询问"
+   },
+   {
+    "value": "create",
+    "label": "创建",
+    "description": "始终在 `wt/*` 分支的新工作区中启动"
+   }
+  ]
+ },
+ "worktree.onExit": {
+  "label": "退出时处理工作区",
+  "description": "退出时如何处理自 omp 启动以来创建的工作区（启动时或通过 `/wt` 创建）",
+  "options": [
+   {
+    "value": "keep",
+    "label": "保留",
+    "description": "保留工作区不动"
+   },
+   {
+    "value": "ask",
+    "label": "询问",
+    "description": "退出时询问"
+   },
+   {
+    "value": "remove",
+    "label": "移除",
+    "description": "移除干净的工作区；存在未提交改动或新提交时询问。被 Git 忽略的文件（如 `.env`）也会被删除"
+   },
+   {
+    "value": "force",
+    "label": "强制移除",
+    "description": "不经询问移除所有工作区，即使存在未提交改动。未提交的工作、被 Git 忽略的文件（如 `.env`）以及仅在游离 HEAD 上的提交会丢失；分支上的新提交会保留"
+   }
+  ]
+ },
+ "task.isolation.apply": {
+  "label": "应用隔离改动",
+  "description": "自动将成功的隔离任务改动应用到父检出；禁用则保留补丁或分支产物"
+ },
+ "ovnfs.path": {
+  "label": "ovnfs 可执行文件",
+  "description": "ovnfs 可执行文件；未设置时在 PATH 中查找 `ovnfs`。找到后，ovnfs 检出（文件夹的写时复制视图，任意大小约一秒就绪）将服务于每一份独立副本：系统提示词会告知代理打开检出而不是 git worktree 或副本，并且当 `isolation.backend` 为 auto 时，隔离子代理（在允许时）在检出中运行而不是原生克隆，`/wt` 会把会话移入检出而不是链接工作区"
+ },
+ "task.isolation.merge": {
+  "label": "隔离合并策略",
+  "description": "如何整合隔离任务的改动（补丁应用或分支合并）",
+  "options": [
+   {
+    "value": "patch",
+    "label": "补丁",
+    "description": "合并差异并 git apply"
+   },
+   {
+    "value": "branch",
+    "label": "分支",
+    "description": "按任务提交，使用 --no-ff 合并"
+   }
+  ]
+ },
+ "task.isolation.commits": {
+  "label": "隔离提交风格",
+  "description": "嵌套仓库改动的提交信息风格（通用或 AI 生成）",
+  "options": [
+   {
+    "value": "generic",
+    "label": "通用",
+    "description": "静态提交信息"
+   },
+   {
+    "value": "ai",
+    "label": "AI",
+    "description": "根据差异由 AI 生成提交信息"
+   }
+  ]
+ },
+ "worktree.base": {
+  "label": "工作区基础目录",
+  "description": "代理管理的工作区的基础目录——任务隔离副本、`github` PR 检出和 `omp worktree` 清理都放在这里。未设置时使用 ~/.omp/wt。必须是绝对路径或 ~ 相对路径；相对路径会被忽略。OMP_WORKTREE_DIR 环境变量会覆盖此项。"
+ },
+ "task.eager": {
+  "label": "优先任务委派",
+  "description": "推动主代理委派工作的强烈程度；子代理保持模型自身的策略",
+  "options": [
+   {
+    "value": "default",
+    "label": "默认",
+    "description": "使用所选模型的策略；某些模型需要显式请求委派"
+   },
+   {
+    "value": "preferred",
+    "label": "优先",
+    "description": "在系统提示词中加入委派指引"
+   },
+   {
+    "value": "always",
+    "label": "始终",
+    "description": "提示词指引加上首轮委派提醒"
+   }
+  ]
+ },
+ "task.autoParallel": {
+  "label": "自动并行",
+  "description": "询问通过 'judge' 角色解析的原生评审器，判断每个新的顶层提示词中哪些部分可以并发运行。需要原生评审器和 task 工具；缺失时不做任何判断。",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "从不拆分提示词"
+   },
+   {
+    "value": "suggest",
+    "label": "建议",
+    "description": "评审每个提示词并报告拆分方案，但不据此执行"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "当提示词可拆分为独立子任务时，指示代理并行委派它们"
+   }
+  ]
+ },
+ "task.batch": {
+  "label": "批量任务调用",
+  "description": "将 task 工具切换为批量形态：一次调用携带 { context, tasks[] }——每个条目一个子代理，可指定每项独立的 agent（默认为会话生成策略代理）、每项独立隔离，以及必经前置到每个任务的必需共享上下文。当 async.enabled=true 时，每次生成作为独立后台代理运行，具有正常的空闲/停放生命周期；否则调用阻塞直到返回合并结果。禁用可恢复扁平的单一生成模式。"
+ },
+ "task.steps": {
+  "label": "顺序任务步骤",
+  "description": "生成任务时使用有序的 `steps` 代替单个 `task`：子代理先获得第一步，完成上一步后依次获得下一步；超过 4 步时，较早的消息会携带两条或更多。最后一步的结果即任务结果。"
+ },
+ "task.structured": {
+  "label": "结构化任务结果",
+  "description": "在 task 工具上暴露 outputSchema/schemaMode 并遵循代理输出模式；带模式的子代理通过 yield 工具返回结果，并按其校验。关闭：task 子代理忽略模式，但定义中设置 structured: true 的代理除外。没有模式的子代理没有 yield 工具，直接返回最终消息。Eval agent()/workpool 生成始终遵循模式。"
+ },
+ "task.speculativeLaunch": {
+  "label": "投机任务启动",
+  "description": "每个批量子代理在其 tasks[] 条目流式完成时立即启动，而不等待整个 task 调用完成。如果完成的调用未通过校验、被阻止或参数发生变化，已启动的代理会被中止。需要自动允许的 task 审批且无扩展工具生命周期处理器。"
+ },
+ "task.enableEffort": {
+  "label": "按任务思考强度",
+  "description": "在 task 生成中暴露可选的 effort 参数，允许调用方覆盖每个子代理的思考等级"
+ },
+ "task.perCallModel": {
+  "label": "按调用选择模型",
+  "description": "子代理调用是否可以用一个精确的 provider/model-id[@upstream][:level] 选择器选择其模型。`@upstream` 固定属于模型标识的一部分，仅聚合器支持。只接受配置已路由到的模型。项目设置可以关闭但不能开启此项，且绝不能批准模型。",
+  "options": [
+   {
+    "value": "off",
+    "label": "关闭",
+    "description": "拒绝 task 条目以及 eval agent()/workpool() 中的 `model`"
+   },
+   {
+    "value": "eval",
+    "label": "仅 Eval",
+    "description": "仅接受 eval agent() 和 workpool() 中的 `model`"
+   },
+   {
+    "value": "on",
+    "label": "开启",
+    "description": "接受 task 条目以及 eval agent()/workpool() 中的 `model`"
+   }
+  ]
+ },
+ "task.perCallModelAllow": {
+  "label": "按调用模型白名单",
+  "description": "精确选择器：`provider/model-id`，仅对固定的 OpenRouter/Vercel 路由包含 `@upstream`（例如 `openrouter/x@y`）。设置后，按调用指定的模型也必须在此列出。空：配置授予的所有模型。项目列表只能缩小此范围。"
+ },
+ "task.maxConcurrency": {
+  "label": "最大并发任务数",
+  "description": "同时运行的子代理数量上限",
+  "options": [
+   {
+    "value": "0",
+    "label": "不限制"
+   },
+   {
+    "value": "1",
+    "label": "1 个任务"
+   },
+   {
+    "value": "2",
+    "label": "2 个任务"
+   },
+   {
+    "value": "4",
+    "label": "4 个任务"
+   },
+   {
+    "value": "8",
+    "label": "8 个任务"
+   },
+   {
+    "value": "16",
+    "label": "16 个任务"
+   },
+   {
+    "value": "32",
+    "label": "32 个任务"
+   },
+   {
+    "value": "64",
+    "label": "64 个任务"
+   }
+  ]
+ },
+ "task.workerThreads": {
+  "label": "子代理工作线程",
+  "description": "子代理的最大工作线程数。最多 8 个并发子代理在主线程上运行；到 9 个时加入一个工作线程，之后每翻倍（18、36、72）再加一个。无子代理存活一分钟后工作线程停止；0 表示所有子代理都留在主线程",
+  "options": [
+   {
+    "value": "0",
+    "label": "仅主线程"
+   },
+   {
+    "value": "1",
+    "label": "最多 1 个工作线程"
+   },
+   {
+    "value": "2",
+    "label": "最多 2 个工作线程"
+   },
+   {
+    "value": "4",
+    "label": "最多 4 个工作线程",
+    "description": "默认"
+   },
+   {
+    "value": "8",
+    "label": "最多 8 个工作线程"
+   }
+  ]
+ },
+ "task.enableLsp": {
+  "label": "子代理中的 LSP 编辑检查",
+  "description": "对子代理的编辑运行 LSP 格式化和诊断。默认关闭以降低子代理开销；无论哪种情况它们仍可使用 lsp 工具。"
+ },
+ "task.crossInstance": {
+  "label": "跨实例代理消息",
+  "description": "允许本机其他 omp 实例读取代理输出并发送可唤醒代理的消息"
+ },
+ "task.maxRecursionDepth": {
+  "label": "最大任务递归",
+  "description": "允许的子代理代数，从本会话计起：0 完全禁用子代理，1 允许本会话生成但不允许其子代理",
+  "options": [
+   {
+    "value": "-1",
+    "label": "不限制"
+   },
+   {
+    "value": "0",
+    "label": "禁用"
+   },
+   {
+    "value": "1",
+    "label": "单层"
+   },
+   {
+    "value": "2",
+    "label": "双层"
+   },
+   {
+    "value": "3",
+    "label": "三层"
+   }
+  ]
+ },
+ "task.maxRuntimeMs": {
+  "label": "子代理最长运行时间",
+  "description": "每个子代理的硬性实际时间限制（毫秒）。0 禁用。作为纵深防御，应对绕过推理层看门狗的服务商端流挂起；触发带 'timed out' 原因的常规子代理中止。",
+  "options": [
+   {
+    "value": "0",
+    "label": "不限制",
+    "description": "默认"
+   },
+   {
+    "value": "300000",
+    "label": "5 分钟"
+   },
+   {
+    "value": "900000",
+    "label": "15 分钟"
+   },
+   {
+    "value": "1800000",
+    "label": "30 分钟"
+   },
+   {
+    "value": "3600000",
+    "label": "1 小时"
+   }
+  ]
+ },
+ "task.completionProbe": {
+  "label": "子代理完成度探测",
+  "description": "通过类似 /btw 的缓存旁路请求，让工作中的子代理估算其任务完成度：在再运行 2、5、10 和 30 分钟时询问，之后每小时一次。估算结果显示在 wait 和 task 视图中的子代理旁边。仅询问交互式会话主代理生成的子代理；print、RPC、ACP 和 SDK 运行从不探测。"
+ },
+ "task.agentIdleTtlMs": {
+  "label": "代理空闲 TTL",
+  "description": "空闲子代理在内存中保持存活多久后被停放到磁盘（毫秒）。被停放的代理在收到消息或恢复时自动复活。0 表示空闲代理保持存活直到退出。"
+ },
+ "task.softRequestBudget": {
+  "label": "子代理软请求预算",
+  "description": "每个子代理的软请求预算（每次运行的助手请求数）。超过后会注入收尾提醒（见 task.softRequestBudgetNotice）；达到预算的 1.5 倍时运行被强制停止，代理必须交回部分发现。0 禁用该保护。内置 scout/sonic 代理的上限更低，低于该上限的值仍会对其生效。task.agentSoftRequestBudget 条目会为其指定的代理替换此预算。",
+  "options": [
+   {
+    "value": "0",
+    "label": "禁用"
+   },
+   {
+    "value": "90",
+    "label": "90 次请求"
+   },
+   {
+    "value": "150",
+    "label": "150 次请求"
+   },
+   {
+    "value": "200",
+    "label": "200 次请求",
+    "description": "默认"
+   }
+  ]
+ },
+ "task.softRequestBudgetNotice": {
+  "label": "软请求预算提醒",
+  "description": "当子代理超过软请求预算时注入一条引导提醒，要求它在 1.5 倍强制让出停止前收尾。"
+ },
+ "task.maxEffort": {
+  "label": "每次生成的最大思考强度",
+  "description": "task 工具每次生成的 effort 提示或按调用模型所允许的最大推理强度。显式的 `:level` 会被钳制为不超过此上限的最高受支持强度，省略的 `:level` 继承代理的思考等级并按此值封顶；冷恢复会重新应用上限。未设置时，`:inherit` 和 `:off` 保持其原有含义。按调用指定的模型必须支持不超过此上限的强度；默认保留模型的完整范围。",
+  "options": [
+   {
+    "value": "minimal",
+    "label": "极低",
+    "description": "非常简短的推理（约 1k tokens）"
+   },
+   {
+    "value": "low",
+    "label": "低",
+    "description": "轻量推理（约 2k tokens）"
+   },
+   {
+    "value": "medium",
+    "label": "中",
+    "description": "适中推理（约 8k tokens）"
+   },
+   {
+    "value": "high",
+    "label": "高",
+    "description": "深度推理（约 16k tokens）"
+   },
+   {
+    "value": "xhigh",
+    "label": "极高",
+    "description": "扩展推理（约 32k tokens）"
+   },
+   {
+    "value": "max",
+    "label": "最高",
+    "description": "模型支持的最大推理强度"
+   }
+  ]
+ },
+ "task.prewalk": {
+  "label": "通用任务预走",
+  "description": "为内置通用 `task` 子代理启用 prewalk：它以解析后的模型启动，规划并开始实现，然后在第一次编辑/写入时移交给 'smol' 角色。按代理覆盖（task.agentPrewalk，从 /agents 中心配置）和用户代理的 `prewalk` frontmatter 不受此开关影响。"
+ },
+ "task.showResolvedModelBadge": {
+  "label": "显示已解析模型徽标",
+  "description": "在任务组件状态栏中显示每个子代理实际使用的模型 ID"
+ },
+ "skills.registryUrl": {
+  "label": "技能注册表",
+  "description": "`omp skill` 用于安装、搜索和发布技能的 Skillshare 注册表（https://host[:port]）"
+ },
+ "skills.enableSkillCommands": {
+  "label": "技能命令",
+  "description": "将技能注册为 /skill:name 命令"
+ },
+ "commands.enableClaudeProject": {
+  "label": "Claude 项目命令",
+  "description": "从 .claude/commands/ 加载命令"
+ },
+ "commands.enableOpencodeProject": {
+  "label": "OpenCode 项目命令",
+  "description": "从 .opencode/commands/ 加载命令"
+ },
+ "extensionHandlers.toolCallTimeoutMs": {
+  "label": "工具调用处理器超时（毫秒）",
+  "description": "扩展 tool_call 处理器的正有限活跃工作超时；无效值使用 30000ms，等待 OMP 拥有的对话框的时间不计入"
+ },
+ "extensionHandlers.modeControl": {
+  "label": "扩展模式控制",
+  "description": "允许扩展通过 ctx.sessionModes.set() 进入和退出 plan、vibe、goal 和 loop 模式；读取模式状态始终可用"
+ },
+ "extensionRenderers.assistantText": {
+  "label": "扩展回复渲染器",
+  "description": "允许扩展改变助手回复的绘制方式、就地重绘回复并接收其自身链接上的点击；会话、导出和模型上下文保留回复的原始内容"
+ },
+ "extensionRenderers.transcriptPresenters": {
+  "label": "扩展会话记录呈现器",
+  "description": "允许扩展完整绘制会话记录块（如工具调用）、绘制为单行紧凑形式或隐藏；会话、导出和模型上下文保持不变"
+ },
+ "auth.unpausedProviders": {
+  "label": "取消暂停的提供商",
+  "description": "重新开启我们已暂停的提供商：登录、令牌刷新和已存凭据再次可用。每次暂停都会说明你接受哪些账户风险。项目设置无法设置此项",
+  "options": []
+ },
+ "modelRoleStorage": {
+  "label": "模型角色存储",
+  "description": "模型选择器角色分配的保存位置",
+  "options": [
+   {
+    "value": "global",
+    "label": "全局",
+    "description": "在活动配置文件配置中保存角色模型（当前行为）"
+   },
+   {
+    "value": "project",
+    "label": "按项目",
+    "description": "在 .omp/config.yml 中保存项目角色模型；缺失的项目角色使用全局默认值"
+   }
+  ]
+ },
+ "workspace.additionalDirectories": {
+  "label": "附加工作区目录",
+  "description": "作为附加根添加到每个会话的额外工作区目录（多根工作区）。通过 /add-dir 和 /remove-dir 实时管理。路径相对于 cwd 解析；建议使用绝对路径。代理会被告知这些根存在，并可读取/grep/glob 它们。"
+ },
+ "contextFiles.extra": {
+  "label": "额外上下文文件",
+  "description": "在 AGENTS.md 旁加载的额外指令文件名。使用名称的 JSON 列表而非路径，例如 [\"AGENTS.local.md\"]；[] 禁用额外文件。开始新会话以加载它们。"
+ },
+ "contextPromotion.enabled": {
+  "label": "自动提升上下文",
+  "description": "上下文溢出时提升到模型的 contextPromotionTarget，而不是压缩。重试回退开关由“重试模型回退”控制"
+ },
+ "extendedContext": {
+  "label": "扩展上下文",
+  "description": "在支持的地方使用更大的上下文窗口；可能产生溢价计费。关闭时保持默认或标准定价窗口"
+ },
+ "compaction.enabled": {
+  "label": "自动压缩",
+  "description": "上下文变得过大时自动压缩"
+ },
+ "compaction.experimentalContextManagement": {
+  "label": "基于笔记的上下文窗口（实验性）",
+  "description": "跨上下文窗口保留持久笔记和可搜索的原始历史。"
+ },
+ "compaction.midTurnEnabled": {
+  "label": "回合中压缩",
+  "description": "在下一服务商请求之前的回合中工具循环安全边界检查阈值；子代理始终检查，因为它们的整个任务就是一个回合"
+ },
+ "compaction.methodOrder": {
+  "label": "压缩方法顺序",
+  "description": "自动上下文维护的首选回退顺序；不可用或失败的方法会推进到下一个选择",
+  "options": [
+   {
+    "value": "remote",
+    "label": "服务器压缩",
+    "description": "在活动路由支持时使用提供商原生服务器压缩（OpenAI Responses compact、Anthropic compaction beta，包括在 Bedrock 上）"
+   },
+   {
+    "value": "snapcompact",
+    "label": "Snapcompact",
+    "description": "将历史归档到活动视觉模型可读回的密集位图图像上；无 LLM 调用"
+   },
+   {
+    "value": "handoff",
+    "label": "交接",
+    "description": "生成交接文档并从该文档继续，作为压缩摘要"
+   },
+   {
+    "value": "soft",
+    "label": "软压缩",
+    "description": "使用压缩模型就地总结，而不使用服务器压缩"
+   },
+   {
+    "value": "shake",
+    "label": "抖落",
+    "description": "就地丢弃可恢复的重内容，无需 LLM 调用"
+   }
+  ]
+ }
+}

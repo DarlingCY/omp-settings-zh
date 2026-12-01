@@ -1,0 +1,704 @@
+{
+ "providers.openaiWebsockets": {
+  "label": "OpenAI Codex WebSockets",
+  "description": "WebSocket policy for OpenAI Codex models only",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Use Codex model defaults"
+   },
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Disable WebSockets for OpenAI Codex models"
+   },
+   {
+    "value": "on",
+    "label": "On",
+    "description": "Force websockets for OpenAI Codex models"
+   }
+  ]
+ },
+ "providers.openaiResponsesWebsockets": {
+  "label": "OpenAI Responses WebSockets",
+  "description": "Opt in for catalog-supported standard Responses models; model or request false disables it"
+ },
+ "providers.openaiLiveSteering": {
+  "label": "OpenAI Live Steering",
+  "description": "Deliver messages typed while a GPT-6 response streams into that response over the Codex WebSocket, instead of waiting for the next tool boundary"
+ },
+ "providers.muse-code.storeResponses": {
+  "label": "Muse Code Stored Responses",
+  "description": "Store Muse Code results on Meta's servers so a turn whose connection drops is recovered instead of re-run. Stored runs keep prompts and outputs on Meta's side."
+ },
+ "providers.openai-codex.daybreak": {
+  "label": "Codex Daybreak Blue",
+  "description": "Automatically request the Daybreak Blue cyber access program on ChatGPT accounts eligible for it. OpenAI may use content from Daybreak Blue sessions to improve its models. Does not cover dedicated Daybreak Blue models (gpt-daybreak-blue-*), which may still run as Daybreak sessions."
+ },
+ "providers.cacheRetention": {
+  "label": "Prompt Cache Retention",
+  "description": "Prompt-cache retention forwarded to providers that support it (Anthropic, Bedrock, OpenRouter, OpenAI)",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Provider default — Anthropic OAuth subscriber sessions default to 1h, API keys use 5m; PI_CACHE_RETENTION still applies"
+   },
+   {
+    "value": "short",
+    "label": "Short (5m)",
+    "description": "Cheapest cache writes; pair with cache warming to keep short entries alive while idle"
+   },
+   {
+    "value": "long",
+    "label": "Long (1h+)",
+    "description": "Longer TTL where supported (Anthropic/Bedrock 1h, OpenAI GPT-5.6+ Responses 12h); pricier writes, only warmed during active runs"
+   },
+   {
+    "value": "none",
+    "label": "Off",
+    "description": "Disable prompt caching and cache-affinity routing"
+   }
+  ]
+ },
+ "providers.cacheWarming": {
+  "label": "Cache Warming",
+  "description": "Refresh the last request's prompt-cache entry shortly before it expires (Anthropic max_tokens 0 pre-warm, else a one-token replay)",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Disable cache warming"
+   },
+   {
+    "value": "streaming",
+    "label": "Streaming",
+    "description": "Protect expensive prefixes during long tool executions; stops when the agent settles"
+   },
+   {
+    "value": "idle",
+    "label": "Idle",
+    "description": "Also refresh 5-minute entries between runs while the expected savings stay above the cost floor"
+   }
+  ]
+ },
+ "providers.cacheWarmingStrategy": {
+  "label": "Cache Warming Strategy",
+  "description": "How a long tool call is bridged once refreshing stops paying: compact the history before the cache expires, or let it expire",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Refresh while the refresh spend stays within the cheaper buy-out, then compact large prompts or let the entry expire"
+   },
+   {
+    "value": "keepalive",
+    "label": "Keep Alive",
+    "description": "Never compact; refresh until it stops paying"
+   },
+   {
+    "value": "compact",
+    "label": "Compact",
+    "description": "Compact at the first decision once the prompt reaches the bridge-compaction threshold"
+   }
+  ]
+ },
+ "providers.cacheWarmingCompactPercent": {
+  "label": "Cache Bridge Compaction Percent",
+  "description": "Share of the context window a prompt must reach before a long tool call may be bridged with compaction; the lower of this and the token limit applies",
+  "options": [
+   {
+    "value": "40",
+    "label": "40%"
+   },
+   {
+    "value": "50",
+    "label": "50%"
+   },
+   {
+    "value": "60",
+    "label": "60%"
+   },
+   {
+    "value": "70",
+    "label": "70%"
+   },
+   {
+    "value": "80",
+    "label": "80%"
+   }
+  ]
+ },
+ "providers.cacheWarmingCompactTokens": {
+  "label": "Cache Bridge Compaction Tokens",
+  "description": "Prompt tokens from which a long tool call may be bridged with compaction; the lower of this and the window percent applies",
+  "options": [
+   {
+    "value": "50000",
+    "label": "50K tokens"
+   },
+   {
+    "value": "100000",
+    "label": "100K tokens"
+   },
+   {
+    "value": "150000",
+    "label": "150K tokens"
+   },
+   {
+    "value": "200000",
+    "label": "200K tokens"
+   },
+   {
+    "value": "300000",
+    "label": "300K tokens"
+   }
+  ]
+ },
+ "providers.streamFirstEventTimeoutSeconds": {
+  "label": "Stream First Event Timeout",
+  "description": "Seconds to wait for the first model stream event; -1 uses provider/env defaults, 0 disables the watchdog",
+  "options": [
+   {
+    "value": "-1",
+    "label": "Auto",
+    "description": "Use provider defaults and PI_* timeout env vars"
+   },
+   {
+    "value": "0",
+    "label": "Off",
+    "description": "Disable first-event timeout"
+   },
+   {
+    "value": "300",
+    "label": "5 minutes"
+   },
+   {
+    "value": "600",
+    "label": "10 minutes"
+   },
+   {
+    "value": "1800",
+    "label": "30 minutes"
+   }
+  ]
+ },
+ "providers.streamIdleTimeoutSeconds": {
+  "label": "Stream Idle Timeout",
+  "description": "Seconds a model stream may stay silent between events; -1 uses provider/env defaults, 0 disables the watchdog",
+  "options": [
+   {
+    "value": "-1",
+    "label": "Auto",
+    "description": "Use provider defaults and PI_* timeout env vars"
+   },
+   {
+    "value": "0",
+    "label": "Off",
+    "description": "Disable idle timeout"
+   },
+   {
+    "value": "300",
+    "label": "5 minutes"
+   },
+   {
+    "value": "600",
+    "label": "10 minutes"
+   },
+   {
+    "value": "1800",
+    "label": "30 minutes"
+   }
+  ]
+ },
+ "providers.openrouterVariant": {
+  "label": "OpenRouter Routing",
+  "description": "Default routing-variant suffix appended to OpenRouter model IDs (overridden when the selector already names a variant)",
+  "options": [
+   {
+    "value": "default",
+    "label": "Default",
+    "description": "No suffix; use OpenRouter's default routing"
+   },
+   {
+    "value": "nitro",
+    "label": ":nitro",
+    "description": "Prioritize throughput / lowest latency"
+   },
+   {
+    "value": "floor",
+    "label": ":floor",
+    "description": "Prioritize cheapest available provider"
+   },
+   {
+    "value": "online",
+    "label": ":online",
+    "description": "Enable OpenRouter's web-search plugin"
+   },
+   {
+    "value": "exacto",
+    "label": ":exacto",
+    "description": "Cherry-picked high-quality providers (only defined for select models)"
+   }
+  ]
+ },
+ "providers.fetch": {
+  "label": "Fetch Provider",
+  "description": "Reader backend priority for the fetch/read URL tool",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Priority: local > parallel > firecrawl > jina"
+   },
+   {
+    "value": "local",
+    "label": "Local",
+    "description": "In-process reader engine (always available)"
+   },
+   {
+    "value": "parallel",
+    "label": "Parallel",
+    "description": "Requires PARALLEL_API_KEY"
+   },
+   {
+    "value": "firecrawl",
+    "label": "Firecrawl",
+    "description": "Requires FIRECRAWL_API_KEY"
+   },
+   {
+    "value": "jina",
+    "label": "Jina",
+    "description": "Uses r.jina.ai reader (JINA_API_KEY optional)"
+   }
+  ]
+ },
+ "providers.webKeyless": {
+  "label": "Keyless Web Services",
+  "description": "Let web search and URL reading use third-party services without your credential: keyless Parallel, Exa, Firecrawl, Keenable, and Perplexity, the Jina reader, and scraped engines (Startpage, DuckDuckGo, Ecosia, Google, Mojeek, Hacker News). Off, only services you configured run."
+ },
+ "codexResets.autoRedeem5h": {
+  "label": "Codex Auto-Redeem Saved Resets (5h)",
+  "description": "Spend saved Codex resets on 5-hour-only blocks and on expiring credits whose fullest chat window is 5h. unset asks before spending and never spends without a prompt; yes spends without asking; no never spends.",
+  "options": [
+   {
+    "value": "unset",
+    "label": "Unset",
+    "description": "Ask before spending; never spend without a prompt."
+   },
+   {
+    "value": "yes",
+    "label": "Yes",
+    "description": "Spend eligible saved resets without asking."
+   },
+   {
+    "value": "no",
+    "label": "No",
+    "description": "Never spend saved resets for this window."
+   }
+  ]
+ },
+ "codexResets.autoRedeemWeekly": {
+  "label": "Codex Auto-Redeem Saved Resets (Weekly)",
+  "description": "Spend saved Codex resets on weekly blocks and on expiring credits whose fullest chat window is weekly. A block known only from a short 429 wait needs both Codex windows. unset asks before spending and never spends without a prompt; yes spends without asking; no never spends.",
+  "options": [
+   {
+    "value": "unset",
+    "label": "Unset",
+    "description": "Ask before spending; never spend without a prompt."
+   },
+   {
+    "value": "yes",
+    "label": "Yes",
+    "description": "Spend eligible saved resets without asking."
+   },
+   {
+    "value": "no",
+    "label": "No",
+    "description": "Never spend saved resets for this window."
+   }
+  ]
+ },
+ "codexResets.minBlockedMinutes": {
+  "label": "Codex Auto-Redeem Min Block",
+  "description": "Only auto-redeem when the natural unblock — the latest reset among the exhausted 5h/weekly windows — is at least this many minutes away (don't spend a scarce credit to save a short wait). Raise it (e.g. 360) to ignore 5h-only blocks."
+ },
+ "codexResets.keepCredits": {
+  "label": "Codex Auto-Redeem Reserve",
+  "description": "Never auto-spend below this many saved resets (0 = the last credit may be spent automatically). Credits about to expire are exempt — a reserved credit that expires preserves nothing."
+ },
+ "codexResets.salvageHorizonHours": {
+  "label": "Codex Reset Salvage Horizon",
+  "description": "With auto-redeem enabled, spend a saved Codex reset within this many hours of expiry when either chat window has meaningful usage. 0 disables early salvage; credits expiring within 5 minutes are still attempted regardless of usage."
+ },
+ "codexResets.expirySalvage": {
+  "label": "Codex Reset Expiry Salvage",
+  "description": "Spend saved Codex resets that are about to expire, even when no chat window is exhausted (a full reset forfeits any remaining weekly headroom and restarts the window). Off: auto-redeem only restores an exhausted, blocked account, and expiring credits are left to lapse, including the 5-minute last chance."
+ },
+ "claudeResets.autoRedeem5h": {
+  "label": "Claude Auto-Redeem Saved Resets (5h)",
+  "description": "Spend Claude Cedar or Juniper resets on 5-hour-only blocks and on expiring grants whose fullest covered limit is 5h. unset asks before spending and never spends without a prompt; yes spends without asking; no never spends.",
+  "options": [
+   {
+    "value": "unset",
+    "label": "Unset",
+    "description": "Ask before spending; never spend without a prompt."
+   },
+   {
+    "value": "yes",
+    "label": "Yes",
+    "description": "Spend eligible saved resets without asking."
+   },
+   {
+    "value": "no",
+    "label": "No",
+    "description": "Never spend saved resets for this window."
+   }
+  ]
+ },
+ "claudeResets.autoRedeemWeekly": {
+  "label": "Claude Auto-Redeem Saved Resets (Weekly)",
+  "description": "Spend Claude Cedar resets on weekly or model-scoped blocks and on expiring grants whose fullest covered limit is weekly. unset asks before spending and never spends without a prompt; yes spends without asking; no never spends.",
+  "options": [
+   {
+    "value": "unset",
+    "label": "Unset",
+    "description": "Ask before spending; never spend without a prompt."
+   },
+   {
+    "value": "yes",
+    "label": "Yes",
+    "description": "Spend eligible saved resets without asking."
+   },
+   {
+    "value": "no",
+    "label": "No",
+    "description": "Never spend saved resets for this window."
+   }
+  ]
+ },
+ "claudeResets.autoRedeemFable": {
+  "label": "Claude Auto-Redeem Fable Resets",
+  "description": "Spend Claude Fable launch resets, which restore Fable weekly usage plus the 5h window. Only this setting governs them. unset asks before spending and never spends without a prompt; yes spends without asking; no never spends.",
+  "options": [
+   {
+    "value": "unset",
+    "label": "Unset",
+    "description": "Ask before spending; never spend without a prompt."
+   },
+   {
+    "value": "yes",
+    "label": "Yes",
+    "description": "Spend eligible saved resets without asking."
+   },
+   {
+    "value": "no",
+    "label": "No",
+    "description": "Never spend saved resets for this window."
+   }
+  ]
+ },
+ "claudeResets.minBlockedMinutes": {
+  "label": "Claude Auto-Redeem Min Block",
+  "description": "Only auto-redeem when the natural unblock — the latest reset among the exhausted covered windows — is at least this many minutes away. A 5-hour-only reset is never used for a weekly or model-scoped block."
+ },
+ "claudeResets.keepCredits": {
+  "label": "Claude Auto-Redeem Reserve",
+  "description": "Keep at least this many Claude resets banked (0 allows the last eligible reset to be spent automatically). The reserve applies to early salvage, but not to eligible resets expiring within 5 minutes."
+ },
+ "claudeResets.salvageHorizonHours": {
+  "label": "Claude Reset Salvage Horizon",
+  "description": "With auto-redeem enabled, use a server-selected Cedar reset within this many hours of expiry when its covered windows have meaningful usage. 0 disables early salvage; eligible Cedar or Juniper resets expiring within 5 minutes are still attempted regardless of usage or reserve. Provider limit requirements still apply."
+ },
+ "provider.appendOnlyContext": {
+  "label": "Append-Only Context",
+  "description": "Cache system prompt + tool specs and keep an append-only message log so provider prefix caches (DeepSeek, Xiaomi/SGLang, Anthropic) hit at maximum rate. Auto enables for known prefix-cache providers.",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Enable for known prefix-cache providers (recommended)"
+   },
+   {
+    "value": "on",
+    "label": "On",
+    "description": "Always enable append-only context"
+   },
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Disable append-only context"
+   }
+  ]
+ },
+ "advisor.enabled": {
+  "label": "Enable Advisor",
+  "description": "Pair a second model (assigned to the 'advisor' role) that passively reviews each turn and injects notes."
+ },
+ "advisor.syncBacklog": {
+  "label": "Advisor Sync Backlog",
+  "description": "Pause main agent until advisor backlog falls below threshold. Numeric values cap wait at 30 seconds; strict waits for all scheduled reviews without a wall-clock cap. Off disables catch-up delays. Abort, failure, and disposal release waits."
+ },
+ "advisor.immuneTurns": {
+  "label": "Advisor Immune Turns",
+  "description": "After an advisor concern or blocker interrupts, route further concerns as non-interrupting asides for this many primary turns. Blockers are exempt from the cooldown.",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 steps",
+    "description": "No cooldown."
+   },
+   {
+    "value": "1",
+    "label": "1 step"
+   },
+   {
+    "value": "2",
+    "label": "2 steps"
+   },
+   {
+    "value": "3",
+    "label": "3 steps",
+    "description": "Default."
+   },
+   {
+    "value": "4",
+    "label": "4 steps"
+   },
+   {
+    "value": "5",
+    "label": "5 steps"
+   }
+  ]
+ },
+ "advisor.continueSeverity": {
+  "label": "Advisor Continue Severity",
+  "description": "Minimum severity of an advisor note that wakes the agent after it finished with a final answer. Lower-severity notes stay as a card at the end of the transcript and reach the agent with your next message.",
+  "options": [
+   {
+    "value": "nit",
+    "label": "Nit",
+    "description": "Every note continues the run."
+   },
+   {
+    "value": "concern",
+    "label": "Concern",
+    "description": "Concerns and blockers continue the run. Default."
+   },
+   {
+    "value": "blocker",
+    "label": "Blocker",
+    "description": "Only blockers continue the run."
+   }
+  ]
+ },
+ "advisor.reviewMode": {
+  "label": "Advisor Review Mode",
+  "description": "Default advisor cadence when no WATCHDOG.yml roster is present. turn reviews every primary turn; agent-end reviews only final yields.",
+  "options": [
+   {
+    "value": "turn",
+    "label": "Every turn",
+    "description": "Review every primary update (tool-call round)."
+   },
+   {
+    "value": "agent-end",
+    "label": "Agent end",
+    "description": "Review only at final yields (once per run)."
+   }
+  ]
+ },
+ "advisor.reviewInterval": {
+  "label": "Advisor Review Interval",
+  "description": "Default advisor cadence when no WATCHDOG.yml roster is present: review every Nth eligible primary update. 1 = every update. Skipped updates are sent with the next scheduled review.",
+  "options": [
+   {
+    "value": "1",
+    "label": "Every eligible update",
+    "description": "Default."
+   },
+   {
+    "value": "2",
+    "label": "Every 2nd"
+   },
+   {
+    "value": "3",
+    "label": "Every 3rd"
+   },
+   {
+    "value": "5",
+    "label": "Every 5th"
+   },
+   {
+    "value": "10",
+    "label": "Every 10th"
+   }
+  ]
+ },
+ "advisor.maxNotesPerUpdate": {
+  "label": "Advisor Max Notes Per Update",
+  "description": "Maximum non-blocker advice notes accepted per advisor prompt update (1–32; UI offers 1–5 quick picks). Blockers are exempt.",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 note",
+    "description": "Anti-flood (strict)."
+   },
+   {
+    "value": "2",
+    "label": "2 notes"
+   },
+   {
+    "value": "3",
+    "label": "3 notes"
+   },
+   {
+    "value": "4",
+    "label": "4 notes",
+    "description": "Frontier reasoning models. Default."
+   },
+   {
+    "value": "5",
+    "label": "5 notes"
+   }
+  ]
+ },
+ "advisor.evictStaleResults": {
+  "label": "Advisor Evict Stale Results",
+  "description": "Before each review, replace the advisor's read/grep/glob output from older reviews with a short placeholder. The latest review is kept."
+ },
+ "memory.backend": {
+  "label": "Memory Backend",
+  "description": "Off, local summary pipeline, Mnemopi SQLite, Hindsight remote memory, or Sharpshooter",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "No memory subsystem runs"
+   },
+   {
+    "value": "local",
+    "label": "Local",
+    "description": "Local rollout summarisation pipeline (memory_summary.md)"
+   },
+   {
+    "value": "hindsight",
+    "label": "Hindsight",
+    "description": "Vectorize Hindsight remote memory service"
+   },
+   {
+    "value": "mnemopi",
+    "label": "Mnemopi",
+    "description": "Local SQLite recall/retain backend with optional embeddings"
+   },
+   {
+    "value": "sharpshooter",
+    "label": "Sharpshooter",
+    "description": "Friction-gated project decision files (architecture/product/style), consolidated in the background"
+   }
+  ]
+ },
+ "sharpshooter.model": {
+  "label": "Sharpshooter Model",
+  "description": "Model selector for extraction/consolidation, empty = smol role"
+ },
+ "mnemopi.dbPath": {
+  "label": "Mnemopi DB Path",
+  "description": "Optional SQLite DB path; a leading ~ is the home directory. Defaults to the agent memories directory."
+ },
+ "mnemopi.bank": {
+  "label": "Mnemopi Bank",
+  "description": "Optional shared bank base name. Per-project modes derive project-local banks from it."
+ },
+ "mnemopi.scoping": {
+  "label": "Mnemopi Scoping",
+  "description": "global = one shared bank; per-project = isolated bank per cwd; per-project-tagged = project-local writes plus global recall visibility",
+  "options": [
+   {
+    "value": "global",
+    "label": "Global",
+    "description": "One shared Mnemopi bank for every project"
+   },
+   {
+    "value": "per-project",
+    "label": "Per project",
+    "description": "Project-local Mnemopi bank per cwd basename"
+   },
+   {
+    "value": "per-project-tagged",
+    "label": "Per project (tagged)",
+    "description": "Write to a project-local bank but merge project + shared recall results"
+   }
+  ]
+ },
+ "mnemopi.embeddingVariant": {
+  "label": "Embedding variant",
+  "description": "Local embedding model family. en = stronger English model; multilingual = cross-language model. Changing this rebuilds existing memory embeddings on next start.",
+  "options": [
+   {
+    "value": "en",
+    "label": "English (bge-base-en-v1.5)",
+    "description": "BAAI/bge-base-en-v1.5 (768d), English-only"
+   },
+   {
+    "value": "multilingual",
+    "label": "Multilingual (multilingual-e5-large)",
+    "description": "intfloat/multilingual-e5-large (1024d), cross-language recall"
+   }
+  ]
+ },
+ "mnemopi.autoRecall": {
+  "label": "Mnemopi Auto Recall",
+  "description": "Recall local memories into the first turn of each session"
+ },
+ "mnemopi.recallRelevance": {
+  "label": "Mnemopi Recall Relevance",
+  "description": "Ask the judge model role whether each automatically recalled memory is relevant to the task before injecting it",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Filter only with a native judge backend; otherwise inject every recalled memory"
+   },
+   {
+    "value": "on",
+    "label": "On",
+    "description": "Filter with whichever model the judge role resolves to; an on-device judge may answer only some memories in time"
+   },
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Never filter; inject every recalled memory"
+   }
+  ]
+ },
+ "mnemopi.autoRetain": {
+  "label": "Mnemopi Auto Retain",
+  "description": "Retain completed conversation turns into local Mnemopi memory"
+ },
+ "mnemopi.polyphonicRecall": {
+  "label": "Mnemopi Polyphonic Recall",
+  "description": "Fuse recall with graph, fact, vector and temporal voices so linked memories surface without a keyword match"
+ },
+ "mnemopi.enhancedRecall": {
+  "label": "Mnemopi Enhanced Recall",
+  "description": "Cache recall results for repeated and similar queries with identical options; any memory write clears it"
+ },
+ "mnemopi.proactiveLinking": {
+  "label": "Mnemopi Proactive Linking",
+  "description": "Ingest new memories into the episodic graph as they are stored, linking them to related entities and memories"
+ },
+ "mnemopi.noEmbeddings": {
+  "label": "Mnemopi Disable Embeddings",
+  "description": "Force deterministic FTS-only recall instead of vector embeddings"
+ },
+ "mnemopi.embeddingModel": {
+  "label": "Mnemopi Embedding Model",
+  "description": "Advanced: explicit embedding model id that overrides the variant. Leave empty to use mnemopi.embeddingVariant."
+ },
+ "mnemopi.embeddingApiUrl": {
+  "label": "Mnemopi Embedding API URL",
+  "description": "Optional OpenAI-compatible embedding endpoint passed to Mnemopi"
+ }
+}

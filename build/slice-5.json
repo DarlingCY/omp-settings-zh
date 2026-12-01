@@ -1,0 +1,672 @@
+{
+ "doubleEscapeAction": {
+  "label": "Double-Escape Action",
+  "description": "What pressing 󱊷 twice with an empty editor does: open the transcript rewind selector, open the session tree, or nothing"
+ },
+ "input.bareExitOnEmptySession": {
+  "label": "Bare Exit on Empty Session",
+  "description": "Submitting exactly `exit`, `quit`, or `q` (any case) before the first message quits instead of prompting the model"
+ },
+ "input.bareSlashCommands": {
+  "label": "Bare Slash Commands",
+  "description": "Submitting exactly a command name without the leading `/` (e.g. `model`, `compact`) runs that slash command; once the session has messages, press Enter twice to confirm"
+ },
+ "treeFilterMode": {
+  "label": "Session Tree Filter",
+  "description": "Default filter mode when opening the session tree"
+ },
+ "autocompleteMaxVisible": {
+  "label": "Autocomplete Items",
+  "description": "Max visible items in autocomplete dropdown (3-20)",
+  "options": [
+   {
+    "value": "3",
+    "label": "3 items"
+   },
+   {
+    "value": "5",
+    "label": "5 items"
+   },
+   {
+    "value": "7",
+    "label": "7 items"
+   },
+   {
+    "value": "10",
+    "label": "10 items"
+   },
+   {
+    "value": "15",
+    "label": "15 items"
+   },
+   {
+    "value": "20",
+    "label": "20 items"
+   }
+  ]
+ },
+ "spelling.typoDetection": {
+  "label": "Typo Detection (macOS)",
+  "description": "Mark misspelled prompt words with the active macOS dictionaries"
+ },
+ "spelling.autocomplete": {
+  "label": "Word Autocomplete",
+  "description": "Show predicted word completions as inline hints: 󰌒 accepts with a space, → without",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "No word completion"
+   },
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "N-gram (nothing to download)"
+   },
+   {
+    "value": "ngram",
+    "label": "N-gram",
+    "description": "Learns your vocabulary from prompt history"
+   },
+   {
+    "value": "smollm",
+    "label": "SmolLM",
+    "description": "Small on-device language model blended with N-gram (downloads weights on first use)"
+   }
+  ]
+ },
+ "composer.predictions": {
+  "label": "Composer Predictions",
+  "description": "After a completed turn, ask the active model to predict your next message and show it as ghost text in the empty composer; 󰌒 or → inserts it without sending. Extra usage: every completed turn sends one more billed request over the whole conversation (counted in /stats)"
+ },
+ "composer.predictionAlternatives": {
+  "label": "Prediction Alternatives",
+  "description": "Ask for up to four distinct predictions instead of one, most likely first. The ghost text shows the first one your draft matches; after inserting one, press 󰌒 again to pick another. The same single request returns a few more output tokens"
+ },
+ "spelling.autocorrect": {
+  "label": "Autocorrect (macOS)",
+  "description": "Apply confident macOS spelling corrections after completed words"
+ },
+ "emojiAutocomplete": {
+  "label": "Emoji Autocomplete",
+  "description": "Suggest emojis from `:name:` shortcodes and expand text emoticons like `:D` or `:-)`"
+ },
+ "paste.largeMenuThreshold": {
+  "label": "Large Paste Menu",
+  "description": "When a paste reaches this many lines, offer a menu to wrap it in a code block, wrap it in XML tags, or save it to a file. 0 disables the menu (large pastes still collapse to a chip).",
+  "options": [
+   {
+    "value": "0",
+    "label": "Off"
+   },
+   {
+    "value": "100",
+    "label": "100 lines"
+   },
+   {
+    "value": "250",
+    "label": "250 lines"
+   },
+   {
+    "value": "500",
+    "label": "500 lines"
+   },
+   {
+    "value": "1000",
+    "label": "1000 lines"
+   }
+  ]
+ },
+ "startup.quiet": {
+  "label": "Quiet Startup",
+  "description": "Skip welcome screen and startup status messages"
+ },
+ "startup.modelScopeNotice": {
+  "label": "Model Scope Notice",
+  "description": "On startup, list the models Ctrl+P cycles through when --models or enabledModels scopes them. Quiet Startup still suppresses it."
+ },
+ "startup.showSplash": {
+  "label": "Show Startup Splash",
+  "description": "Show the full animated setup splash on normal interactive startup without rerunning setup. Quiet Startup still suppresses it."
+ },
+ "startup.setupWizard": {
+  "label": "Setup Wizard",
+  "description": "Show newly added onboarding steps once per setup version"
+ },
+ "startup.checkUpdate": {
+  "label": "Check for Updates",
+  "description": "Check for omp updates on startup"
+ },
+ "update.channel": {
+  "label": "Update Channel",
+  "description": "Update channel used by omp update and the startup update check",
+  "options": [
+   {
+    "value": "stable",
+    "label": "Stable"
+   },
+   {
+    "value": "canary",
+    "label": "Canary"
+   }
+  ]
+ },
+ "update.auto": {
+  "label": "Auto Update",
+  "description": "Install omp updates in the background on startup; the next launch runs the new version"
+ },
+ "marketplace.autoUpdate": {
+  "label": "Marketplace Auto-Update",
+  "description": "Check for plugin updates on startup",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Don't check for plugin updates"
+   },
+   {
+    "value": "notify",
+    "label": "Notify",
+    "description": "Check on startup and notify when updates are available"
+   },
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Check on startup and auto-install updates"
+   }
+  ]
+ },
+ "startup.changelogMode": {
+  "label": "Startup Changelog",
+  "description": "Choose whether update notes start as a summary, full details, or stay hidden",
+  "options": [
+   {
+    "value": "summary",
+    "label": "Summary",
+    "description": "Show release and change counts with a /changelog hint"
+   },
+   {
+    "value": "expanded",
+    "label": "Expanded",
+    "description": "Show the recent release notes in full"
+   },
+   {
+    "value": "hidden",
+    "label": "Hidden",
+    "description": "Do not show release notes on startup"
+   }
+  ]
+ },
+ "magicKeywords.enabled": {
+  "label": "Magic Keywords",
+  "description": "Enable hidden notices for standalone ultrathink, chillax, orchestrate, workflowz, jevify keywords"
+ },
+ "magicKeywords.ultrathink": {
+  "label": "Ultrathink Keyword",
+  "description": "Let standalone ultrathink request maximum automatic thinking and append its hidden notice"
+ },
+ "magicKeywords.chillax": {
+  "label": "Chillax Keyword",
+  "description": "Let standalone chillax drop thinking to the model's lowest effort (models with per-message effort, even mid-turn) and append its hidden notice"
+ },
+ "magicKeywords.orchestrate": {
+  "label": "Orchestrate Keyword",
+  "description": "Let standalone orchestrate append its hidden multi-agent orchestration notice"
+ },
+ "magicKeywords.workflow": {
+  "label": "Workflow Keyword",
+  "description": "Let standalone workflowz append its hidden eval workflow notice"
+ },
+ "magicKeywords.jevify": {
+  "label": "Jevify Keyword",
+  "description": "Let standalone jevify append its hidden bulk-judge classification notice"
+ },
+ "completion.notify": {
+  "label": "Completion Notification",
+  "description": "Notify when the agent finishes a turn or a plan is ready for approval"
+ },
+ "error.notify": {
+  "label": "Error Notification",
+  "description": "Notify when the agent stops with an error"
+ },
+ "ask.timeout": {
+  "label": "Ask Timeout",
+  "description": "Submit an ask form's current values (your preselected answers) after this many seconds (0 disables). Also bounds cfg:// approval prompts; an unanswered approval denies the write instead of auto-submitting",
+  "options": [
+   {
+    "value": "0",
+    "label": "Disabled"
+   },
+   {
+    "value": "15",
+    "label": "15 seconds"
+   },
+   {
+    "value": "30",
+    "label": "30 seconds"
+   },
+   {
+    "value": "60",
+    "label": "60 seconds"
+   },
+   {
+    "value": "120",
+    "label": "120 seconds"
+   }
+  ]
+ },
+ "ask.notify": {
+  "label": "Ask Notification",
+  "description": "Notify when the ask tool is waiting for input"
+ },
+ "pty.notify": {
+  "label": "Console Notification",
+  "description": "Notify when an interactive console (bash `pty`) is waiting on you"
+ },
+ "recap.enabled": {
+  "label": "Idle Recap",
+  "description": "Generate a brief LLM recap of where things stand after the terminal has been idle"
+ },
+ "recap.idleSeconds": {
+  "label": "Idle Recap Delay",
+  "description": "Seconds to wait while idle before showing the recap",
+  "options": [
+   {
+    "value": "60",
+    "label": "1 minute"
+   },
+   {
+    "value": "120",
+    "label": "2 minutes"
+   },
+   {
+    "value": "240",
+    "label": "4 minutes"
+   },
+   {
+    "value": "300",
+    "label": "5 minutes"
+   },
+   {
+    "value": "600",
+    "label": "10 minutes"
+   }
+  ]
+ },
+ "images.urls.enabled": {
+  "label": "Serve Images as URLs",
+  "description": "Publish outgoing images through the configured backend chain and send URL-fetching providers short URLs instead of inline base64. Falls back to inline automatically when every backend or a provider fetch fails"
+ },
+ "images.urls.backends": {
+  "label": "Image URL Backends",
+  "description": "Ordered destinations tried when publishing images for provider access",
+  "options": [
+   {
+    "value": "imgur",
+    "label": "Imgur",
+    "description": "Uploads require either an Imgur access token or client ID."
+   },
+   {
+    "value": "imageshack",
+    "label": "ImageShack",
+    "description": "The API requires a paid subscription."
+   },
+   {
+    "value": "flickr",
+    "label": "Flickr",
+    "description": "image-host"
+   },
+   {
+    "value": "chevereto",
+    "label": "Chevereto",
+    "description": "self-hosted"
+   },
+   {
+    "value": "vgyme",
+    "label": "vgy.me",
+    "description": "image-host"
+   },
+   {
+    "value": "dropbox",
+    "label": "Dropbox",
+    "description": "cloud-files"
+   },
+   {
+    "value": "ftp",
+    "label": "FTP / FTPS / SFTP",
+    "description": "file-transfer"
+   },
+   {
+    "value": "onedrive",
+    "label": "OneDrive",
+    "description": "cloud-files"
+   },
+   {
+    "value": "google-drive",
+    "label": "Google Drive",
+    "description": "cloud-files"
+   },
+   {
+    "value": "puush",
+    "label": "puush-compatible endpoint",
+    "description": "The public service is defunct; a replacement endpoint is required."
+   },
+   {
+    "value": "box",
+    "label": "Box",
+    "description": "cloud-files"
+   },
+   {
+    "value": "amazon-s3",
+    "label": "Amazon S3",
+    "description": "s3"
+   },
+   {
+    "value": "google-cloud-storage",
+    "label": "Google Cloud Storage",
+    "description": "object-storage"
+   },
+   {
+    "value": "azure-storage",
+    "label": "Azure Blob Storage",
+    "description": "object-storage"
+   },
+   {
+    "value": "backblaze-b2",
+    "label": "Backblaze B2",
+    "description": "Configure either native B2 application keys or S3-compatible access keys."
+   },
+   {
+    "value": "owncloud",
+    "label": "ownCloud / Nextcloud",
+    "description": "webdav"
+   },
+   {
+    "value": "mediafire",
+    "label": "MediaFire-compatible endpoint",
+    "description": "The public API is deprecated; a replacement endpoint is required."
+   },
+   {
+    "value": "sendspace",
+    "label": "SendSpace-compatible endpoint",
+    "description": "The public discovery API is deprecated; a replacement endpoint is required."
+   },
+   {
+    "value": "localhostr",
+    "label": "Hostr-compatible endpoint",
+    "description": "The public service is offline; a replacement endpoint is required."
+   },
+   {
+    "value": "lambda",
+    "label": "Lambda-compatible endpoint",
+    "description": "The public service is offline; a replacement endpoint is required."
+   },
+   {
+    "value": "pomf",
+    "label": "Pomf",
+    "description": "pomf"
+   },
+   {
+    "value": "uguu",
+    "label": "Uguu",
+    "description": "Public uploads expire after approximately three hours."
+   },
+   {
+    "value": "seafile",
+    "label": "Seafile",
+    "description": "cloud-files"
+   },
+   {
+    "value": "s-ul",
+    "label": "s-ul",
+    "description": "file-host"
+   },
+   {
+    "value": "lobfile",
+    "label": "LobFile-compatible endpoint",
+    "description": "The public service is offline; a replacement endpoint is required."
+   },
+   {
+    "value": "transfer-sh",
+    "label": "transfer.sh-compatible endpoint",
+    "description": "The defunct public endpoint is blocked; a self-hosted replacement is required."
+   },
+   {
+    "value": "plik",
+    "label": "Plik",
+    "description": "self-hosted"
+   },
+   {
+    "value": "shared-folder",
+    "label": "Shared folder",
+    "description": "filesystem"
+   },
+   {
+    "value": "catbox",
+    "label": "Catbox",
+    "description": "anonymous-host"
+   },
+   {
+    "value": "litterbox",
+    "label": "Litterbox",
+    "description": "Uploads are temporary."
+   },
+   {
+    "value": "0x0",
+    "label": "0x0.st",
+    "description": "Public uploads expire after a retention window determined by file size."
+   },
+   {
+    "value": "tmpfiles",
+    "label": "tmpfiles.org",
+    "description": "Public uploads are temporary."
+   },
+   {
+    "value": "discord",
+    "label": "Discord",
+    "description": "messaging"
+   },
+   {
+    "value": "provider-files",
+    "label": "Model provider files",
+    "description": "Provider file references are API-local rather than public image URLs."
+   },
+   {
+    "value": "direct",
+    "label": "Direct public URL",
+    "description": "local-serving"
+   },
+   {
+    "value": "cloudflared",
+    "label": "Cloudflare quick tunnel",
+    "description": "tunnel"
+   },
+   {
+    "value": "ngrok",
+    "label": "ngrok",
+    "description": "tunnel"
+   },
+   {
+    "value": "tailscale",
+    "label": "Tailscale Funnel",
+    "description": "tunnel"
+   },
+   {
+    "value": "ssh",
+    "label": "SSH reverse tunnel",
+    "description": "tunnel"
+   },
+   {
+    "value": "command",
+    "label": "Uploader command",
+    "description": "external-command"
+   },
+   {
+    "value": "localhost-run",
+    "label": "localhost.run",
+    "description": "tunnel"
+   },
+   {
+    "value": "pinggy",
+    "label": "Pinggy",
+    "description": "tunnel"
+   },
+   {
+    "value": "devtunnel",
+    "label": "Microsoft dev tunnel",
+    "description": "The devtunnel CLI must be logged in locally."
+   },
+   {
+    "value": "zrok",
+    "label": "zrok",
+    "description": "The local zrok environment must be enabled."
+   },
+   {
+    "value": "bore",
+    "label": "bore",
+    "description": "tunnel"
+   },
+   {
+    "value": "named-cloudflared",
+    "label": "Named Cloudflare Tunnel",
+    "description": "tunnel"
+   },
+   {
+    "value": "r2",
+    "label": "Cloudflare R2",
+    "description": "s3"
+   },
+   {
+    "value": "tigris",
+    "label": "Tigris",
+    "description": "s3"
+   },
+   {
+    "value": "minio",
+    "label": "MinIO",
+    "description": "s3"
+   },
+   {
+    "value": "garage",
+    "label": "Garage",
+    "description": "s3"
+   }
+  ]
+ },
+ "images.urls.command": {
+  "label": "Image Upload Command",
+  "description": "Argv template for the command backend; {file} is the image path, {mime}/{ext} optional. The last URL printed on stdout is used (e.g. pasta -b -f {file})"
+ },
+ "images.urls.publicBaseUrl": {
+  "label": "Image URL Public Base",
+  "description": "Externally reachable base URL fronting the blob server (required for ssh, optional for direct)"
+ },
+ "images.urls.ttlHours": {
+  "label": "Image URL Lifetime (hours)",
+  "description": "Serving window for locally hosted image URLs, measured from the last time a conversation sent them; resuming a conversation re-arms the window at the same link. 0 keeps links alive while the broker runs"
+ },
+ "images.urls.bindHost": {
+  "label": "Image URL Bind Host",
+  "description": "Host the blob server binds to; loopback for tunnels, 0.0.0.0 for direct serving"
+ },
+ "images.urls.sshTarget": {
+  "label": "Image URL SSH Target",
+  "description": "user@host destination for the ssh reverse forward"
+ },
+ "images.urls.sshRemotePort": {
+  "label": "Image URL SSH Remote Port",
+  "description": "Remote listen port of the ssh reverse forward that your web server proxies to"
+ },
+ "session.worktreeScope": {
+  "label": "Resume Worktree Scope",
+  "description": "Choose whether the resume picker's current folder includes sessions from other repository worktrees",
+  "options": [
+   {
+    "value": "directory",
+    "label": "This Directory",
+    "description": "Only sessions saved for this directory"
+   },
+   {
+    "value": "repo",
+    "label": "Repository Worktrees",
+    "description": "Also include sessions from sibling worktrees"
+   }
+  ]
+ },
+ "power.sleepPrevention": {
+  "label": "Sleep Prevention",
+  "description": "Prevent the system sleeping while the agent is running a turn; an idle session, including one waiting on background jobs, does not hold it. Each level is cumulative — it adds the flags of all lower levels.",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Do not prevent any sleep"
+   },
+   {
+    "value": "idle",
+    "label": "Prevent Idle Sleep",
+    "description": "Keep the system awake while the agent is running a turn (macOS `caffeinate -i`)"
+   },
+   {
+    "value": "display",
+    "label": "Prevent Display Sleep",
+    "description": "Also keep the display from idle-sleeping (macOS `caffeinate -i -d`)"
+   },
+   {
+    "value": "system",
+    "label": "Prevent System Sleep",
+    "description": "Also block all system sleep on AC and declare the user active (macOS `caffeinate -i -d -s -u`)"
+   }
+  ]
+ },
+ "prewalk.enabled": {
+  "label": "Enable Prewalk",
+  "description": "Start on the active model, then switch to a fast/cheap model (default the 'smol' role) at the first edit/write after the plan nudge's todo list exists — the strong model plans, commits the todos, and starts the implementation before handing off. Overridable per session with --prewalk / --no-prewalk."
+ },
+ "prewalk.from": {
+  "label": "Prewalk planning model",
+  "description": "Model or role (default '@default') to plan on: /prewalk restart returns to it, and Auto Prewalk's Escalate mode moves a front-loaded task to it before planning."
+ },
+ "prewalk.into": {
+  "label": "Prewalk target",
+  "description": "Model or role (default '@smol') that prewalk hands off to at the first edit/write: /prewalk, /prewalk restart, Enable Prewalk, and --prewalk. Auto-prewalk uses its own target."
+ },
+ "prewalk.auto": {
+  "label": "Auto Prewalk",
+  "description": "Ask the native judge resolved through the 'judge' role whether each new top-level user task front-loads its hard reasoning. Needs a native judge; without one nothing is classified. Independent of Enable Prewalk.",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Never classify prompts for prewalk"
+   },
+   {
+    "value": "suggest",
+    "label": "Suggest",
+    "description": "Classify each task and report the decision, and whether Escalate would plan on another model, without arming prewalk"
+   },
+   {
+    "value": "on",
+    "label": "On",
+    "description": "For confidently front-loaded tasks, arm a handoff from the active model to the auto target; the next task starts back on the planning model"
+   },
+   {
+    "value": "escalate",
+    "label": "Escalate",
+    "description": "Like On, but plan on the Prewalk planning model (prewalk.from) first: a confidently front-loaded task moves there before setup and hands off from it; the next task starts back where this one started. When the planning model is already active, this is On, except that '@initial' then has nothing to hand back to"
+   }
+  ]
+ },
+ "prewalk.autoTarget": {
+  "label": "Auto-prewalk target",
+  "description": "Model or role (default '@smol') auto-prewalk hands off to at the first edit/write. '@initial' (Escalate only) hands back to the model and thinking level the task started on."
+ },
+ "providers.maxInFlightRequests": {
+  "label": "Max In-Flight Requests",
+  "description": "Maximum concurrent LLM requests per provider id (for example \"openai\" or \"anthropic\"), shared across local OMP processes with this config root. Omitted providers are unlimited."
+ },
+ "images.describeForTextModels": {
+  "label": "Describe Images for Text Models",
+  "description": "When an image is attached to a model without vision support, save it under local:// and inject a description from a vision-capable model instead of dropping it"
+ }
+}

@@ -1,0 +1,465 @@
+{
+ "tui.screen": {
+  "label": "Screen",
+  "description": "Where the session draws in a plain terminal (Tern draws its own): inline keeps the transcript in terminal scrollback; fullscreen uses the alternate screen with the composer pinned to the bottom and the transcript scrolled in omp (PgUp/PgDn, Ctrl+Home/Ctrl+End, mouse wheel), written to the terminal on exit unless Fullscreen Exit Transcript is off. Drag to select text; double-click selects a word, triple-click a line. 󰘶+drag (Option+drag in iTerm2) bypasses omp selection",
+  "options": [
+   {
+    "value": "inline",
+    "label": "Inline",
+    "description": "Draw below the shell prompt; settled output goes into terminal scrollback"
+   },
+   {
+    "value": "fullscreen",
+    "label": "Fullscreen",
+    "description": "Alternate screen, composer pinned to the bottom, transcript scrolled in omp"
+   }
+  ]
+ },
+ "tui.copyOnSelect": {
+  "label": "Fullscreen Copy on Select",
+  "description": "Copy a fullscreen text selection on release (default true)."
+ },
+ "tui.wheelLines": {
+  "label": "Fullscreen Wheel Lines",
+  "description": "Fullscreen wheel rows per report; zero follows gesture velocity."
+ },
+ "tui.fullscreenMouse": {
+  "label": "Fullscreen Mouse",
+  "description": "Use the mouse for transcript selection, scrollbar and wheel. Off leaves selection to the terminal; use keyboard scrolling instead."
+ },
+ "tui.exitTranscript": {
+  "label": "Fullscreen Exit Transcript",
+  "description": "Write the transcript to the normal screen on exit. Off restores the original screen without appending it."
+ },
+ "tui.scrollbar": {
+  "label": "Fullscreen Scrollbar",
+  "description": "Show the fullscreen scrollbar when there is overflow (default true)."
+ },
+ "terminal.showProgress": {
+  "label": "Native Terminal Progress",
+  "description": "Emit OSC 9;4 indeterminate progress while the agent or context maintenance is running (always on in Tern)"
+ },
+ "terminal.programStatus": {
+  "label": "Program Status (OSC 7501)",
+  "description": "Report whether the agent is working, waiting on you, done, or failed over OSC 7501, for terminal tab indicators and agent inboxes"
+ },
+ "tui.textSizing": {
+  "label": "Large Headings (Kitty)",
+  "description": "Render Markdown H1 headings at 2x scale using Kitty's OSC 66 text-sizing protocol. Only takes effect on Kitty terminals; ignored everywhere else. Off by default."
+ },
+ "tui.colorfulMarkdown": {
+  "label": "Colorful Markdown",
+  "description": "Color headings by level, bold and italic text, inline code, and table headers from the theme's ANSI palette. Off uses one heading color and plain bold/italic."
+ },
+ "tui.renderMermaid": {
+  "label": "Render Mermaid Diagrams",
+  "description": "Render Mermaid fenced code blocks as ASCII diagrams"
+ },
+ "tui.codeFrame": {
+  "label": "Frame Code Blocks",
+  "description": "Draw code blocks between a dashed hairline carrying the language and a bare one, instead of literal ``` rows (indented blocks included). Selecting the code rows copies the same text; selecting the whole block copies the hairlines, not ``` fences. Plain terminal only; the native view ignores it."
+ },
+ "tui.renderSvg": {
+  "label": "Render SVG Figures",
+  "description": "Invite the agent to draw diagrams and charts as SVG, rendered inline as images on terminals that show graphics"
+ },
+ "tui.renderEmbeds": {
+  "label": "Render Embedded Images and Pages",
+  "description": "Invite the agent to show pictures with <img> and web pages with <iframe>, loading them (remote addresses included) to draw inline on terminals that show graphics"
+ },
+ "tui.autoGraph": {
+  "label": "Auto-Graph Tables",
+  "description": "Draw a chart under numeric tables in the agent's answers, in your theme's colors, on terminals that show graphics",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Smart when the judge role resolves to a native TypeSafe jev model, else Always"
+   },
+   {
+    "value": "smart",
+    "label": "Smart",
+    "description": "The judge model refines each chart: kind, columns, row names and grouping, scales, which way is better, and its title"
+   },
+   {
+    "value": "always",
+    "label": "Always",
+    "description": "Chart every table that reads as numeric, using the built-in best guess"
+   },
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Leave tables as tables"
+   }
+  ]
+ },
+ "tui.reactions": {
+  "label": "Agent Reactions",
+  "description": "Invite the agent to react to your message with an emoji badge on its bubble"
+ },
+ "tui.codexResetFireworks": {
+  "label": "Codex Reset Fireworks",
+  "description": "Celebrate unscheduled Codex weekly usage resets and newly banked saved resets with a top-third fireworks overlay that remains until 󱊷"
+ },
+ "tui.titleState": {
+  "label": "Terminal Title Run State",
+  "description": "Show the agent run state in the terminal title's separator — an animated spinner while working (a static ':' under WSL), '>' when it's your turn, '!' when the agent is waiting on you"
+ },
+ "tui.titleSpinner": {
+  "label": "Terminal Title Spinner",
+  "description": "Glyph set for the working-state spinner in the terminal title — centered braille sweep, classic braille sweep, filling moon, single-dot cycle, or ASCII-safe line",
+  "options": [
+   {
+    "value": "centered",
+    "label": "Centered",
+    "description": "Three-dot ⠙⠸⢰⣠ snake around the full cell, centered on the title (default)"
+   },
+   {
+    "value": "braille",
+    "label": "Braille",
+    "description": "Classic ⠋⠙⠹ sweep, sitting high beside the title"
+   },
+   {
+    "value": "pulse",
+    "label": "Pulse",
+    "description": "Moon filling ○◑● then emptying"
+   },
+   {
+    "value": "dots",
+    "label": "Dots",
+    "description": "Single braille dots cycling"
+   },
+   {
+    "value": "line",
+    "label": "Line",
+    "description": "ASCII - \\ | / for fonts without braille coverage"
+   }
+  ]
+ },
+ "tui.spinnerInterval": {
+  "label": "Spinner Interval (ms)",
+  "description": "Milliseconds between frames of every spinner, the terminal title included; 0 shows static glyphs. Unset follows Motion",
+  "options": [
+   {
+    "value": "0",
+    "label": "Static",
+    "description": "No animation"
+   },
+   {
+    "value": "80",
+    "label": "80 ms",
+    "description": "12.5 frames/s"
+   },
+   {
+    "value": "250",
+    "label": "250 ms",
+    "description": "4 frames/s"
+   },
+   {
+    "value": "1000",
+    "label": "1 s",
+    "description": "1 frame/s"
+   }
+  ]
+ },
+ "tui.maxFps": {
+  "label": "Max Frames Per Second",
+  "description": "Ceiling on how often the TUI repaints, streaming text included. Keystroke echo keeps 30 fps, so the pane you type in stays responsive",
+  "options": [
+   {
+    "value": "30",
+    "label": "30 fps",
+    "description": "Default"
+   },
+   {
+    "value": "15",
+    "label": "15 fps"
+   },
+   {
+    "value": "4",
+    "label": "4 fps",
+    "description": "Quiet, for many panes"
+   },
+   {
+    "value": "1",
+    "label": "1 fps",
+    "description": "Minimum"
+   }
+  ]
+ },
+ "tui.showLinkUrl": {
+  "label": "Link URLs",
+  "description": "Show the target URL in parentheses after named markdown links; off only hides it where terminal hyperlinks make the label clickable"
+ },
+ "tui.hyperlinks": {
+  "label": "Terminal Hyperlinks",
+  "description": "Wrap paths and URLs in OSC 8 hyperlinks for terminal-native click-to-open (auto: detect support; off: never; always: unconditional)"
+ },
+ "tui.mouse": {
+  "label": "Mouse Click-to-Focus",
+  "description": "Capture mouse clicks in the main session so live subagent cards and HUD rows focus on click, with a hover highlight on the target, and clicks on extension-owned links reach their extension (the link-hint key picks them without the mouse). Native text selection becomes 󰘶+drag while on, and in inline mode mouse capture stops native wheel scrolling — the terminal reports wheel ticks to omp instead — so scroll with the terminal's keyboard scrollback keys, or turn this off"
+ },
+ "tui.tight": {
+  "label": "Tight Layout",
+  "description": "Remove the standard one-cell horizontal inset from terminal output; message bubbles and tool frames keep their padding"
+ },
+ "display.shimmer": {
+  "label": "Shimmer",
+  "description": "Animation style for working/loading messages; off under reduced or no Motion",
+  "options": [
+   {
+    "value": "classic",
+    "label": "Classic",
+    "description": "Soft cosine wave sweeping across the text"
+   },
+   {
+    "value": "kitt",
+    "label": "KITT Scanner",
+    "description": "Knight Rider 1982 red light bouncing left-right"
+   },
+   {
+    "value": "disabled",
+    "label": "Disabled",
+    "description": "No animation; static muted text"
+   }
+  ]
+ },
+ "tui.motion": {
+  "label": "Motion",
+  "description": "One switch over spinners, shimmer, and decorative blink/fade. Streaming text is unaffected (see Max Frames Per Second). A spinner interval you set still wins",
+  "options": [
+   {
+    "value": "full",
+    "label": "Full",
+    "description": "Every animation at its own setting (default)"
+   },
+   {
+    "value": "reduced",
+    "label": "Reduced",
+    "description": "Spinners at 250 ms, no shimmer, no blink/fade"
+   },
+   {
+    "value": "none",
+    "label": "None",
+    "description": "Static spinners and title, no shimmer, no blink/fade"
+   }
+  ]
+ },
+ "display.pinnedAgents": {
+  "label": "Pinned Agents",
+  "description": "Pinned live-agent jump list above the editor (off hides it; collapsed shows a few rows with an expander; full lists all)",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Hide the pinned jump list"
+   },
+   {
+    "value": "collapsed",
+    "label": "Collapsed",
+    "description": "Show a few rows with an expander"
+   },
+   {
+    "value": "full",
+    "label": "Full",
+    "description": "Always list every live agent"
+   }
+  ]
+ },
+ "display.subagentLivePreview": {
+  "label": "Subagent Live Preview",
+  "description": "Show each pinned subagent's current (or most recent) tool call beneath its row"
+ },
+ "display.smoothStreaming": {
+  "label": "Smooth Streaming",
+  "description": "Reveal assistant text and streamed tool input smoothly while chunks arrive (Tern types assistant text out itself)"
+ },
+ "display.toolActivity": {
+  "label": "Tool Activity",
+  "description": "How model-initiated tool calls show in the transcript (concise draws one status row per call; the tool-output toggle opens the full card)",
+  "options": [
+   {
+    "value": "detailed",
+    "label": "Detailed",
+    "description": "Full tool cards with arguments and output previews"
+   },
+   {
+    "value": "concise",
+    "label": "Concise",
+    "description": "One row per call: time, status, tool and intent; no arguments or output"
+   },
+   {
+    "value": "hidden",
+    "label": "Hidden",
+    "description": "Hide tool calls and results from the transcript"
+   }
+  ]
+ },
+ "display.showTokenUsage": {
+  "label": "Show Token Usage",
+  "description": "Show per-turn token usage on assistant messages"
+ },
+ "display.showTurnTime": {
+  "label": "Show Turn Time",
+  "description": "Show the total prompt-to-yield time (including tool calls) on assistant message usage rows"
+ },
+ "display.cacheMissMarker": {
+  "label": "Cache Miss Marker",
+  "description": "Show a divider after an assistant turn whose request lost (missed) the prompt cache"
+ },
+ "display.shellVisualization": {
+  "label": "Shell Visualization",
+  "description": "Show bash commands as an interactive execution visualization instead of plain shell commands"
+ },
+ "display.advisorCollapsedLines": {
+  "label": "Advisor Collapsed Lines",
+  "description": "Maximum note lines a collapsed advisor card shows below its header (0 keeps the full preview; expand with the tool-output toggle)",
+  "options": [
+   {
+    "value": "0",
+    "label": "No limit",
+    "description": "Default."
+   },
+   {
+    "value": "1",
+    "label": "1 line"
+   },
+   {
+    "value": "2",
+    "label": "2 lines"
+   },
+   {
+    "value": "3",
+    "label": "3 lines"
+   },
+   {
+    "value": "5",
+    "label": "5 lines"
+   }
+  ]
+ },
+ "display.collapseCompacted": {
+  "label": "Collapse Compacted History",
+  "description": "Collapse pre-compaction history behind the summary divider on the live transcript; disable to keep the full transcript inline with dividers at each compaction point"
+ },
+ "showHardwareCursor": {
+  "label": "Show Hardware Cursor",
+  "description": "Show terminal cursor for IME support"
+ },
+ "tui.imeSafeCursor": {
+  "label": "IME-Safe Prompt Layout",
+  "description": "Move the prompt's bottom border to a separate row so macOS IME preedit cannot displace it. Requires Show Hardware Cursor."
+ },
+ "steeringMode": {
+  "label": "Steering Mode",
+  "description": "How to process queued messages while agent is working"
+ },
+ "followUpMode": {
+  "label": "Follow-Up Mode",
+  "description": "How to drain follow-up messages after a turn completes"
+ },
+ "interruptMode": {
+  "label": "Interrupt Mode",
+  "description": "When steering messages interrupt tool execution"
+ },
+ "btw.inject": {
+  "label": "/btw Steering Inject",
+  "description": "When you ask /btw for a steering prompt, it drafts one in <inject> tags, highlighted in the answer; Alt+I (app.btw.inject) sends it to the main session"
+ },
+ "tui.vimMode": {
+  "label": "Vim Editing Mode",
+  "description": "Modal prompt editing. 󱊷 leaves Insert mode; Normal mode has hjkl, 0, $, ^, w, b, e, gg, G, counts, x/D/C, dd/yy, p and u; operators take motions or text objects (diw, ca(, dap); v/V start a Visual selection that y copies and d deletes"
+ },
+ "tui.vimModeDisplay": {
+  "label": "Vim Mode Indicator",
+  "description": "How the current Vim mode appears in the status line",
+  "options": [
+   {
+    "value": "text",
+    "label": "Text",
+    "description": "Full mode name — NORMAL, INSERT, VISUAL, V-LINE, REPLACE"
+   },
+   {
+    "value": "icon",
+    "label": "Icon",
+    "description": "Single compact glyph per mode"
+   },
+   {
+    "value": "none",
+    "label": "Hidden",
+    "description": "Do not show the mode; a command being typed still shows with Vim Show Command"
+   }
+  ]
+ },
+ "tui.vimShowCommand": {
+  "label": "Vim Show Command",
+  "description": "Show the command being typed in the status line, like Vim's showcmd: 15d before its last d. Shows even when the mode indicator is hidden"
+ },
+ "tui.vimYankToClipboard": {
+  "label": "Vim Yanks Copy to Clipboard",
+  "description": "Every Vim yank also copies to the system clipboard, as in Vim with clipboard=unnamed. Off: only \"+y and \"*y do"
+ },
+ "tui.vimStartMode": {
+  "label": "Vim Start Mode",
+  "description": "Mode each new prompt starts in: at startup, after each message you send, and in dialog text boxes",
+  "options": [
+   {
+    "value": "insert",
+    "label": "Insert",
+    "description": "Type right away; Escape for Normal mode"
+   },
+   {
+    "value": "normal",
+    "label": "Normal",
+    "description": "Start on Vim commands; i, a, o and the like to type"
+   }
+  ]
+ },
+ "loop.mode": {
+  "label": "Loop Mode",
+  "description": "What happens between /loop iterations before re-submitting the prompt",
+  "options": [
+   {
+    "value": "prompt",
+    "label": "Prompt",
+    "description": "Re-submit the prompt as a follow-up message (current behavior)"
+   },
+   {
+    "value": "compact",
+    "label": "Compact",
+    "description": "Compact the session context, then re-submit the prompt"
+   },
+   {
+    "value": "reset",
+    "label": "Reset",
+    "description": "Start a new session, then re-submit the prompt"
+   }
+  ]
+ },
+ "loop.conditionTimeoutMs": {
+  "label": "Loop Condition Timeout (ms)",
+  "description": "Max wait for a `/loop --while` / `--until` condition command before treating it as broken and stopping the loop. Set to 0 to wait indefinitely",
+  "options": [
+   {
+    "value": "0",
+    "label": "Unlimited"
+   },
+   {
+    "value": "10000",
+    "label": "10 seconds"
+   },
+   {
+    "value": "30000",
+    "label": "30 seconds"
+   },
+   {
+    "value": "120000",
+    "label": "2 minutes"
+   }
+  ]
+ },
+ "composer.recallClearedDrafts": {
+  "label": "Recall Cleared Drafts",
+  "description": "Keep drafts cleared with Ctrl+C in local ↑/↓ history until exit; disabling affects future clears"
+ }
+}

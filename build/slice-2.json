@@ -1,0 +1,714 @@
+{
+ "lsp.formatOnWrite": {
+  "label": "Format on Write",
+  "description": "Automatically format code files using LSP after writing"
+ },
+ "lsp.diagnosticsOnWrite": {
+  "label": "Diagnostics on Write",
+  "description": "Return LSP diagnostics after writing code files"
+ },
+ "lsp.diagnosticsOnEdit": {
+  "label": "Diagnostics on Edit",
+  "description": "Return LSP diagnostics after editing code files"
+ },
+ "lsp.diagnosticsDeduplicate": {
+  "label": "Deduplicate Diagnostics",
+  "description": "Suppress post-edit LSP diagnostics already shown for a file; only surface new or changed ones"
+ },
+ "lsp.requestTimeout": {
+  "label": "Request Timeout",
+  "description": "Seconds to wait for a language server's diagnostics, hover and other answers when the agent sets no timeout; late post-edit diagnostics wait at least this long. Raise it for servers that are slow on a cold start. The lsp tool's timeout argument can still raise or lower it per call",
+  "options": [
+   {
+    "value": "10",
+    "label": "10 seconds",
+    "description": "Default"
+   },
+   {
+    "value": "20",
+    "label": "20 seconds"
+   },
+   {
+    "value": "30",
+    "label": "30 seconds"
+   },
+   {
+    "value": "60",
+    "label": "1 minute"
+   },
+   {
+    "value": "120",
+    "label": "2 minutes"
+   },
+   {
+    "value": "300",
+    "label": "5 minutes"
+   }
+  ]
+ },
+ "tools.artifactSpillThreshold": {
+  "label": "Artifact Spill Threshold (KB)",
+  "description": "Tool output above this size is saved as an artifact; tail is kept inline",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 KB",
+    "description": "~250 tokens"
+   },
+   {
+    "value": "2.5",
+    "label": "2.5 KB",
+    "description": "~625 tokens"
+   },
+   {
+    "value": "5",
+    "label": "5 KB",
+    "description": "~1.25K tokens"
+   },
+   {
+    "value": "10",
+    "label": "10 KB",
+    "description": "~2.5K tokens"
+   },
+   {
+    "value": "20",
+    "label": "20 KB",
+    "description": "~5K tokens"
+   },
+   {
+    "value": "30",
+    "label": "30 KB",
+    "description": "~7.5K tokens"
+   },
+   {
+    "value": "50",
+    "label": "50 KB",
+    "description": "Default; ~12.5K tokens"
+   },
+   {
+    "value": "75",
+    "label": "75 KB",
+    "description": "~19K tokens"
+   },
+   {
+    "value": "100",
+    "label": "100 KB",
+    "description": "~25K tokens"
+   },
+   {
+    "value": "200",
+    "label": "200 KB",
+    "description": "~50K tokens"
+   },
+   {
+    "value": "500",
+    "label": "500 KB",
+    "description": "~125K tokens"
+   },
+   {
+    "value": "1000",
+    "label": "1 MB",
+    "description": "~250K tokens"
+   }
+  ]
+ },
+ "tools.artifactTailBytes": {
+  "label": "Artifact Tail Size (KB)",
+  "description": "Amount of tail content kept inline when output spills to artifact",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 KB",
+    "description": "~250 tokens"
+   },
+   {
+    "value": "2.5",
+    "label": "2.5 KB",
+    "description": "~625 tokens"
+   },
+   {
+    "value": "5",
+    "label": "5 KB",
+    "description": "~1.25K tokens"
+   },
+   {
+    "value": "10",
+    "label": "10 KB",
+    "description": "~2.5K tokens"
+   },
+   {
+    "value": "20",
+    "label": "20 KB",
+    "description": "Default; ~5K tokens"
+   },
+   {
+    "value": "50",
+    "label": "50 KB",
+    "description": "~12.5K tokens"
+   },
+   {
+    "value": "100",
+    "label": "100 KB",
+    "description": "~25K tokens"
+   },
+   {
+    "value": "200",
+    "label": "200 KB",
+    "description": "~50K tokens"
+   }
+  ]
+ },
+ "tools.artifactHeadBytes": {
+  "label": "Artifact Head Size (KB)",
+  "description": "Amount of head content kept inline alongside the tail when output spills to artifact (middle elision). 0 disables — keep tail only.",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 KB",
+    "description": "Disabled; tail-only truncation"
+   },
+   {
+    "value": "1",
+    "label": "1 KB",
+    "description": "~250 tokens"
+   },
+   {
+    "value": "2.5",
+    "label": "2.5 KB",
+    "description": "~625 tokens"
+   },
+   {
+    "value": "5",
+    "label": "5 KB",
+    "description": "~1.25K tokens"
+   },
+   {
+    "value": "10",
+    "label": "10 KB",
+    "description": "~2.5K tokens"
+   },
+   {
+    "value": "20",
+    "label": "20 KB",
+    "description": "Default; ~5K tokens"
+   },
+   {
+    "value": "50",
+    "label": "50 KB",
+    "description": "~12.5K tokens"
+   },
+   {
+    "value": "100",
+    "label": "100 KB",
+    "description": "~25K tokens"
+   },
+   {
+    "value": "200",
+    "label": "200 KB",
+    "description": "~50K tokens"
+   }
+  ]
+ },
+ "tools.outputMaxColumns": {
+  "label": "Output Column Cap",
+  "description": "Per-line byte cap for streaming tool outputs (bash, python, js eval) and `read`. Lines wider than this are ellipsis-truncated; remaining bytes up to the next newline are dropped. 0 disables.",
+  "options": [
+   {
+    "value": "0",
+    "label": "Off",
+    "description": "No per-line cap"
+   },
+   {
+    "value": "256",
+    "label": "256",
+    "description": "Tight"
+   },
+   {
+    "value": "512",
+    "label": "512"
+   },
+   {
+    "value": "768",
+    "label": "768",
+    "description": "Default"
+   },
+   {
+    "value": "1024",
+    "label": "1024"
+   },
+   {
+    "value": "2048",
+    "label": "2048"
+   },
+   {
+    "value": "4096",
+    "label": "4096",
+    "description": "Loose"
+   }
+  ]
+ },
+ "tools.artifactTailLines": {
+  "label": "Artifact Tail Lines",
+  "description": "Maximum lines of tail content kept inline when output spills to artifact",
+  "options": [
+   {
+    "value": "50",
+    "label": "50 lines",
+    "description": "~250 tokens"
+   },
+   {
+    "value": "100",
+    "label": "100 lines",
+    "description": "~500 tokens"
+   },
+   {
+    "value": "250",
+    "label": "250 lines",
+    "description": "~1.25K tokens"
+   },
+   {
+    "value": "500",
+    "label": "500 lines",
+    "description": "Default; ~2.5K tokens"
+   },
+   {
+    "value": "1000",
+    "label": "1000 lines",
+    "description": "~5K tokens"
+   },
+   {
+    "value": "2000",
+    "label": "2000 lines",
+    "description": "~10K tokens"
+   },
+   {
+    "value": "5000",
+    "label": "5000 lines",
+    "description": "~25K tokens"
+   }
+  ]
+ },
+ "tools.artifactMaxBytes": {
+  "label": "Artifact File Cap (MB)",
+  "description": "Maximum size of the artifact file saved for streaming tool output (bash, python, js eval). Larger output keeps its beginning (up to 3 MB) and its most recent remainder, with a truncation notice between them. 0 = unlimited.",
+  "options": [
+   {
+    "value": "0",
+    "label": "Unlimited",
+    "description": "Save the complete output"
+   },
+   {
+    "value": "4",
+    "label": "4 MB"
+   },
+   {
+    "value": "16",
+    "label": "16 MB",
+    "description": "Default"
+   },
+   {
+    "value": "64",
+    "label": "64 MB"
+   },
+   {
+    "value": "256",
+    "label": "256 MB"
+   },
+   {
+    "value": "1024",
+    "label": "1 GB"
+   }
+  ]
+ },
+ "readLineNumbers": {
+  "label": "Line Numbers",
+  "description": "Prepend line numbers to read tool output by default"
+ },
+ "read.defaultLimit": {
+  "label": "Default Read Limit",
+  "description": "Default number of lines returned when agent calls read without a limit",
+  "options": [
+   {
+    "value": "200",
+    "label": "200 lines"
+   },
+   {
+    "value": "300",
+    "label": "300 lines"
+   },
+   {
+    "value": "500",
+    "label": "500 lines"
+   },
+   {
+    "value": "1000",
+    "label": "1000 lines"
+   },
+   {
+    "value": "5000",
+    "label": "5000 lines"
+   }
+  ]
+ },
+ "read.renderMarkdown": {
+  "label": "Markdown Previews",
+  "description": "Render Markdown read results as formatted terminal Markdown previews instead of raw source"
+ },
+ "read.summarize.enabled": {
+  "label": "Read Summaries",
+  "description": "Return structural code summaries when read is called without an explicit selector"
+ },
+ "read.summarize.prose": {
+  "label": "Prose Summaries",
+  "description": "Return structural summaries for Markdown and plain text reads"
+ },
+ "read.summarize.minBodyLines": {
+  "label": "Read Summary Body Lines",
+  "description": "Minimum multiline body or literal length before read summaries collapse it"
+ },
+ "read.summarize.minCommentLines": {
+  "label": "Read Summary Comment Lines",
+  "description": "Minimum multiline block comment length before read summaries collapse it"
+ },
+ "read.summarize.minTotalLines": {
+  "label": "Read Summary Minimum File Length",
+  "description": "Files with fewer total lines are read verbatim instead of structurally summarized"
+ },
+ "read.summarize.unfoldUntil": {
+  "label": "Read Summary Unfold Target",
+  "description": "BFS-unfold elidable spans until the summary is at least this many visible lines. 0 keeps only the outermost elisions."
+ },
+ "read.summarize.unfoldLimit": {
+  "label": "Read Summary Unfold Ceiling",
+  "description": "Hard ceiling on summary size while BFS-unfolding. An unfold whose revealed lines would exceed this is skipped (that span stays folded) and unfolding continues with the remaining spans."
+ },
+ "read.toolResultPreview": {
+  "label": "Inline Read Previews",
+  "description": "Render read tool results inline in the transcript instead of summary rows"
+ },
+ "tools.approval": {
+  "label": "Tool Approval Policies",
+  "description": "Per-tool approval policies. Set to 'allow' to auto-approve, 'prompt' to require confirmation, or 'deny' to block. Overrides are honored in every approval mode."
+ },
+ "tools.approvalMode": {
+  "label": "Tool Approval",
+  "description": "Default approval behavior for tool calls. 'Always ask' auto-approves read-only tools only. 'Ask and remember' also asks before file reads, and can remember a file or folder. 'Write' auto-approves read and workspace-write tools. 'Yolo' auto-approves all tiers; user policy may still prompt or block.",
+  "options": [
+   {
+    "value": "always-ask",
+    "label": "Always ask",
+    "description": "Auto-approve read-only tools; require confirmation for write and exec tools."
+   },
+   {
+    "value": "always-ask-cached",
+    "label": "Ask and remember",
+    "description": "Ask before reading or writing a file, with answers that remember the file or its folder for this session or every session; require confirmation for exec tools."
+   },
+   {
+    "value": "write",
+    "label": "Write",
+    "description": "Auto-approve read-only and write tools; require confirmation for exec tools such as bash, eval, browser, and task."
+   },
+   {
+    "value": "yolo",
+    "label": "Yolo",
+    "description": "Auto-approve read, write, and exec tools. User policy can still require confirmation or block calls."
+   }
+  ]
+ },
+ "tools.restrictedFolders": {
+  "label": "Restricted Folders",
+  "description": "Folders where every read, write, edit, search, or command needs an explicit approval, whatever the approval mode or a remembered grant. The folder and everything under it is restricted; commands are matched by the directory they run in. A JSON list of paths, e.g. [\"~/secrets\"]."
+ },
+ "todo.enabled": {
+  "label": "Todos",
+  "description": "Enable the todo tool for task tracking"
+ },
+ "todo.reminders": {
+  "label": "Todo Reminders",
+  "description": "Remind the agent to complete todos before stopping"
+ },
+ "todo.remindersMax": {
+  "label": "Todo Reminder Limit",
+  "description": "Maximum number of todo reminders before giving up",
+  "options": [
+   {
+    "value": "1",
+    "label": "1 reminder"
+   },
+   {
+    "value": "2",
+    "label": "2 reminders"
+   },
+   {
+    "value": "3",
+    "label": "3 reminders"
+   },
+   {
+    "value": "5",
+    "label": "5 reminders"
+   }
+  ]
+ },
+ "todo.midRunNudges": {
+  "label": "Mid-Run Todo Nudges",
+  "description": "How often a long turn is reminded to update its todo list while it keeps changing things",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Never nudge mid-run"
+   },
+   {
+    "value": "capped",
+    "label": "Capped",
+    "description": "Nudge after 12 edits or commands, at most twice until the todo list changes or you send a message"
+   },
+   {
+    "value": "backoff",
+    "label": "Backoff",
+    "description": "Keep nudging with a doubling gap: after 12, 24, 48, 96, then every 192 edits or commands"
+   }
+  ]
+ },
+ "todo.eager": {
+  "label": "Create Todos Automatically",
+  "description": "How strongly to push automatic todo-list creation after the first message",
+  "options": [
+   {
+    "value": "default",
+    "label": "Default",
+    "description": "Model decides; no automatic todo list"
+   },
+   {
+    "value": "preferred",
+    "label": "Preferred",
+    "description": "Suggests a todo list on the first message (reminder, not forced)"
+   },
+   {
+    "value": "always",
+    "label": "Always",
+    "description": "Forces a comprehensive todo list on the first message"
+   }
+  ]
+ },
+ "todo.backend": {
+  "label": "Todo Backend",
+  "description": "Extension that the todo list is mirrored to; Native keeps it in the session only"
+ },
+ "tasks.todoClearDelay": {
+  "label": "Todo Auto-Clear Delay",
+  "description": "Delay before completed or abandoned todos are removed from the todo widget",
+  "options": [
+   {
+    "value": "0",
+    "label": "Instant"
+   },
+   {
+    "value": "60",
+    "label": "1 minute",
+    "description": "Default"
+   },
+   {
+    "value": "300",
+    "label": "5 minutes"
+   },
+   {
+    "value": "900",
+    "label": "15 minutes"
+   },
+   {
+    "value": "1800",
+    "label": "30 minutes"
+   },
+   {
+    "value": "3600",
+    "label": "1 hour"
+   },
+   {
+    "value": "-1",
+    "label": "Never"
+   }
+  ]
+ },
+ "glob.enabled": {
+  "label": "Glob",
+  "description": "Enable the glob tool for glob-based file lookup"
+ },
+ "grep.enabled": {
+  "label": "Grep",
+  "description": "Enable the grep tool for regex content search"
+ },
+ "grep.contextBefore": {
+  "label": "Grep Context Before",
+  "description": "Lines of context before each grep match",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 lines"
+   },
+   {
+    "value": "1",
+    "label": "1 line"
+   },
+   {
+    "value": "2",
+    "label": "2 lines"
+   },
+   {
+    "value": "3",
+    "label": "3 lines"
+   },
+   {
+    "value": "5",
+    "label": "5 lines"
+   }
+  ]
+ },
+ "grep.contextAfter": {
+  "label": "Grep Context After",
+  "description": "Lines of context after each grep match",
+  "options": [
+   {
+    "value": "0",
+    "label": "0 lines"
+   },
+   {
+    "value": "1",
+    "label": "1 line"
+   },
+   {
+    "value": "2",
+    "label": "2 lines"
+   },
+   {
+    "value": "3",
+    "label": "3 lines"
+   },
+   {
+    "value": "5",
+    "label": "5 lines"
+   },
+   {
+    "value": "10",
+    "label": "10 lines"
+   }
+  ]
+ },
+ "astGrep.enabled": {
+  "label": "AST Grep",
+  "description": "Enable the ast_grep tool for structural AST search"
+ },
+ "astEdit.enabled": {
+  "label": "AST Edit",
+  "description": "Enable the ast_edit tool for structural AST rewrites"
+ },
+ "find.verifyModel": {
+  "label": "Find Verification Model",
+  "description": "Model selector (e.g. openrouter/liquid/d1-ultra) tried first for find's passage verification, before the judge role; filename and sketch ranking stay on the judge role. Unset: the judge role verifies too"
+ },
+ "find.enabled": {
+  "label": "Find (semantic grep)",
+  "description": "Enable the find tool: natural-language search for files and line ranges, judged by the judge model role. Auto enables it when the first usable judge is native",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Enable when the first usable judge is native"
+   },
+   {
+    "value": "on",
+    "label": "On",
+    "description": "Always enable, whichever model the judge role resolves to"
+   },
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Disable the find tool"
+   }
+  ]
+ },
+ "act.enabled": {
+  "label": "Act (judge-picked clicks)",
+  "description": "Enable tab.act/tab.expect in browser use and win.act/win.expect in computer use: the judge model role picks the element an intent names, or checks the screen. Auto enables them when the first usable judge is native",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Enable when the first usable judge is native"
+   },
+   {
+    "value": "on",
+    "label": "On",
+    "description": "Always enable, whichever model the judge role resolves to"
+   },
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Disable the act helpers"
+   }
+  ]
+ },
+ "find.timeoutMs": {
+  "label": "Find Timeout",
+  "description": "Wall-clock budget for one find tool call, in milliseconds (1000 to 600000). Raise it for a slow or serial judge; on expiry find returns the hits verified so far",
+  "options": [
+   {
+    "value": "20000",
+    "label": "20 seconds"
+   },
+   {
+    "value": "60000",
+    "label": "1 minute"
+   },
+   {
+    "value": "120000",
+    "label": "2 minutes"
+   },
+   {
+    "value": "300000",
+    "label": "5 minutes"
+   },
+   {
+    "value": "600000",
+    "label": "10 minutes"
+   }
+  ]
+ },
+ "debug.enabled": {
+  "label": "Debug",
+  "description": "Enable the debug tool for DAP-based debugging"
+ },
+ "launch.enabled": {
+  "label": "Services",
+  "description": "Enable named bash services and proc:// supervision for shared long-running project processes"
+ },
+ "speechgen.enabled": {
+  "label": "Speech Generation",
+  "description": "Enable the tts tool for on-device (Phonon) or xAI Grok Voice speech-file synthesis"
+ },
+ "generate_image.enabled": {
+  "label": "Generate Image",
+  "description": "Enable the generate_image tool (text-to-image generation and editing). Mounted as a tool command when tools.commands is on."
+ },
+ "computer.enabled": {
+  "label": "Computer",
+  "description": "Enable the scriptable host-desktop eval prelude (screenshots, input, accessibility)"
+ },
+ "ratchet.enabled": {
+  "label": "Ratchet",
+  "description": "Enable the ratchet eval/hillclimb prelude; /ratchet turns it on for the current session"
+ },
+ "archive.enabled": {
+  "label": "Archive",
+  "description": "Enable the read-only archive eval prelude: prompt history, recent projects, past sessions and recaps"
+ },
+ "commit.enabled": {
+  "label": "Selective commit",
+  "description": "Enable the commit eval prelude and /commit: commit only the lines this agent and its subagents wrote"
+ },
+ "computer.display": {
+  "label": "Computer Display",
+  "description": "Active window's display (active), all displays (all), or a native display id"
+ }
+}

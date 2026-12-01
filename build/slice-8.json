@@ -1,0 +1,383 @@
+{
+ "mnemopi.embeddingApiKey": {
+  "label": "Mnemopi Embedding API Key",
+  "description": "Optional embedding API key passed to Mnemopi"
+ },
+ "mnemopi.embeddingQueryPrefix": {
+  "label": "Mnemopi Embedding Query Prefix",
+  "description": "Text prepended to recall queries before embedding, for instruction-tuned embedders (Qwen3-Embedding, E5); stored memories are embedded unchanged"
+ },
+ "mnemopi.embeddingInputType": {
+  "label": "Mnemopi Embedding Input Type",
+  "description": "Send input_type (query for recall, passage for stored memories) with embedding API requests; NVIDIA NIM asymmetric embedders require it"
+ },
+ "mnemopi.llmMode": {
+  "label": "Mnemopi LLM Mode",
+  "description": "Use no LLM, an online model (the MEMORY role from /models, else TINY, else @smol), or a remote OpenAI-compatible endpoint",
+  "options": [
+   {
+    "value": "none",
+    "label": "None",
+    "description": "Disable Mnemopi LLM-backed extraction"
+   },
+   {
+    "value": "smol",
+    "label": "Online (memory role)",
+    "description": "Use an online model (the MEMORY role from /models, else TINY, else @smol)"
+   },
+   {
+    "value": "remote",
+    "label": "Remote",
+    "description": "Use the Mnemopi remote LLM settings below"
+   }
+  ]
+ },
+ "mnemopi.llmBaseUrl": {
+  "label": "Mnemopi LLM Base URL",
+  "description": "Optional OpenAI-compatible LLM endpoint for Mnemopi remote mode"
+ },
+ "mnemopi.llmApiKey": {
+  "label": "Mnemopi LLM API Key",
+  "description": "Optional LLM API key for Mnemopi remote mode"
+ },
+ "mnemopi.llmModel": {
+  "label": "Mnemopi LLM Model",
+  "description": "Optional LLM model name for Mnemopi remote mode"
+ },
+ "hindsight.apiUrl": {
+  "label": "Hindsight API URL",
+  "description": "Hindsight server URL (Cloud or self-hosted)"
+ },
+ "hindsight.apiToken": {
+  "label": "Hindsight API Token",
+  "description": "Bearer token for authenticated Hindsight servers"
+ },
+ "hindsight.bankId": {
+  "label": "Hindsight Bank ID",
+  "description": "Memory bank identifier (default: project name)"
+ },
+ "hindsight.scoping": {
+  "label": "Hindsight Scoping",
+  "description": "global = one shared bank; per-project = isolated bank per cwd; per-project-tagged = shared bank with project tags so global + project memories merge on recall",
+  "options": [
+   {
+    "value": "global",
+    "label": "Global",
+    "description": "One shared bank — every project sees the same memories"
+   },
+   {
+    "value": "per-project",
+    "label": "Per project",
+    "description": "Isolated bank per cwd basename — projects cannot see each other's memories"
+   },
+   {
+    "value": "per-project-tagged",
+    "label": "Per project (tagged)",
+    "description": "Shared bank, retains tagged with project:<cwd>. Recall surfaces project + untagged global memories together"
+   }
+  ]
+ },
+ "hindsight.globalScope": {
+  "label": "Hindsight Global Scope",
+  "description": "Let retain and learn take scope: global, which stores a memory without the project tag so every project recalls it. Needs global or per-project-tagged scoping"
+ },
+ "hindsight.autoRecall": {
+  "label": "Hindsight Auto Recall",
+  "description": "Recall memories on the first turn of each session"
+ },
+ "hindsight.autoRetain": {
+  "label": "Hindsight Auto Retain",
+  "description": "Retain transcript every N turns and at session boundaries"
+ },
+ "hindsight.retainMode": {
+  "label": "Hindsight Retain Mode",
+  "description": "full-session = upsert one document per session, last-turn = chunked",
+  "options": [
+   {
+    "value": "full-session",
+    "label": "Full session",
+    "description": "Upsert one document per session (recommended)"
+   },
+   {
+    "value": "last-turn",
+    "label": "Last turn",
+    "description": "Chunked retention sliced by turn boundaries"
+   }
+  ]
+ },
+ "hindsight.mentalModelsEnabled": {
+  "label": "Hindsight Mental Models",
+  "description": "Read curated reflect summaries (mental models) into developer instructions at boot. Loads existing models on the bank — does not write. Pair with hindsight.mentalModelAutoSeed to also auto-create the built-in seed set."
+ },
+ "hindsight.mentalModelAutoSeed": {
+  "label": "Hindsight Mental Model Auto-Seed",
+  "description": "At session start, create any built-in mental models (project-conventions, project-decisions, user-preferences) that do not yet exist on the bank."
+ },
+ "ttsr.enabled": {
+  "label": "TTSR",
+  "description": "Interrupt the agent mid-stream when output matches rule patterns (Time-Traveling Stream Rules)"
+ },
+ "ttsr.judge": {
+  "label": "Judged Rules",
+  "description": "Ask the judge model role each `question` rule about completed replies, reasoning, and tool calls; a yes injects the rule as a warning",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "Judge only when the judge role resolves to a native TypeSafe jev model"
+   },
+   {
+    "value": "on",
+    "label": "On",
+    "description": "Always judge, whichever model the judge role resolves to"
+   },
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Never judge; question rules stay inactive"
+   }
+  ]
+ },
+ "ttsr.contextMode": {
+  "label": "TTSR Context Mode",
+  "description": "What to do with partial output when TTSR triggers"
+ },
+ "ttsr.interruptMode": {
+  "label": "TTSR Interrupt Mode",
+  "description": "When to interrupt mid-stream vs inject warning after completion",
+  "options": [
+   {
+    "value": "always",
+    "label": "always",
+    "description": "Interrupt on prose and tool streams"
+   },
+   {
+    "value": "prose-only",
+    "label": "prose-only",
+    "description": "Interrupt only on reply/thinking matches"
+   },
+   {
+    "value": "tool-only",
+    "label": "tool-only",
+    "description": "Interrupt only on tool-call argument matches"
+   },
+   {
+    "value": "never",
+    "label": "never",
+    "description": "Never interrupt; inject warning after completion"
+   }
+  ]
+ },
+ "ttsr.repeatMode": {
+  "label": "TTSR Repeat Mode",
+  "description": "How rules can repeat: once per session or after a message gap"
+ },
+ "ttsr.repeatGap": {
+  "label": "TTSR Repeat Gap",
+  "description": "Messages before a rule can trigger again",
+  "options": [
+   {
+    "value": "5",
+    "label": "5 messages"
+   },
+   {
+    "value": "10",
+    "label": "10 messages"
+   },
+   {
+    "value": "15",
+    "label": "15 messages"
+   },
+   {
+    "value": "20",
+    "label": "20 messages"
+   },
+   {
+    "value": "30",
+    "label": "30 messages"
+   }
+  ]
+ },
+ "ttsr.builtinRules": {
+  "label": "Built-in Rules",
+  "description": "Load the default rules shipped with the agent (override individually with ttsr.disabledRules)"
+ },
+ "ttsr.disabledRules": {
+  "label": "Disabled Rules",
+  "description": "Rule names to ignore entirely (applies to bundled defaults and your own rules)"
+ },
+ "plan.enabled": {
+  "label": "Plan Mode",
+  "description": "Enable plan mode for read-only exploration and planning before execution"
+ },
+ "plan.defaultOnStartup": {
+  "label": "Start in Plan Mode",
+  "description": "Automatically enter plan mode at the start of every new session"
+ },
+ "plan.autosave": {
+  "label": "Autosave Plans",
+  "description": "Automatically save approved plans to disk when plan mode completes"
+ },
+ "plan.autosaveDir": {
+  "label": "Autosave Directory",
+  "description": "Directory for autosaved plans. Supports ~, absolute, and cwd-relative paths. Empty uses <project>/.omp/plans/."
+ },
+ "goal.enabled": {
+  "label": "Goal Mode",
+  "description": "Enable per-session goal mode and the hidden goal tool"
+ },
+ "goal.statusInFooter": {
+  "label": "Goal Status in Footer",
+  "description": "Show token budget alongside the goal indicator in the status line"
+ },
+ "goal.continuationModes": {
+  "label": "Goal Continuation Modes",
+  "description": "Run modes where active goals may auto-continue between turns (\"interactive\", \"rpc\")"
+ },
+ "title.icons": {
+  "label": "Title Icons",
+  "description": "Icon and short code that head new generated or /rename session titles",
+  "options": [
+   {
+    "value": "nf+emoji",
+    "label": "Nerd Font + Emoji",
+    "description": "Nerd Font glyph where the Nerd Font symbol preset renders it, else the emoji (default)"
+   },
+   {
+    "value": "emoji",
+    "label": "Emoji",
+    "description": "Always the emoji"
+   },
+   {
+    "value": "boring",
+    "label": "Boring",
+    "description": "Plain title: no icon or code"
+   }
+  ]
+ },
+ "title.generator": {
+  "label": "Title Generator",
+  "description": "What names an untitled session from the user's messages",
+  "options": [
+   {
+    "value": "fork",
+    "label": "Fork",
+    "description": "A side turn of the reply on the session's model: reads its prompt cache, adds the card icon (default)"
+   },
+   {
+    "value": "tiny",
+    "label": "Tiny",
+    "description": "The title model role only; plain titles without a card"
+   }
+  ]
+ },
+ "title.refreshOnReplan": {
+  "label": "Refresh Title on Replan",
+  "description": "Refresh generated session titles after todo init replans unless the title was set by the user"
+ },
+ "title.refreshAfterPrompts": {
+  "label": "Refresh Title After Prompts",
+  "description": "Every this many operator prompts, ask the judge model whether a generated session title still fits the conversation, and regenerate it if not",
+  "options": [
+   {
+    "value": "0",
+    "label": "Off",
+    "description": "Default"
+   },
+   {
+    "value": "1",
+    "label": "Every prompt"
+   },
+   {
+    "value": "3",
+    "label": "Every 3 prompts"
+   },
+   {
+    "value": "5",
+    "label": "Every 5 prompts"
+   },
+   {
+    "value": "10",
+    "label": "Every 10 prompts"
+   }
+  ]
+ },
+ "exa.enabled": {
+  "label": "Exa",
+  "description": "Enable the Exa web search provider"
+ },
+ "exa.searchDelayMs": {
+  "label": "Exa Search Delay",
+  "description": "Minimum delay between Exa web search requests in milliseconds; set 0 to disable pacing"
+ },
+ "searxng.endpoint": {
+  "label": "SearXNG Endpoint",
+  "description": "Base URL of a self-hosted SearXNG instance used for web search"
+ },
+ "browser.enabled": {
+  "label": "Browser",
+  "description": "Enable the browser eval prelude for scripted browser automation"
+ },
+ "browser.cdpUrl": {
+  "label": "Browser CDP URL",
+  "description": "Default HTTP CDP discovery endpoint (for example http://127.0.0.1:9222) to attach to instead of launching a browser. An explicit app on the tool call takes precedence."
+ },
+ "browser.relay": {
+  "label": "Browser Relay",
+  "description": "Drive your own Chrome tabs through the omp browser relay. Install the extension once (`omp browser-relay install`); its native host serves the relay while Chrome runs. Takes precedence over Browser CDP URL; set PI_BROWSER_RELAY=0 or PI_BROWSER_RELAY=1 to override, or PI_BROWSER_RELAY=only to make it the only browser (sessions started from the extension's side panel). Subagents skip it unless an open passes app: \"relay\" or the relay is the only browser."
+ },
+ "browser.relayUrl": {
+  "label": "Browser Relay URL",
+  "description": "Override local browser relay discovery, for example to reach a relay forwarded from another machine."
+ },
+ "browser.headless": {
+  "label": "Headless Browser",
+  "description": "Run the browser without a window (disable to show it). omp's WebKit tabs gain or lose their windows at once where the engine ships its viewer (macOS); elsewhere a visible browser is Chromium, launched in the new mode by the next open."
+ },
+ "browser.cmux": {
+  "label": "cmux Browser",
+  "description": "Use cmux WKWebView surfaces for browser automation when a cmux socket is available (not for subagents). Set PI_BROWSER_CMUX=0 or PI_BROWSER_CMUX=1 to override."
+ },
+ "browser.tern": {
+  "label": "Tern Browser",
+  "description": "Inside a Tern pane, open browser tabs as picture-in-pictures over omp's pane (native web view) instead of omp's own headless browser; falls back to that browser when no Tern window can host them. Subagents skip it unless an open passes app: \"tern\". An explicit app, the relay and Browser CDP URL take precedence; app \"own\" opts one open out. Set PI_BROWSER_TERN=0 or PI_BROWSER_TERN=1 to override."
+ },
+ "browser.webkit": {
+  "label": "WebKit Browser",
+  "description": "Open browser tabs in omp's own headless WebKit engine instead of managed Chromium when the engine is installed (omp downloads it to ~/.o2/lib/abkit before Chrome for Testing when no browser is installed; see Browser WebKit Path). Chromium still opens a visible browser where the engine ships no viewer, and tabs the engine fails to start; an explicit app, the relay, Browser CDP URL, Tern and cmux take precedence; app \"chromium\" opts one open out. Set PI_BROWSER_WEBKIT=0 or PI_BROWSER_WEBKIT=1 to override."
+ },
+ "browser.webkitPath": {
+  "label": "Browser WebKit Path",
+  "description": "omp's WebKit engine: its host executable, or an ABKit engine directory (which holds it as ABHost; ABHost.exe on Windows). If unset, omp runs the installed engine, ~/.o2/lib/abkit/ABHost (ABHost.exe on Windows). Supports ~. PI_BROWSER_WEBKIT_PATH overrides it."
+ },
+ "browser.freezeOnTurnEnd": {
+  "label": "Freeze Browser Tabs On Turn End",
+  "description": "Freeze OMP-owned headless Chromium tabs when a turn settles so animated pages stop burning CPU/GPU while idle. WebKit tabs are not frozen: their pages keep animating until closed or reaped by browser.idleCloseSec. Tabs unfreeze automatically on next use; pass persist:true on open to opt a tab out."
+ },
+ "browser.idleCloseSec": {
+  "label": "Browser Idle Close Timeout",
+  "description": "Close OMP-owned headless browser tabs and Tern browser picture-in-pictures idle longer than this many seconds (0 = never; session dispose still reaps). Never touches relay/CDP/spawned browsers or other sessions' tabs.",
+  "options": [
+   {
+    "value": "0",
+    "label": "Never"
+   },
+   {
+    "value": "900",
+    "label": "15 minutes"
+   },
+   {
+    "value": "1800",
+    "label": "30 minutes"
+   },
+   {
+    "value": "3600",
+    "label": "1 hour"
+   }
+  ]
+ },
+ "browser.screenshotDir": {
+  "label": "Screenshot Directory",
+  "description": "Directory to save screenshots. If unset, screenshots go to a temp file. Supports ~. Examples: ~/Downloads, ~/Desktop, /sdcard/Download (Android)"
+ }
+}

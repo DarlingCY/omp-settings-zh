@@ -1,0 +1,564 @@
+{
+ "disassembler.backend": {
+  "label": "Disassembler",
+  "description": "Backend for analysis selectors in read and eval's dsm namespace; bare executable reads show metadata only. Auto uses IDA Pro when installed, else Ghidra (downloaded on first analysis); Binary Ninja is used only when selected",
+  "options": [
+   {
+    "value": "auto",
+    "label": "Auto",
+    "description": "IDA Pro when an install with idalib is found, otherwise Ghidra; never Binary Ninja"
+   },
+   {
+    "value": "ghidra",
+    "label": "Ghidra",
+    "description": "Ghidra via PyGhidra; provisions Ghidra 12.2, a JDK 25 and PyGhidra on first analysis when not installed"
+   },
+   {
+    "value": "ida",
+    "label": "IDA Pro",
+    "description": "IDA Pro via idalib; analysis disabled when no install is found"
+   },
+   {
+    "value": "binja",
+    "label": "Binary Ninja",
+    "description": "Binary Ninja via its headless Python API (needs a headless-capable licence); never chosen by Auto; analysis disabled when no install is found"
+   },
+   {
+    "value": "none",
+    "label": "None",
+    "description": "Executable metadata only; analysis disabled"
+   }
+  ]
+ },
+ "disassembler.maxOpen": {
+  "label": "Max Open Databases",
+  "description": "Most databases open at once per project (each is a disasm unit in omp ps, labelled with its backend and binary); opening another evicts an unreferenced idle one. Close retained dsm handles when done",
+  "options": [
+   {
+    "value": "2",
+    "label": "2"
+   },
+   {
+    "value": "4",
+    "label": "4"
+   },
+   {
+    "value": "8",
+    "label": "8"
+   },
+   {
+    "value": "16",
+    "label": "16"
+   }
+  ]
+ },
+ "disassembler.idleCloseSec": {
+  "label": "Idle Close Timeout",
+  "description": "Save and close unreferenced databases idle longer than this many seconds (0 = never); retained dsm handles stay open. The exec namespace resets on reopen",
+  "options": [
+   {
+    "value": "0",
+    "label": "Never"
+   },
+   {
+    "value": "300",
+    "label": "5 minutes"
+   },
+   {
+    "value": "900",
+    "label": "15 minutes"
+   },
+   {
+    "value": "1800",
+    "label": "30 minutes"
+   },
+   {
+    "value": "3600",
+    "label": "1 hour"
+   }
+  ]
+ },
+ "ida.python": {
+  "label": "IDA Python",
+  "description": "Python interpreter that can import ida_domain and idapro; empty auto-detects"
+ },
+ "ida.installDir": {
+  "label": "IDA Install Dir",
+  "description": "Directory containing libidalib, exported as IDADIR; empty auto-detects ($IDADIR, ida-config.json, standard install paths)"
+ },
+ "ghidra.installDir": {
+  "label": "Ghidra Install Dir",
+  "description": "Ghidra 12+ install directory (contains Ghidra/application.properties); empty uses $GHIDRA_INSTALL_DIR, Homebrew, else a managed download under ~/.omp/ghidra"
+ },
+ "ghidra.python": {
+  "label": "Ghidra Python",
+  "description": "Python interpreter that can import pyghidra; empty uses a managed venv built from the install's bundled wheels"
+ },
+ "binja.installDir": {
+  "label": "Binary Ninja Install Dir",
+  "description": "Directory containing the Binary Ninja core library, or the macOS .app bundle; empty uses $BN_INSTALL_DIR, the lastrun file in the Binary Ninja user folder, then the default install locations"
+ },
+ "binja.python": {
+  "label": "Binary Ninja Python",
+  "description": "Python 3 interpreter that can load the Binary Ninja API from the install's python directory; empty auto-detects"
+ },
+ "mcp.enableProjectConfig": {
+  "label": "MCP Project Config",
+  "description": "Load .mcp.json/mcp.json from project root"
+ },
+ "mcp.startupTimeoutMs": {
+  "label": "MCP Startup Window",
+  "description": "Wait this many milliseconds for initial MCP tool discovery; 0 waits until connections settle"
+ },
+ "mcp.shared": {
+  "label": "Shared MCP Servers",
+  "description": "Run MCP servers through the daemon so every omp instance shares one process per server and a cached tool catalog. Servers that hold a session keep one process per instance (falls back to private servers when unavailable)"
+ },
+ "mcp.idleStopMinutes": {
+  "label": "MCP Idle Stop",
+  "description": "Stop a shared MCP server after this many minutes without use; it restarts on the next request"
+ },
+ "mcp.evalNamespaces": {
+  "label": "MCP Eval Namespaces",
+  "description": "Expose each MCP server as an eval global (github.create_issue(...)) instead of top-level tools or tool commands"
+ },
+ "mcp.builtinTransforms": {
+  "label": "MCP Built-in Transforms",
+  "description": "Skip recognized MCP servers that omp's own tools replace (Codex's node_repl while eval runs JavaScript)"
+ },
+ "mcp.renderMarkdownResults": {
+  "label": "MCP Markdown Results",
+  "description": "Render non-JSON MCP text results as Markdown in the transcript"
+ },
+ "mcp.notifications": {
+  "label": "MCP Update Injection",
+  "description": "Inject MCP resource updates into the agent conversation"
+ },
+ "mcp.notificationDebounceMs": {
+  "label": "MCP Notification Debounce",
+  "description": "Debounce window in milliseconds for MCP resource updates before injecting them into the conversation"
+ },
+ "secrets.enabled": {
+  "label": "Hide Secrets",
+  "description": "Obfuscate configured secrets and redact credential-shaped tokens before sending to AI providers"
+ },
+ "tts.localVoice": {
+  "label": "Local TTS Voice",
+  "description": "Phonon voice used by the local TTS backend (American/British, female/male)",
+  "options": [
+   {
+    "value": "harper",
+    "label": "Harper (American female)"
+   },
+   {
+    "value": "hadley",
+    "label": "Hadley (American female)"
+   },
+   {
+    "value": "delia",
+    "label": "Delia (American female)"
+   },
+   {
+    "value": "everly",
+    "label": "Everly (American female)"
+   },
+   {
+    "value": "easton",
+    "label": "Easton (American male)"
+   },
+   {
+    "value": "preston",
+    "label": "Preston (American male)"
+   },
+   {
+    "value": "miles",
+    "label": "Miles (American male)"
+   },
+   {
+    "value": "trevor",
+    "label": "Trevor (American male)"
+   },
+   {
+    "value": "maeve",
+    "label": "Maeve (British female)"
+   },
+   {
+    "value": "bryony",
+    "label": "Bryony (British female)"
+   },
+   {
+    "value": "edwin",
+    "label": "Edwin (British male)"
+   },
+   {
+    "value": "hugh",
+    "label": "Hugh (British male)"
+   }
+  ]
+ },
+ "tts.localSpeed": {
+  "label": "Local TTS Speed",
+  "description": "Speaking rate of the local TTS backend (tts tool, omp say). 1 = normal; clamped to 0.8–1.3",
+  "options": [
+   {
+    "value": "0.8",
+    "label": "0.8×"
+   },
+   {
+    "value": "0.9",
+    "label": "0.9×"
+   },
+   {
+    "value": "1",
+    "label": "1× (normal)"
+   },
+   {
+    "value": "1.1",
+    "label": "1.1×"
+   },
+   {
+    "value": "1.2",
+    "label": "1.2×"
+   },
+   {
+    "value": "1.3",
+    "label": "1.3×"
+   }
+  ]
+ },
+ "speech.enabled": {
+  "label": "Speech Vocalization",
+  "description": "Speak the assistant's output aloud through the speakers as it streams"
+ },
+ "speech.cloud": {
+  "label": "Cloud Speech Vocalization",
+  "description": "Vocalize through the configured cloud speech models (openai-speech/xai-tts) in modelRoles.speech and its fallbacks, sending each spoken segment to that endpoint. Off keeps vocalization on local Phonon"
+ },
+ "speech.mode": {
+  "label": "Speech Vocalization Mode",
+  "description": "What to speak: all = assistant messages + thinking; assistant = messages only; yield = only the final message at turn end",
+  "options": [
+   {
+    "value": "all",
+    "label": "All (messages + thinking)"
+   },
+   {
+    "value": "assistant",
+    "label": "Assistant messages"
+   },
+   {
+    "value": "yield",
+    "label": "Final message only"
+   }
+  ]
+ },
+ "speech.enhanced": {
+  "label": "Enhanced Speech Rewriting",
+  "description": "Rewrite assistant output into natural spoken prose with the tiny/smol model before synthesis (describes code, drops links and markdown). Falls back to mechanical cleanup on failure"
+ },
+ "speech.voice": {
+  "label": "Speech Vocalization Voice",
+  "description": "Phonon voice used when speaking the assistant's output aloud",
+  "options": [
+   {
+    "value": "harper",
+    "label": "Harper (American female)"
+   },
+   {
+    "value": "hadley",
+    "label": "Hadley (American female)"
+   },
+   {
+    "value": "delia",
+    "label": "Delia (American female)"
+   },
+   {
+    "value": "everly",
+    "label": "Everly (American female)"
+   },
+   {
+    "value": "easton",
+    "label": "Easton (American male)"
+   },
+   {
+    "value": "preston",
+    "label": "Preston (American male)"
+   },
+   {
+    "value": "miles",
+    "label": "Miles (American male)"
+   },
+   {
+    "value": "trevor",
+    "label": "Trevor (American male)"
+   },
+   {
+    "value": "maeve",
+    "label": "Maeve (British female)"
+   },
+   {
+    "value": "bryony",
+    "label": "Bryony (British female)"
+   },
+   {
+    "value": "edwin",
+    "label": "Edwin (British male)"
+   },
+   {
+    "value": "hugh",
+    "label": "Hugh (British male)"
+   }
+  ]
+ },
+ "speech.speed": {
+  "label": "Speech Vocalization Speed",
+  "description": "Speaking rate when reading the assistant's output aloud. 1 = normal; clamped to 0.8–1.3",
+  "options": [
+   {
+    "value": "0.8",
+    "label": "0.8×"
+   },
+   {
+    "value": "0.9",
+    "label": "0.9×"
+   },
+   {
+    "value": "1",
+    "label": "1× (normal)"
+   },
+   {
+    "value": "1.1",
+    "label": "1.1×"
+   },
+   {
+    "value": "1.2",
+    "label": "1.2×"
+   },
+   {
+    "value": "1.3",
+    "label": "1.3×"
+   }
+  ]
+ },
+ "stt.enabled": {
+  "label": "Speech-to-Text",
+  "description": "Enable speech-to-text input via microphone"
+ },
+ "stt.submitTrigger": {
+  "label": "Speech-to-Text Submit Trigger",
+  "description": "Choose when speech dictation automatically submits: Never, Release (2+ words), Release with complete sentence, or When I Say Submit.",
+  "options": [
+   {
+    "value": "never",
+    "label": "Never",
+    "description": "Never automatically submit; insert dictation and remain in editor."
+   },
+   {
+    "value": "release",
+    "label": "Release",
+    "description": "Submit on release if the utterance has 2+ words to avoid accidental sends."
+   },
+   {
+    "value": "release-complete",
+    "label": "Release with complete sentence",
+    "description": "Submit on release if the utterance ends with sentence-terminal punctuation (. ? ! etc.)."
+   },
+   {
+    "value": "say-submit",
+    "label": "When I Say Submit",
+    "description": "Submit if the utterance ends with a word containing 'submit' (strips that word before submitting)."
+   }
+  ]
+ },
+ "live.voice": {
+  "label": "Live Voice",
+  "description": "Voice of realtime voice sessions; a custom live endpoint may take other names (set in config)",
+  "options": [
+   {
+    "value": "arbor",
+    "label": "Arbor"
+   },
+   {
+    "value": "aube",
+    "label": "Aube"
+   },
+   {
+    "value": "breeze",
+    "label": "Breeze"
+   },
+   {
+    "value": "bubbie",
+    "label": "Bubbie"
+   },
+   {
+    "value": "cove",
+    "label": "Cove"
+   },
+   {
+    "value": "ember",
+    "label": "Ember"
+   },
+   {
+    "value": "haetsal",
+    "label": "Haetsal"
+   },
+   {
+    "value": "hanul",
+    "label": "Hanul"
+   },
+   {
+    "value": "himari",
+    "label": "Himari"
+   },
+   {
+    "value": "juniper",
+    "label": "Juniper"
+   },
+   {
+    "value": "leher",
+    "label": "Leher"
+   },
+   {
+    "value": "maple",
+    "label": "Maple"
+   },
+   {
+    "value": "marin",
+    "label": "Marin"
+   },
+   {
+    "value": "miko",
+    "label": "Miko"
+   },
+   {
+    "value": "neer",
+    "label": "Neer"
+   },
+   {
+    "value": "porto",
+    "label": "Porto"
+   },
+   {
+    "value": "rindo",
+    "label": "Rindo"
+   },
+   {
+    "value": "rio",
+    "label": "Rio"
+   },
+   {
+    "value": "rivage",
+    "label": "Rivage"
+   },
+   {
+    "value": "selva",
+    "label": "Selva"
+   },
+   {
+    "value": "sol",
+    "label": "Sol"
+   },
+   {
+    "value": "sonna",
+    "label": "Sonna"
+   },
+   {
+    "value": "spruce",
+    "label": "Spruce"
+   },
+   {
+    "value": "tinta",
+    "label": "Tinta"
+   },
+   {
+    "value": "vale",
+    "label": "Vale"
+   },
+   {
+    "value": "viola",
+    "label": "Viola"
+   }
+  ]
+ },
+ "live.endpoint": {
+  "label": "Live Endpoint",
+  "description": "Base URL of an OpenAI Realtime WebRTC-compatible server (e.g. http://127.0.0.1:8080/v1) used for live voice instead of Codex; empty uses Codex"
+ },
+ "live.apiKey": {
+  "label": "Live Endpoint API Key",
+  "description": "Bearer key sent only to the live endpoint: a literal, an environment variable name, or !command"
+ },
+ "collab.relayUrl": {
+  "label": "Relay URL",
+  "description": "Relay used by /collab (wss://host[:port])"
+ },
+ "collab.webUrl": {
+  "label": "Web UI URL",
+  "description": "Browser UI used by /collab links; empty derives from collab.relayUrl; explicit http:// is localhost-only"
+ },
+ "collab.displayName": {
+  "label": "Display Name",
+  "description": "Name shown to other collab participants (default: OS username)"
+ },
+ "collab.autoStart": {
+  "label": "Auto Start",
+  "description": "Host every interactive session via collab.relayUrl as it starts and publish it to the local registry (omp collab list); rooms rotate on session switch",
+  "options": [
+   {
+    "value": "off",
+    "label": "Off",
+    "description": "Share only when /collab is run"
+   },
+   {
+    "value": "view",
+    "label": "View",
+    "description": "Auto-host; the registry hands out view-only links (omp collab link --view)"
+   },
+   {
+    "value": "control",
+    "label": "Control",
+    "description": "Auto-host; the registry hands out control links that can prompt the session"
+   }
+  ]
+ },
+ "share.serverUrl": {
+  "label": "Share Server",
+  "description": "Share viewer/upload base used by /share (encrypted blob upload + viewer; links are <base>/<id>#<key>)"
+ },
+ "share.store": {
+  "label": "Share Store",
+  "description": "Where /share uploads the encrypted session blob",
+  "options": [
+   {
+    "value": "blob",
+    "label": "Encrypted Blob",
+    "description": "Upload to the share server (no GitHub account needed; avoids gist API rate limits)"
+   },
+   {
+    "value": "gist",
+    "label": "GitHub Gist",
+    "description": "Push to a secret gist (needs authenticated gh), falling back to the share server"
+   }
+  ]
+ },
+ "share.redactSecrets": {
+  "label": "Share Secret Redaction",
+  "description": "Run the secret obfuscator over /share snapshots before upload (uses the secrets.* config)"
+ },
+ "stream.serverUrl": {
+  "label": "Stream Server",
+  "description": "Live stream server used by `omp stream` (https://host[:port]); viewers watch at <base>/<your Stencil username>"
+ },
+ "stream.redactPatterns": {
+  "label": "Extra Redaction Patterns",
+  "description": "Additional regular expressions redacted from every streamed row, on top of env/secrets.yml values and built-in credential shapes"
+ },
+ "telemetry.otlpExportEnabled": {
+  "label": "OTLP Telemetry Export",
+  "description": "Allow OMP to export traces, logs, and metrics using OTEL_* endpoints. Changes take effect on the next launch."
+ },
+ "spotlight.experiment.enabled": {
+  "label": "Spotlight Experiment",
+  "description": "Shape tool output and rank find results with Stencil Spotlight, and log each shaped result to the session"
+ }
+}
