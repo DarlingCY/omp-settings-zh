@@ -1,6 +1,6 @@
 {
 	"name": "omp-settings-zh",
-	"version": "0.1.0",
+	"version": "0.0.1",
 	"license": "MIT",
 	"keywords": ["omp", "oh-my-pi", "settings", "localization", "chinese", "i18n"],
 	"files": ["index.ts", "zh-CN.ts", "README.md"],
