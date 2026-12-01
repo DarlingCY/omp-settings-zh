@@ -12,6 +12,12 @@ omp 的全部内置设置项在 `@oh-my-pi/pi-coding-agent/config/registry` 中�
 ## 安装
 
 ```bash
+omp install github:DarlingCY/omp-settings-zh
+```
+
+或手动安装（无需 git）：
+
+```bash
 mkdir -p ~/.omp/agent/extensions/omp-settings-zh
 cp index.ts zh-CN.ts ~/.omp/agent/extensions/omp-settings-zh/
 ```

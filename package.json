@@ -1,0 +1,10 @@
+{
+	"name": "omp-settings-zh",
+	"version": "0.1.0",
+	"description": "omp /settings 面板简体中文本地化扩展",
+	"keywords": ["omp", "oh-my-pi", "settings", "localization", "chinese", "i18n"],
+	"files": ["index.ts", "zh-CN.ts", "README.md"],
+	"omp": {
+		"extensions": ["./index.ts"]
+	}
+}
